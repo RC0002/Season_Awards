@@ -23,6 +23,12 @@ FIXTURES = [
     ('critics', 2025),
 ]
 
+# (award, season year) for scrapers whose URL takes {year}; only the first wikitable is kept.
+# tests/fixtures/gotham_2027_nominees.html is a frozen pre-ceremony snapshot: not regenerated here.
+YEAR_URL_FIXTURES = [
+    ('gotham', 2026),
+]
+
 
 def fixture_path(award, year):
     return os.path.join(FIXTURES_DIR, f'{award}_{year}.html')
@@ -41,6 +47,17 @@ def main():
         with open(fixture_path(award, year), 'w', encoding='utf-8') as f:
             f.write(html)
         print(f'  {award} {year}: {len(tables)} tables, {len(html) // 1024} KB <- {url}')
+    for award, year in YEAR_URL_FIXTURES:
+        url = URL_TEMPLATES[award].format(year=CEREMONY_MAP[award][year])
+        soup = fetch_page(url)
+        tables = soup.find_all('table', class_='wikitable') if soup else []
+        if not tables:
+            print(f'  FAILED {award} {year}: {url}')
+            continue
+        html = '<html><body>\n' + str(tables[0]) + '\n</body></html>\n'
+        with open(fixture_path(award, year), 'w', encoding='utf-8') as f:
+            f.write(html)
+        print(f'  {award} {year}: {len(html) // 1024} KB <- {url}')
 
 
 if __name__ == '__main__':

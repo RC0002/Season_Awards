@@ -271,7 +271,8 @@ HISTORICAL_EXPECTED_OVERRIDES = {
     },
     'gotham': {
         # Gotham expanded Best Feature from 5 to 10 nominees starting in 2025 (2025/2026 season)
-        'best-film': {(2026, 2099): 10, (2000, 2004): 0},
+        # (36th, 2026: 11 nominees, checked on Wikipedia; first matching range wins)
+        'best-film': {(2027, 2027): 11, (2026, 2099): 10, (2000, 2004): 0},
         # Best Director introduced 2024/2025 (season 2025)
         'best-director': {(2000, 2024): 0},
         # Gotham gendered/neutral history is complex:
@@ -746,7 +747,7 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
                 report.logs[award_key].print_report()
     
     # ==== MERGE RESULTS ====
-    from master_scraper import merge_results, enrich_with_tmdb
+    from master_scraper import merge_results, enrich_with_tmdb, load_year_data
     
     print(f"\n{'─'*60}")
     print(f"  🔄 Merging results from {len(all_results)} awards...")
@@ -759,7 +760,7 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
     
     # ==== ENRICH WITH TMDB ====
     print(f"\n  🎞️ Fetching TMDB images...")
-    merged = enrich_with_tmdb(merged)
+    merged = enrich_with_tmdb(merged, year, load_year_data(year))
     
     # ==== PRINT FINAL REPORT ====
     report.print_final_report()
@@ -858,11 +859,17 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     
     # Step 1: Scrape each year, then check data quality before anything is uploaded
     from data_quality import find_issues
+    from scrapers import UNKNOWN_GENDER
     blocked = []
     for year in years:
+        UNKNOWN_GENDER.clear()
         data = scrape_year_enhanced(year, parallel=parallel)
         save_year_data(year, data)
         issues = find_issues(data)
+        # Gender-neutral categories: an unresolved gender may have put an actress in best-actor
+        issues += [f'best-actor: gender of {name!r} unknown (TMDB unreachable?) — '
+                   f'add it to KNOWN_GENDER in scraper/scrapers/__init__.py'
+                   for name in sorted(UNKNOWN_GENDER)]
         if issues:
             blocked.append(year)
             print(f"\n  ⚠️  DATA QUALITY: {len(issues)} problem(s) in {year-1}_{year} — upload blocked")

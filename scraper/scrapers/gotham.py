@@ -3,207 +3,127 @@
 GOTHAM Awards Scraper
 """
 
+import re
+
 from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, get_person_gender
+
+# "Name – Film" separator: en/em dash, or a spaced hyphen (bare hyphens belong to names/titles)
+_SEPARATOR = re.compile(r'\s*[–—]\s*|\s+-\s+')
+
+
+def _category_of(header):
+    header = header.lower()
+    if 'best feature' in header:
+        return 'best-film'
+    if 'best director' in header:
+        return 'best-director'
+    if 'lead performance' in header or 'outstanding lead' in header:
+        return 'performance'
+    if 'supporting performance' in header or 'outstanding supporting' in header:
+        return 'performance'
+    return None
+
+
+def _own_content(li):
+    """Direct children of an <li>, without its nested nominee list."""
+    return [node for node in li.children if getattr(node, 'name', None) not in ('ul', 'ol')]
+
+
+def _li_text(li):
+    text = ''.join(node.get_text() if hasattr(node, 'get_text') else str(node)
+                   for node in _own_content(li))
+    text = re.sub(r'\[.*?\]', '', text)
+    text = re.sub(r'\(\s*tie\s*\)', '', text, flags=re.IGNORECASE)  # "(TIE)" marks shared wins
+    return ' '.join(text.split())
+
+
+def _is_winner(li):
+    """Winners are bolded. Before the ceremony nobody is, so every entry is a nominee."""
+    for node in _own_content(li):
+        name = getattr(node, 'name', None)
+        if name in ('b', 'strong') or (name and node.find(['b', 'strong'])):
+            return True
+    return False
+
 
 def scrape_gotham(year):
     """
     Scrape Gotham Independent Film Awards for a specific year.
-    
-    Page structure: Wikitable with cells per category.
-    Each cell has:
-    - <div> with category header (e.g., "Best Feature")
-    - <ul> with 1 li = winner info
-    - Nested <ul> inside that li with other nominees
-    
-    Categories:
-    - Best Feature (10 nominees)
-    - Best Director (5 nominees)  
-    - Outstanding Lead Performance (10 nominees, gender-neutral)
-    - Outstanding Supporting Performance (10 nominees, gender-neutral)
-    
-    Performance categories are gender-neutral, so we detect gender via TMDB.
+
+    Page structure: wikitable with one cell per category (a <div> header + a <ul>).
+    - After the ceremony: the winner's <li> is bolded and nests the other nominees in a <ul>.
+    - Before the ceremony: a flat <ul> of nominees, nobody bolded.
+    Every <li> is read; only bolded ones are winners.
+
+    Categories: Best Feature, Best Director, Outstanding Lead / Supporting Performance.
+    Performance categories are gender-neutral, so gender comes from KNOWN_GENDER / TMDB.
     """
-    import re
-    
     gotham_year = CEREMONY_MAP['gotham'][year]
     url = URL_TEMPLATES['gotham'].format(year=gotham_year)
-    
+
     print(f"  GOTHAM ({gotham_year}): {url}")
-    
+
     soup = fetch_page(url)
     if not soup:
         return {}
-    
-    
+
     results = {
         'best-film': [],
         'best-director': [],
         'best-actor': [],
         'best-actress': []
     }
-    
-    seen = {'film': set(), 'director': set(), 'actor': set(), 'actress': set()}
-    
-    # Find the main wikitable (first one with nominees)
+    seen = {cat: set() for cat in results}
+
     tables = soup.find_all('table', class_='wikitable')
     if not tables:
         print("    No wikitable found")
         return results
-    
-    main_table = tables[0]
-    
-    # Process each cell
-    cells = main_table.find_all(['th', 'td'])
-    
-    for cell in cells:
-        # Get category from div header or first text
+
+    for cell in tables[0].find_all(['th', 'td']):
         div = cell.find('div')
         if not div:
             continue
-            
-        category_text = div.get_text().strip().lower()
-        
-        # Determine which category this is
-        category_type = None
-        if 'best feature' in category_text:
-            category_type = 'best-film'
-        elif 'best director' in category_text:
-            category_type = 'best-director'
-        elif 'lead performance' in category_text or 'outstanding lead' in category_text:
-            category_type = 'lead-performance'
-        elif 'supporting performance' in category_text or 'outstanding supporting' in category_text:
-            category_type = 'supporting-performance'
-
-        else:
-            continue  # Skip other categories
-        
-        # Find all ul lists in this cell
-        all_uls = cell.find_all('ul')
-        if not all_uls:
+        category_type = _category_of(div.get_text().strip())
+        if not category_type:
             continue
-        
-        # First ul contains winner (usually 1 item)
-        # That li may have nested ul with nominees
-        first_ul = all_uls[0]
-        top_li = first_ul.find('li', recursive=False)
-        
-        if top_li:
-            # Extract winner info
-            winner_text = ""
-            # Get text before any nested ul
-            for item in top_li.children:
-                if hasattr(item, 'name') and item.name == 'ul':
-                    break
-                if hasattr(item, 'get_text'):
-                    winner_text += item.get_text()
-                else:
-                    winner_text += str(item)
-            
-            winner_text = winner_text.strip()
-            
-            # Parse winner_text (format: "Film Name – Person, Person, producers")
-            # or for directors: "Person Name – Film Name"
-            if winner_text:
-                # Clean up
-                winner_text = re.sub(r'\[.*?\]', '', winner_text).strip()
-                
-                # Split on separator
-                parts = re.split(r'\s*[–—]\s*', winner_text, 1)
-                
-                if category_type == 'best-film':
-                    film_name = parts[0].strip()
-                    if film_name and film_name not in seen['film']:
-                        seen['film'].add(film_name)
-                        results['best-film'].append({
-                            'name': film_name,
-                            'awards': {'gotham': 'Y'}
-                        })
-                        
-                elif category_type == 'best-director':
-                    person_name = parts[0].strip()
-                    film_name = parts[1].strip() if len(parts) > 1 else None
-                    if person_name and person_name not in seen['director']:
-                        seen['director'].add(person_name)
-                        entry = {
-                            'name': person_name,
-                            'awards': {'gotham': 'Y'}
-                        }
-                        if film_name:
-                            entry['film'] = film_name
-                        results['best-director'].append(entry)
-                        
-                elif category_type in ['lead-performance', 'supporting-performance']:
-                    person_name = parts[0].strip()
-                    film_name = parts[1].strip() if len(parts) > 1 else None
-                    # Remove " as Character Name" from film name
-                    if film_name:
-                        film_name = re.split(r'\s+as\s+', film_name, 1)[0].strip()
-                    if person_name:
-                        gender = get_person_gender(person_name)
-                        cat = 'actress' if gender == 1 else 'actor'
-                        if person_name not in seen[cat]:
-                            seen[cat].add(person_name)
-                            entry = {
-                                'name': person_name,
-                                'awards': {'gotham': 'Y'}
-                            }
-                            if film_name:
-                                entry['film'] = film_name
-                            results[f'best-{cat}'].append(entry)
-            
-            # Now get nominees from nested ul
-            nested_ul = top_li.find('ul')
-            if nested_ul:
-                for li in nested_ul.find_all('li', recursive=False):
-                    nominee_text = li.get_text().strip()
-                    nominee_text = re.sub(r'\[.*?\]', '', nominee_text).strip()
-                    
-                    # Split on separator
-                    parts = re.split(r'\s*[–—]\s*', nominee_text, 1)
-                    
-                    if category_type == 'best-film':
-                        film_name = parts[0].strip()
-                        if film_name and film_name not in seen['film']:
-                            seen['film'].add(film_name)
-                            results['best-film'].append({
-                                'name': film_name,
-                                'awards': {'gotham': 'X'}
-                            })
-                            
-                    elif category_type == 'best-director':
-                        person_name = parts[0].strip()
-                        film_name = parts[1].strip() if len(parts) > 1 else None
-                        if person_name and person_name not in seen['director']:
-                            seen['director'].add(person_name)
-                            entry = {
-                                'name': person_name,
-                                'awards': {'gotham': 'X'}
-                            }
-                            if film_name:
-                                entry['film'] = film_name
-                            results['best-director'].append(entry)
-                            
-                    elif category_type in ['lead-performance', 'supporting-performance']:
-                        person_name = parts[0].strip()
-                        film_name = parts[1].strip() if len(parts) > 1 else None
-                        # Remove " as Character Name" from film name
-                        if film_name:
-                            film_name = re.split(r'\s+as\s+', film_name, 1)[0].strip()
-                        if person_name:
-                            gender = get_person_gender(person_name)
-                            cat = 'actress' if gender == 1 else 'actor'
-                            if person_name not in seen[cat]:
-                                seen[cat].add(person_name)
-                                entry = {
-                                    'name': person_name,
-                                    'awards': {'gotham': 'X'}
-                                }
-                                if film_name:
-                                    entry['film'] = film_name
-                                results[f'best-{cat}'].append(entry)
-    
-    total = len(results['best-film']) + len(results['best-director']) + len(results['best-actor']) + len(results['best-actress'])
-    print(f"    Gotham {gotham_year}: Found {total} entries (Films: {len(results['best-film'])}, Dir: {len(results['best-director'])}, Actor: {len(results['best-actor'])}, Actress: {len(results['best-actress'])})")
-    
-    return results
 
+        first_ul = cell.find('ul')
+        if not first_ul:
+            continue
+
+        for li in first_ul.find_all('li'):
+            text = _li_text(li)
+            if not text:
+                continue
+            outcome = 'Y' if _is_winner(li) else 'X'
+            parts = _SEPARATOR.split(text, maxsplit=1)
+            name = parts[0].strip()
+            film = parts[1].strip() if len(parts) > 1 else None
+            if not name:
+                continue
+
+            if category_type == 'best-film':
+                cat, entry = 'best-film', {'name': name, 'awards': {'gotham': outcome}}
+            else:
+                if category_type == 'performance':
+                    # "Name – Film as Character" (sometimes "Name as Character – Film")
+                    name = re.split(r'\s+as\s+', name, maxsplit=1)[0].strip()
+                    if film:
+                        film = re.split(r'\s+as\s+', film, maxsplit=1)[0].strip()
+                    cat = 'best-actress' if get_person_gender(name) == 1 else 'best-actor'
+                else:
+                    cat = 'best-director'
+                entry = {'name': name, 'awards': {'gotham': outcome}}
+                if film:
+                    entry['film'] = film
+
+            if name in seen[cat]:
+                continue
+            seen[cat].add(name)
+            results[cat].append(entry)
+
+    total = sum(len(v) for v in results.values())
+    print(f"    Gotham {gotham_year}: Found {total} entries (Films: {len(results['best-film'])}, Dir: {len(results['best-director'])}, Actor: {len(results['best-actor'])}, Actress: {len(results['best-actress'])})")
+
+    return results

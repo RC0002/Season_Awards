@@ -203,33 +203,55 @@ KNOWN_GENDER = {
     'Jacob Tremblay': 2, 'Haipeng Xu': 2,
     # 2025 Spirit — Best Lead (gendered fallback)
     'Kathleen Chalfant': 1, 'Keke Palmer': 1, 'Jane Levy': 1,
+    # 2026 Gotham — Lead / Supporting Performance
+    'Mahershala Ali': 2, 'Gillian Anderson': 1, 'Jeon Do-yeon': 1, 'John Early': 2,
+    'John Malkovich': 2, 'Ian McKellen': 2, 'Julianne Moore': 1, 'Sophie Okonedo': 1,
+    'John Turturro': 2, 'Tom Courtenay': 2, 'Esmé Creed-Miles': 1, 'Penélope Cruz': 1,
+    'Adam Driver': 2, 'Andrew Garfield': 2, 'Skyler Gisondo': 2, 'Sandra Hüller': 1,
+    "Kate O'Flynn": 1, 'Tao Okamoto': 1, 'Channing Tatum': 2,
+    # 2026 BIFA — Lead / Supporting Performance
+    'Juliette Binoche': 1, 'Erin Doherty': 1, 'Leisa Gwenllian': 1, 'Jonathan Jules': 2,
+    'Tut Nyuot': 2, 'Anna Calder-Marshall': 1, 'Sekou Diaby': 2, 'Claire Foy': 1,
+    'Billie Piper': 1, 'Bill Pullman': 2,
 }
+
+# Performers whose gender could not be determined during this run (they end up in best-actor).
+# The pipeline blocks the upload of a season while this is not empty: a TMDB outage must not
+# silently move actresses into the actor category.
+UNKNOWN_GENDER = set()
+
+_GENDER_ATTEMPTS = 4
+
 
 def get_person_gender(name):
     """Get gender of a person. Checks hardcoded map first, then TMDB API.
-    Returns: 1 = Female, 2 = Male, 0 = Unknown"""
+    Returns: 1 = Female, 2 = Male, 0 = Unknown (recorded in UNKNOWN_GENDER)"""
     # Check hardcoded map first
     for known_name, gender in KNOWN_GENDER.items():
         if known_name.lower() == name.lower() or known_name.lower() in name.lower() or name.lower() in known_name.lower():
             return gender
 
-    # Fallback to TMDB with retry
-    import time
-    for attempt in range(2):
+    # Fallback to TMDB, retrying with backoff (TMDB often resets connections under load)
+    for attempt in range(_GENDER_ATTEMPTS):
         try:
             url = f"{TMDB_BASE_URL}/search/person"
             params = {'api_key': TMDB_API_KEY, 'query': name}
             response = requests.get(url, params=params, timeout=10)
             if response.status_code == 200:
                 results = response.json().get('results', [])
-                if results:
-                    gender = results[0].get('gender', 0)
-                    if gender in (1, 2):
-                        return gender
+                if not results:
+                    break  # TMDB answered: nobody by that name, retrying won't help
+                gender = results[0].get('gender', 0)
+                if gender in (1, 2):
+                    return gender
+                break  # person found but gender not set on TMDB
+            print(f"    TMDB lookup for '{name}' returned HTTP {response.status_code} (attempt {attempt+1})")
         except Exception as e:
             print(f"    TMDB lookup failed for '{name}' (attempt {attempt+1}): {e}")
-            time.sleep(1)
+        if attempt < _GENDER_ATTEMPTS - 1:
+            time.sleep(2 ** attempt)
 
-    print(f"    ⚠ Unknown gender for '{name}' — defaulting to actor")
+    UNKNOWN_GENDER.add(name)
+    print(f"    ⚠ Unknown gender for '{name}' — placed in best-actor; add it to KNOWN_GENDER")
     return 0
 

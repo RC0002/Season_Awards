@@ -446,19 +446,42 @@ def scrape_award(award_key, year):
     return results
 
 
-def get_tmdb_image(name, search_type='movie'):
-    """Get TMDB image path"""
+def _same_title(a, b):
+    return ' '.join((a or '').lower().split()) == ' '.join((b or '').lower().split())
+
+
+def get_tmdb_image(name, search_type='movie', years=()):
+    """
+    Get (image path, TMDB id) for a film or person.
+
+    Films: searched with each release year in `years`, then unfiltered; the first result whose
+    title matches exactly wins (an unfiltered "Woman Unknown" search returns the 1948
+    "Letter from an Unknown Woman" first), otherwise the first result found.
+    """
     url = f"{TMDB_BASE_URL}/search/{search_type}"
-    params = {'api_key': TMDB_API_KEY, 'query': name}
-    try:
-        r = requests.get(url, params=params)
-        d = r.json()
-        if d.get('results'):
-            first = d['results'][0]
-            path_key = 'poster_path' if search_type == 'movie' else 'profile_path'
-            return first.get(path_key), first.get('id')
-    except:
-        pass
+    path_key = 'poster_path' if search_type == 'movie' else 'profile_path'
+    filters = [*years, None] if search_type == 'movie' else [None]
+
+    fallback = None
+    for year in filters:
+        params = {'api_key': TMDB_API_KEY, 'query': name}
+        if year:
+            params['primary_release_year'] = year
+        try:
+            results = requests.get(url, params=params, timeout=10).json().get('results') or []
+        except Exception:
+            continue
+        if search_type != 'movie':
+            if results:
+                return results[0].get(path_key), results[0].get('id')
+            continue
+        for r in results:
+            if r.get(path_key) and (_same_title(r.get('title'), name) or _same_title(r.get('original_title'), name)):
+                return r.get(path_key), r.get('id')
+        if fallback is None and results:
+            fallback = results[0]
+    if fallback:
+        return fallback.get(path_key), fallback.get('id')
     return None, None
 
 
@@ -523,27 +546,60 @@ def merge_results(all_results):
     return merged
 
 
-def enrich_with_tmdb(data):
-    """Add TMDB images to all entries"""
+def load_year_data(year):
+    """Season file currently on disk, or None."""
+    filename = f'data/data_{year-1}_{year}.json'
+    try:
+        with open(filename, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def enrich_with_tmdb(data, year=None, previous=None):
+    """
+    Add TMDB images to all entries.
+
+    year:     season end year; film searches are filtered on year-1 / year first.
+    previous: the season data already on disk. Images (and tmdbId) found in an earlier run are
+              kept as they are, so a re-scrape never swaps a verified poster for a worse match.
+    """
     print("\nFetching TMDB images...")
     total = sum(len(entries) for entries in data.values())
     count = 0
-    
+    years = (year - 1, year) if year else ()
+
+    known = {}
+    for cat_id, entries in (previous or {}).items():
+        if not isinstance(entries, list):
+            continue
+        key = 'profilePath' if cat_id != 'best-film' else 'posterPath'
+        for e in entries:
+            if e.get('name') and e.get(key):
+                known.setdefault((cat_id == 'best-film', e['name']), (e[key], e.get('tmdbId')))
+
     for cat_id, entries in data.items():
         is_person = cat_id != 'best-film'
         search_type = 'person' if is_person else 'movie'
-        
+
         for entry in entries:
             count += 1
             if count % 10 == 0:
                 print(f"  Progress: {count}/{total}")
-            
+
             # Skip if already has image
             key = 'profilePath' if is_person else 'posterPath'
             if key in entry:
                 continue
-                
-            img, tid = get_tmdb_image(entry['name'], search_type)
+
+            reused = known.get((not is_person, entry['name']))
+            if reused:
+                entry[key] = reused[0]
+                if reused[1]:
+                    entry['tmdbId'] = reused[1]
+                continue
+
+            img, tid = get_tmdb_image(entry['name'], search_type, years)
             if img:
                 entry[key] = img
                 entry['tmdbId'] = tid
@@ -609,8 +665,8 @@ def scrape_year(year, awards=None):
     merged = merge_results(all_results)
     
     # Enrich with TMDB
-    merged = enrich_with_tmdb(merged)
-    
+    merged = enrich_with_tmdb(merged, year, load_year_data(year))
+
     # Print summary
     print(f"\n  Summary for {year-1}/{year}:")
     for cat_id, entries in merged.items():
