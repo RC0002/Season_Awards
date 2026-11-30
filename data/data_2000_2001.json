@@ -770,7 +770,8 @@
         "bafta": "X"
       },
       "profilePath": "/dWfotc1X71wNCGyPO9hXpv8U9Gw.jpg",
-      "tmdbId": 936
+      "tmdbId": 936,
+      "film": "Gladiator"
     },
     {
       "name": "Ed Harris",
@@ -883,7 +884,7 @@
     },
     {
       "name": "George Clooney",
-      "film": "",
+      "film": "O Brother, Where Art Thou?",
       "runner_up": false,
       "winner": true,
       "awards": {
@@ -1147,7 +1148,8 @@
         "bafta": "X"
       },
       "profilePath": "/tUg7cH4qLqs5WdOIH0WMQby9kWH.jpg",
-      "tmdbId": 5313
+      "tmdbId": 5313,
+      "film": "Chocolat"
     },
     {
       "name": "Kate Winslet",
@@ -1222,7 +1224,7 @@
     },
     {
       "name": "Renée Zellweger",
-      "film": "",
+      "film": "Nurse Betty",
       "runner_up": false,
       "winner": true,
       "awards": {
