@@ -176,13 +176,10 @@ body.light-mode .theme-toggle {
     white-space: nowrap;
 }
 
+/* Season year: plain gold text next to the leader line (no pill) */
 .page-title .season-pill {
     color: var(--gold-hi);
-    border: 1px solid var(--stroke-gold);
-    background: rgba(212, 168, 75, 0.08);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -190,7 +187,16 @@ body.light-mode .theme-toggle {
 
 body.light-mode .page-title .season-pill {
     color: #7d5b12;
-    background: rgba(212, 168, 75, 0.1);
+}
+
+/* styles.css colours every span in .page-title gold in light mode */
+body.light-mode .page-title .leader-name {
+    color: var(--text);
+}
+
+body.light-mode .page-title .leader-label,
+body.light-mode .page-title .leader-stats {
+    color: var(--muted);
 }
 
 .category-divider {

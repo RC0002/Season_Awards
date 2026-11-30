@@ -64,6 +64,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - Premium "Netflix-style" UI with poster marquees
 - Predictions: score = Σ historical P(Oscar win | precursor win / nomination) per category, excluding the predicted season
 - Escape Firebase/TMDB text with `escapeHtml()` before interpolating into innerHTML
+- When changing CSS/JS, bump the `?v=` query on its tag in `index.html` (GitHub Pages caches files for 10 min and browsers keep them longer)
 
 ### Code Style
 - JavaScript: no semicolons convention not enforced, mixed styles — match surrounding code
