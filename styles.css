@@ -3876,3 +3876,157 @@ input::selection,
 textarea::selection {
     background: rgba(212, 168, 75, 0.35);
 }
+
+/* ============ POLISH (Nov 2026) ============ */
+
+/* --- Category tables (desktop: on mobile the table becomes cards) --- */
+@media (min-width: 769px) {
+
+    /* Award names in the header: readable instead of 10px */
+    th {
+        font-size: 11.5px;
+        letter-spacing: 0.02em;
+        padding: 13px 2px;
+        overflow: hidden;
+        text-overflow: clip;
+    }
+
+    th:first-child {
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    /* "Award doesn't cover this category": a clear diagonal, lighter than the old heavy stripe */
+    td.na-cell {
+        background: linear-gradient(135deg,
+                transparent 47.5%,
+                rgba(255, 255, 255, 0.2) 47.5%,
+                rgba(255, 255, 255, 0.2) 52.5%,
+                transparent 52.5%) !important;
+    }
+
+    body.light-mode td.na-cell {
+        background: linear-gradient(135deg,
+                transparent 47.5%,
+                rgba(0, 0, 0, 0.16) 47.5%,
+                rgba(0, 0, 0, 0.16) 52.5%,
+                transparent 52.5%) !important;
+    }
+
+    /* Film thumbnail: the whole poster (2:3), like the round photo of people */
+    .poster-bg {
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 44px;
+        width: 30px;
+        border-radius: 3px;
+        mask-image: none;
+        -webkit-mask-image: none;
+        opacity: 0.95;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 168, 75, 0.35);
+    }
+
+    body.light-mode .poster-bg {
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(212, 168, 75, 0.5);
+    }
+}
+
+/* --- Predictions: name and percentage under the poster, not printed over its own title --- */
+.pred-winner-poster-wrapper {
+    aspect-ratio: auto;
+    background: #0b0b0b;
+}
+
+.pred-winner-poster,
+.pred-winner-placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+}
+
+.pred-winner-overlay {
+    position: static;
+    background: #0b0b0b;
+    border-top: 1px solid rgba(212, 168, 75, 0.35);
+    padding: 18px 20px 20px;
+    gap: 2px;
+}
+
+.pred-winner-name {
+    text-shadow: none;
+    margin-bottom: 6px;
+}
+
+.pred-winner-percent {
+    margin-top: 6px;
+    line-height: 1;
+}
+
+body.light-mode .pred-winner-poster-wrapper,
+body.light-mode .pred-winner-overlay {
+    background: #ffffff;
+}
+
+body.light-mode .pred-winner-name {
+    color: #111;
+}
+
+body.light-mode .pred-winner-meta {
+    color: #666;
+}
+
+@media (min-width: 769px) {
+
+    /* Rank number level with the name, and the same left edge on every row */
+    .pred-list-row {
+        align-items: flex-start;
+        border-left: 3px solid transparent;
+        padding-left: 12px;
+    }
+
+    .pred-list-row .stats-list-rank {
+        line-height: 21px;
+    }
+}
+
+/* --- Light theme: gold text dark enough to read on white (borders and icons keep the bright gold) --- */
+body.light-mode .nav-logo,
+body.light-mode .nav-link-special,
+body.light-mode .nav-link-predictions,
+body.light-mode .nav-link.active,
+body.light-mode .page-title span,
+body.light-mode .entry-film,
+body.light-mode .stats-list-count,
+body.light-mode .stats-list-row.is-first .stats-list-name,
+body.light-mode .stats-list-row.is-first .stats-list-rank,
+body.light-mode .pred-list-percent,
+body.light-mode .theme-toggle {
+    color: #8c6a17;
+    opacity: 1;
+}
+
+/* The Predictions nav link forces the bright gold with !important */
+body.light-mode .nav-link-predictions {
+    color: #8c6a17 !important;
+}
+
+/* Light theme badges: silver/gold text on white was nearly invisible */
+body.light-mode .nominee-badge.badge-win {
+    background: rgba(212, 168, 75, 0.16);
+    color: #7a5c12;
+    border-color: rgba(168, 128, 31, 0.55);
+}
+
+body.light-mode .nominee-badge.badge-nom {
+    background: #f3f3f3;
+    color: #555;
+    border-color: #cfcfcf;
+}
+
+body.light-mode .name-text-wrapper .entry-film-line,
+body.light-mode .pred-winner-percent {
+    color: #8c6a17;
+}

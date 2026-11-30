@@ -5,6 +5,8 @@
 let awardsPosition = 0;
 let trendingPosition = 0;
 let marqueeAnimationId = null;
+// Award posters collected for the first row; the second row falls back to them if TMDB fails
+let awardPosterPool = [];
 
 // Initialize home page - called after data is loaded
 async function initHomePage() {
@@ -74,6 +76,7 @@ async function populateAwardsMarquee() {
     // Shuffle and limit to 60 for performance
     allPosters.sort(() => Math.random() - 0.5);
     const limitedPosters = allPosters.slice(0, 60);
+    awardPosterPool = allPosters;
 
     const displayPosters = [...limitedPosters, ...limitedPosters, ...limitedPosters]; // Triple for seamless loop
 
@@ -82,6 +85,7 @@ async function populateAwardsMarquee() {
         img.src = poster.src;
         img.alt = poster.alt;
         img.loading = 'lazy';
+        img.onerror = () => { img.style.visibility = 'hidden'; }; // no broken-image icon or alt text
         marquee.appendChild(img);
     });
 
@@ -115,6 +119,12 @@ async function populateTrendingMarquee() {
         console.warn('Could not fetch trending movies:', err);
     }
 
+    // TMDB unreachable: never leave the row empty, show award posters in a different order
+    if (!trendingPosters.length && awardPosterPool.length) {
+        const fallback = [...awardPosterPool].sort(() => Math.random() - 0.5).slice(0, 40);
+        trendingPosters.push(...fallback);
+    }
+
     const displayPosters = [...trendingPosters, ...trendingPosters, ...trendingPosters]; // Triple for seamless loop
 
     displayPosters.forEach(poster => {
@@ -122,6 +132,7 @@ async function populateTrendingMarquee() {
         img.src = poster.src.replace('w342', 'w185'); // Ensure smaller size for performance
         img.alt = poster.alt;
         img.loading = 'lazy';
+        img.onerror = () => { img.style.visibility = 'hidden'; }; // no broken-image icon or alt text
         marquee.appendChild(img);
     });
 

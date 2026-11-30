@@ -22,6 +22,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 ├── home.js                 # Home page logic (marquees, trending, animations)
 ├── control.js              # Control panel logic (validates data integrity)
 ├── styles.css / mobile.css # Styling (dark/gold premium theme)
+├── modern.css              # Theme layer loaded last (fonts, glass cards, charts); drop its <link> to revert
 ├── firebase-config.js      # Firebase web config (gitignored)
 ├── modules/                # UNUSED legacy category modules (not loaded by any page)
 ├── data/                   # JSON data store
@@ -74,5 +75,5 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - Do NOT run `scrape_and_upload.py` casually — it makes real HTTP requests to Wikipedia/TMDB and uploads to Firebase
 - The `data/` JSON files are large — avoid reading them fully unless necessary
 - `app.js` is ~2.8K lines — prefer targeted search/edit over reading it whole
-- `generate_analysis_json()` also uploads analysis to Firebase — don't call it just to refresh local files
+- `generate_analysis_json()` also uploads analysis to Firebase — don't call it just to refresh local files. `--no-upload` and `--upload-only` both call it, so they still upload `analysis.json`
 - Historical Leading/Supporting `role` labels are unreliable in older seasons (often both winners marked Leading)

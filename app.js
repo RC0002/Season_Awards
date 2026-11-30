@@ -299,7 +299,10 @@ function buildPage() {
             <div class="category-title-section" id="category-title-section">
                 <div class="title-row">
                     <h2 class="category-title" id="current-category-title">Best Film</h2>
-                    <h1 class="page-title">Season Awards Nominations and Winners <span id="year-display"></span></h1>
+                    <div class="page-title">
+                        <span class="category-leader" id="category-leader"></span>
+                        <span class="season-pill" id="year-display"></span>
+                    </div>
                 </div>
                 <div class="category-divider"></div>
             </div>
@@ -544,6 +547,7 @@ function createCategoryCards() {
         card.id = `card-${cat.id}`;
 
         card.innerHTML = `
+            <div class="card-ambient" aria-hidden="true"></div>
             <div class="category-card-inner">
                 <div class="table-wrap">
                     <div class="table-scroll">
@@ -820,6 +824,32 @@ function updateCategoryTitle() {
     } else if (titleSection && isHomePage) {
         titleSection.style.opacity = 0;
     }
+    updateCategoryLeader();
+}
+
+// Header summary: who leads the current category (a win also counts as a nomination)
+function updateCategoryLeader() {
+    const el = document.getElementById('category-leader');
+    if (!el) return;
+    const cat = CONFIG.CATEGORIES[currentCategoryIndex];
+    const entries = (typeof data !== 'undefined' && data && data[cat.id]) || [];
+    let leader = null;
+    entries.forEach(entry => {
+        const outcomes = Object.values(entry.awards || {});
+        const wins = outcomes.filter(o => o === 'Y').length;
+        const noms = outcomes.filter(o => o === 'Y' || o === 'X').length;
+        if (!leader || wins > leader.wins || (wins === leader.wins && noms > leader.noms)) {
+            leader = { entry, wins, noms };
+        }
+    });
+    if (!leader || !leader.noms) {
+        el.innerHTML = '';
+        return;
+    }
+    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    el.innerHTML = `<span class="leader-label">Leading</span>
+        <span class="leader-name">${escapeHtml(leader.entry.name)}</span>
+        <span class="leader-stats">${plural(leader.wins, 'win')} · ${plural(leader.noms, 'nomination')}</span>`;
 }
 
 function updateYearDisplay() {
@@ -1026,6 +1056,7 @@ function showLoading(show) {
 // ============ TABLE RENDERING ============
 function renderAllTables() {
     CONFIG.CATEGORIES.forEach(cat => renderTable(cat.id));
+    updateCategoryLeader();
     // Fetch missing images for entries added via Firebase console
     fetchMissingImages();
 }
@@ -1279,6 +1310,18 @@ function renderTable(categoryId) {
     entries.forEach((entry, index) => {
         tbody.appendChild(createTableRow(entry, categoryId, index, cat.isPerson));
     });
+    updateCardAmbient(categoryId, entries, cat.isPerson);
+}
+
+// Colour behind the glass card: the leaders' posters/photos, heavily blurred by CSS
+function updateCardAmbient(categoryId, entries, isPerson) {
+    const el = document.querySelector(`#card-${categoryId} .card-ambient`);
+    if (!el) return;
+    const paths = entries
+        .map(e => (isPerson ? e.profilePath : e.posterPath))
+        .filter(p => typeof p === 'string' && /^\/[\w.-]+$/.test(p)) // TMDB paths only, safe inside url()
+        .slice(0, 3);
+    el.style.backgroundImage = paths.map(p => `url("${CONFIG.TMDB_IMAGE_BASE}w342${p}")`).join(', ');
 }
 
 function createTableRow(entry, categoryId, index, isPerson) {
@@ -2362,13 +2405,13 @@ function renderPredictionsPage(predictions, container) {
             const supporting = allEntries.filter(e => e.role === 'Supporting');
 
             if (leading.length > 0 || supporting.length > 0) {
-                if (leading.length > 0) groups.push({ title: `${categoryLabels[categoryId].toUpperCase()} - LEADING`, entries: leading });
-                if (supporting.length > 0) groups.push({ title: `${categoryLabels[categoryId].toUpperCase()} - SUPPORTING`, entries: supporting });
+                if (leading.length > 0) groups.push({ title: `${categoryLabels[categoryId]} · Leading`, entries: leading });
+                if (supporting.length > 0) groups.push({ title: `${categoryLabels[categoryId]} · Supporting`, entries: supporting });
             } else {
-                groups.push({ title: categoryLabels[categoryId].toUpperCase(), entries: allEntries });
+                groups.push({ title: categoryLabels[categoryId], entries: allEntries });
             }
         } else {
-            groups.push({ title: categoryLabels[categoryId].toUpperCase(), entries: allEntries });
+            groups.push({ title: categoryLabels[categoryId], entries: allEntries });
         }
 
         groups.forEach(group => {
@@ -2589,7 +2632,9 @@ function analyzeHistoricalPrecursors(allData, excludeSeason = null) {
         total: c.total,
         percentage: pct(c.wins, c.total),
         nomPercentage: pct(c.noms, c.total),
-        precision: pct(c.winHits, c.winCount)
+        precision: pct(c.winHits, c.winCount),
+        winHits: c.winHits,
+        winCount: c.winCount
     });
 
     const smoothed = (hits, count, prior) =>
@@ -2629,74 +2674,148 @@ function analyzeHistoricalPrecursors(allData, excludeSeason = null) {
 }
 
 function renderPrecursorAnalysis(analysis, container) {
+    if (!container) return;
     const categoryLabels = {
         'best-film': 'Best Picture',
         'best-director': 'Best Director',
         'best-actor': 'Best Actor',
         'best-actress': 'Best Actress'
     };
+    const MIN_WINNERS = 5; // below this a "% of winners" is noise (1 of 1 = 100%)
 
     const firstSeason = analysis.seasons?.[0]?.split('_')[0] || '';
     const lastSeason = analysis.seasons?.[analysis.seasons.length - 1]?.split('_')[1] || '';
+    const byWinShare = list => [...list].sort((a, b) => b.percentage - a.percentage || b.nomPercentage - a.nomPercentage);
+    const views = { all: byWinShare(analysis.overall || []) };
+    Object.keys(categoryLabels).forEach(cat => { views[cat] = byWinShare(analysis.byCategory[cat] || []); });
 
-    // Overall chart
-    let html = `
-        <div class="analysis-overall">
-            <h3>Overall Correlation of Awards vs Oscars</h3>
-            <p class="analysis-note">% of times the Oscar winner also won (gold) or was nominated for (grey) the following award, in the seasons and categories it covered (${firstSeason}-${lastSeason})</p>
-            <div class="analysis-bars">
-                ${analysis.overall.map((item, idx) => {
-        // Use standard colors for all items as requested
-        const barColor = 'var(--gold)';
-        const nomBarColor = 'var(--bar-bg-nom)';
-        const isTop = idx < 3;
-        return `
-                        <div class="analysis-bar-row ${isTop ? 'top-predictor' : ''}">
-                            <span class="analysis-label">${item.label}</span>
-                            <div class="analysis-bar-container">
-                                <div class="analysis-bar-nom" style="width: ${item.nomPercentage}%; background: ${nomBarColor}"></div>
-                                <div class="analysis-bar" style="width: ${item.percentage}%; background: ${barColor}"></div>
-                            </div>
-                            <div class="analysis-percent-group">
-                                <span class="analysis-percent">${item.percentage}%</span>
-                                <span class="analysis-percent-nom">${item.nomPercentage}%</span>
-                            </div>
-                            <span class="analysis-detail">(${item.wins}/${item.total})</span>
-                        </div>
-                    `;
-    }).join('')}
+    const finding = (list, view) => {
+        // Headline only from awards with a broad sample: AFI covers 25 Best Picture
+        // winners, SAG or Critics 150 Oscar winners across categories
+        const maxTotal = Math.max(0, ...list.map(item => item.total));
+        const top = list.find(item => item.total >= maxTotal / 2);
+        if (!top) return 'No decided seasons yet';
+        const scope = view === 'all' ? 'the Oscar winner' : `the ${categoryLabels[view]} winner`;
+        return `${escapeHtml(top.label)} is the strongest signal: ${scope} had already won it ${top.percentage}% of the time`;
+    };
+
+    const ticks = [0, 25, 50, 75, 100];
+    const axisRow = `
+        <div class="hx-row hx-axis" aria-hidden="true">
+            <span></span>
+            <div class="hx-ticks">${ticks.map(t => `<span style="left:${t}%">${t}${t === 100 ? '%' : ''}</span>`).join('')}</div>
+            <span class="hx-colhead">Won</span>
+            <span class="hx-colhead">Nom.</span>
+            <span class="hx-colhead hx-n">Oscars</span>
+        </div>`;
+
+    const rowsHtml = list => list.map((item, i) => `
+        <div class="hx-row" data-i="${i}" tabindex="0">
+            <span class="hx-label">${escapeHtml(item.label)}</span>
+            <div class="hx-track">
+                <div class="hx-bar hx-bar-nom" style="width:${item.nomPercentage}%"></div>
+                <div class="hx-bar hx-bar-won" style="width:${item.percentage}%"></div>
             </div>
+            <span class="hx-val hx-val-won">${item.percentage}%</span>
+            <span class="hx-val hx-val-nom">${item.nomPercentage}%</span>
+            <span class="hx-n">${item.total}</span>
+        </div>`).join('');
+
+    const filterButtons = [['all', 'All categories'], ...Object.entries(categoryLabels)]
+        .map(([key, label]) => `<button type="button" class="hx-filter-btn${key === 'all' ? ' active' : ''}" data-view="${key}" aria-pressed="${key === 'all'}">${label.replace('Best ', '')}</button>`)
+        .join('');
+
+    const cards = Object.keys(categoryLabels).map(cat => {
+        const items = (analysis.byCategory[cat] || [])
+            .filter(item => item.winCount >= MIN_WINNERS)
+            .sort((a, b) => b.precision - a.precision || b.winCount - a.winCount)
+            .slice(0, 5);
+        const rows = items.map(item => `
+            <div class="hx-mini-row">
+                <span class="hx-label">${escapeHtml(item.label)}</span>
+                <div class="hx-mini-track"><div class="hx-bar hx-bar-won" style="width:${item.precision}%"></div></div>
+                <span class="hx-val hx-val-won">${item.precision}%</span>
+                <span class="hx-mini-n">${item.winHits}/${item.winCount}</span>
+            </div>`).join('');
+        return `
+            <div class="hx-card">
+                <h4>${categoryLabels[cat]}</h4>
+                ${rows || '<p class="hx-empty">Not enough decided seasons yet</p>'}
+            </div>`;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="hx">
+            <div class="hx-head">
+                <div class="hx-head-text">
+                    <h3 class="hx-title" id="hx-title">${finding(views.all, 'all')}</h3>
+                    <p class="hx-note">Share of Oscar winners ${firstSeason}–${lastSeason} who had won each award or been nominated for it, counting only the seasons and categories it covered. Hover a row for the counts.</p>
+                </div>
+                <div class="hx-legend" aria-hidden="true">
+                    <span><i class="hx-key hx-key-won"></i>Won it</span>
+                    <span><i class="hx-key hx-key-nom"></i>Nominated</span>
+                </div>
+            </div>
+            <div class="hx-filter" role="group" aria-label="Category">${filterButtons}</div>
+            <div class="hx-chart">
+                ${axisRow}
+                <div class="hx-rows" id="hx-rows">${rowsHtml(views.all)}</div>
+            </div>
+            <div class="hx-tooltip" id="hx-tooltip" hidden></div>
         </div>
 
-        <div class="analysis-categories">
-            <h3>Analysis by Category</h3>
-            <p class="analysis-note">Most predictive awards: % of their winners who went on to win the Oscar</p>
-            <div class="analysis-category-grid">
-                ${Object.keys(categoryLabels).map(catId => {
-        const catData = analysis.byCategory[catId] || [];
-        const top3 = catData.slice(0, 3);
-        return `
-                        <div class="analysis-category-card">
-                            <h4>${categoryLabels[catId]}</h4>
-                            <div class="analysis-category-top">
-                                ${top3.map((item, idx) => `
-                                    <div class="top-predictor-row">
-                                        <span class="top-rank">${idx + 1}.</span>
-                                        <span class="top-name">${item.label}</span>
-                                        <div class="top-percentages">
-                                            <span class="top-percent">${item.precision}%</span>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
-    }).join('')}
-            </div>
+        <div class="hx-cats">
+            <h3 class="hx-title">Which precursor winners go on to win the Oscar</h3>
+            <p class="hx-note">Share of each award's winners who then won the Oscar in the same category. Awards with fewer than ${MIN_WINNERS} winners in the sample are left out.</p>
+            <div class="hx-card-grid">${cards}</div>
         </div>
     `;
 
-    container.innerHTML = html;
+    // ---- interactions: category filter + tooltip ----
+    let current = 'all';
+    const rowsEl = container.querySelector('#hx-rows');
+    const titleEl = container.querySelector('#hx-title');
+    const tip = container.querySelector('#hx-tooltip');
+    const hx = container.querySelector('.hx');
+
+    container.querySelectorAll('.hx-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            current = btn.dataset.view;
+            container.querySelectorAll('.hx-filter-btn').forEach(b => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on);
+            });
+            rowsEl.innerHTML = rowsHtml(views[current]);
+            titleEl.innerHTML = finding(views[current], current);
+            tip.hidden = true;
+        });
+    });
+
+    const showTip = (row, x, y) => {
+        const item = views[current][Number(row.dataset.i)];
+        if (!item) return;
+        tip.innerHTML = `<strong>${escapeHtml(item.label)}</strong>
+            <span><i class="hx-key hx-key-won"></i>Won by the Oscar winner: ${item.wins} of ${item.total} (${item.percentage}%)</span>
+            <span><i class="hx-key hx-key-nom"></i>Nominated: ${item.noms} of ${item.total} (${item.nomPercentage}%)</span>`;
+        tip.hidden = false;
+        const box = hx.getBoundingClientRect();
+        const left = Math.min(x - box.left + 16, box.width - tip.offsetWidth - 8);
+        tip.style.left = `${Math.max(8, left)}px`;
+        tip.style.top = `${y - box.top + 16}px`;
+    };
+    rowsEl.addEventListener('mousemove', e => {
+        const row = e.target.closest('.hx-row');
+        if (row) showTip(row, e.clientX, e.clientY); else tip.hidden = true;
+    });
+    rowsEl.addEventListener('mouseleave', () => { tip.hidden = true; });
+    rowsEl.addEventListener('focusin', e => {
+        const row = e.target.closest('.hx-row');
+        if (!row) return;
+        const r = row.getBoundingClientRect();
+        showTip(row, r.left + r.width / 2, r.bottom - 8);
+    });
+    rowsEl.addEventListener('focusout', () => { tip.hidden = true; });
 }
 
 // ============ GLOBAL SCROLL TRACKING ============
