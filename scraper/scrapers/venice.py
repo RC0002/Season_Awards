@@ -3,7 +3,68 @@
 VENICE Awards Scraper
 """
 
+import re
+
+import requests
+
 from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results
+
+IT_WIKI_API = 'https://it.wikipedia.org/w/api.php'
+# Wikimedia asks API clients for a descriptive User-Agent (a browser one gets throttled sooner)
+API_HEADERS = {'User-Agent': 'SeasonAwardsScraper/1.0 (python-requests)'}
+
+
+def english_title(it_title):
+    """English Wikipedia title for an Italian Wikipedia article, without the
+    disambiguation suffix ("The Return (2003 film)" -> "The Return"). None if there
+    is no English article or the request fails."""
+    params = {'action': 'query', 'prop': 'langlinks', 'lllang': 'en', 'titles': it_title,
+              'redirects': 1, 'format': 'json', 'formatversion': 2}
+    try:
+        response = requests.get(IT_WIKI_API, params=params, headers=API_HEADERS, timeout=15)
+        query = response.json().get('query', {})
+    except Exception:
+        return None
+    if query.get('redirects'):
+        return None  # e.g. "Benny Safdie" redirects to the article on both Safdie brothers
+    pages = query.get('pages', [])
+    links = pages[0].get('langlinks') if pages else None
+    if not links:
+        return None
+    return re.sub(r'\s*\([^)]*\)$', '', links[0]['title']).strip() or None
+
+
+def use_english_names(soup, results):
+    """Italian Wikipedia transliterates names ("Il'ja Chržanovskij" for Ilya Khrzhanovsky).
+    The other awards come from English Wikipedia, so a linked winner takes the title of the
+    English article about the same person; rows then merge and TMDB finds the photo.
+    Film titles are left alone: English article titles can differ from the festival
+    listing ("DAU" vs "Dau")."""
+    linked = {}
+    for a in soup.find_all('a', title=True):
+        text = a.get_text(strip=True)
+        if text and text not in linked:
+            linked[text] = a['title']
+    cache = {}
+
+    def english(name):
+        title = linked.get(name)
+        if not title:
+            return name
+        if title not in cache:
+            cache[title] = english_title(title)
+        new = cache[title]
+        # Same person, different spelling: a different word count means another article
+        if new and new != name and len(new.split()) == len(name.split()):
+            print(f"    Venice: '{name}' -> '{new}' (English Wikipedia)")
+            return new
+        return name
+
+    for cat in ('best-director', 'best-actor', 'best-actress'):
+        for entry in results.get(cat, []):
+            entry['name'] = english(entry['name'])
+    return results
+
 
 def scrape_venice(ceremony_num):
     """
@@ -389,6 +450,8 @@ def scrape_venice(ceremony_num):
 
         current = current.next_sibling
     
+    use_english_names(soup, results)
+
     total = sum(len(v) for v in results.values())
     print(f"    Venice {ceremony_num}: Found {total} entries (Films: {len(results['best-film'])}, Dir: {len(results['best-director'])}, Actor: {len(results['best-actor'])}, Actress: {len(results['best-actress'])})")
     return results

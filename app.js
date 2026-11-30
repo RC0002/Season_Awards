@@ -347,6 +347,18 @@ function setupMobileMenu() {
 
     if (!toggleBtn || !navLinks) return;
 
+    // Cascade order for the mobile menu: --i counts from the top (opening),
+    // --i-up from the bottom (closing runs in reverse)
+    const links = [...navLinks.querySelectorAll('.nav-link')];
+    links.forEach((link, i) => {
+        link.style.setProperty('--i', i);
+        link.style.setProperty('--i-up', links.length - 1 - i);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && topNav.classList.contains('mobile-menu-open')) toggleMenu();
+    });
+
     function toggleMenu() {
         const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
         toggleBtn.setAttribute('aria-expanded', !isExpanded);

@@ -138,11 +138,13 @@
   ],
   "best-director": [
     {
-      "name": "Il'ja Chržanovskij",
+      "name": "Ilya Khrzhanovsky",
       "film": "DAU",
       "awards": {
         "venice": "Y"
-      }
+      },
+      "profilePath": "/93NDSHiogQ03SN6Z57e73Q8qCiy.jpg",
+      "tmdbId": 107821
     },
     {
       "name": "Mike Leigh",

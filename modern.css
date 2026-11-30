@@ -176,13 +176,33 @@ body.light-mode .theme-toggle {
     white-space: nowrap;
 }
 
-/* Season year: plain gold text next to the leader line (no pill) */
+/* Season year: plain gold text above the leader line (no pill) */
 .page-title .season-pill {
     color: var(--gold-hi);
-    font-size: 15px;
+    font-family: var(--font-display);
+    font-size: 22px;
     font-weight: 600;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+/* Desktop: year on top, leader line under it, both flush right */
+@media (min-width: 769px) {
+    .page-title {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+    }
+
+    .page-title .season-pill {
+        order: -1;
+    }
+
+    .category-leader {
+        justify-content: flex-end;
+        text-align: right;
+    }
 }
 
 body.light-mode .page-title .season-pill {
@@ -255,9 +275,12 @@ body.light-mode .category-card-inner {
         backdrop-filter: blur(8px);
         color: #cfae6a;
         font-family: var(--font-ui);
-        font-size: 11px;
+        /* shrinks with the window so "Academy" fits its ~5% column */
+        font-size: clamp(9.5px, 0.78vw, 11px);
         font-weight: 600;
-        letter-spacing: 0;
+        letter-spacing: -0.01em;
+        padding-left: 0;
+        padding-right: 0;
         border-bottom: 1px solid var(--stroke-gold);
     }
 
@@ -1132,5 +1155,161 @@ body.light-mode .category-card-inner tr:nth-child(even) td {
 
     body.light-mode .category-card-inner {
         background: rgba(255, 255, 255, 0.96);
+    }
+}
+
+/* ============ MOBILE MENU (same pattern as Topina, in gold) ============ */
+/* Full-screen panel under the bar, big bold entries cascading in, hamburger on
+   the right turning into an X; logo, year and theme fade out while it is open.
+   Closing is the exact reverse: entries leave bottom-up, then the panel fades. */
+@media (max-width: 900px) {
+    :root {
+        --mnav-h: var(--header-height);
+    }
+
+    .nav-container {
+        justify-content: space-between;
+    }
+
+    .nav-logo {
+        position: static;
+        transform: none;
+        order: 0;
+    }
+
+    .nav-actions {
+        order: 2;
+        margin-left: auto;
+        transition: opacity 0.25s ease, visibility 0s;
+    }
+
+    .mobile-menu-toggle {
+        order: 3;
+        margin: 0 -4px 0 4px;
+        padding: 10px 8px;
+    }
+
+    .nav-logo {
+        transition: opacity 0.25s ease, visibility 0s;
+    }
+
+    .top-nav.mobile-menu-open .nav-logo,
+    .top-nav.mobile-menu-open .nav-actions {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    /* The old dimmed backdrop is not needed: the panel covers the page */
+    .mobile-menu-overlay {
+        display: none;
+    }
+
+    .nav-links,
+    body.light-mode .nav-links {
+        position: fixed;
+        top: var(--mnav-h);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        height: auto;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 22px 22px 32px;
+        overflow-y: auto;
+        border: none;
+        box-shadow: none;
+        background: rgba(6, 6, 8, 0.94);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        backdrop-filter: blur(24px) saturate(140%);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        /* closing: wait for the entries to leave, then fade the panel */
+        transition: opacity 0.28s ease 0.5s, visibility 0s linear 0.78s;
+    }
+
+    body.light-mode .nav-links {
+        background: rgba(251, 250, 247, 0.96);
+    }
+
+    .mobile-menu-open .nav-links,
+    body.light-mode .mobile-menu-open .nav-links {
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.28s ease, visibility 0s;
+    }
+
+    /* Big gold entries */
+    .nav-links .nav-link,
+    body.light-mode .nav-links .nav-link {
+        display: block;
+        width: auto;
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        padding: 6px 6px;
+        border: none;
+        border-radius: 8px;
+        background: var(--gold-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        box-shadow: none;
+        /* cascade: top-down when opening, bottom-up when closing */
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.36s ease, transform 0.36s ease;
+        transition-delay: calc(var(--i-up, 0) * 0.04s);
+    }
+
+    .mobile-menu-open .nav-links .nav-link,
+    body.light-mode .mobile-menu-open .nav-links .nav-link {
+        opacity: 0.72;
+        transform: none;
+        transition-delay: calc(var(--i, 0) * 0.04s);
+    }
+
+    .mobile-menu-open .nav-links .nav-link.active,
+    .mobile-menu-open .nav-links .nav-link:hover,
+    body.light-mode .mobile-menu-open .nav-links .nav-link.active,
+    body.light-mode .mobile-menu-open .nav-links .nav-link:hover {
+        opacity: 1;
+    }
+
+    .nav-links .nav-link.active,
+    body.light-mode .nav-links .nav-link.active {
+        background: var(--gold-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        box-shadow: none;
+    }
+
+    .nav-separator {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --mnav-h: 56px;
+    }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    .nav-links,
+    .nav-links .nav-link {
+        transition: none;
     }
 }
