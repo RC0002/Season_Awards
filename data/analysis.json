@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T22:42:30.516605",
+  "generated": "2026-11-30T22:44:09.443084",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -5528,9 +5528,9 @@
       },
       "venice": {
         "best-film": {
-          "nominations": 2,
-          "winners": 2,
-          "status": "ok",
+          "nominations": 1,
+          "winners": 1,
+          "status": "error",
           "expected": 2
         },
         "best-director": {
