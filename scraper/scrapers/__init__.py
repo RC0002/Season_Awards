@@ -11,7 +11,7 @@ import time
 from urllib.parse import unquote
 
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 # TMDB v3 key (read-only, also used client-side). Override with the TMDB_API_KEY env var.
 TMDB_API_KEY = os.environ.get('TMDB_API_KEY', "4399b8147e098e80be332f172d1fe490")
@@ -171,6 +171,39 @@ def own_text(li):
             continue
         parts.append(node.get_text(separator=' ') if hasattr(node, 'get_text') else str(node))
     return ' '.join(' '.join(parts).split())
+
+
+_NAME_FILM_SPLIT = re.compile(r'\s*[–—]\s*|\s+-\s+')
+
+
+def person_and_film(li):
+    """
+    "Name – Film as Character" read from the item's own text, not from its links:
+    unlinked names ("Matt Damon – Invictus as François Pienaar") used to take the
+    first link (the character), and "Joel Coen and Ethan Coen – Film" took the
+    second person as the film. The film is the item's first italic title.
+    Returns (name, film) or None when the item is not in that form.
+    """
+    text = re.sub(r'\[[^\]]*\]|[‡†*]', '', own_text(li))
+    parts = _NAME_FILM_SPLIT.split(text, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    name = ' '.join(parts[0].split()).strip(' ,')
+    if len(name) < 2 or len(name.split()) > 9:
+        return None
+    film = None
+    for node in li.children:
+        if not isinstance(node, Tag) or node.name in ('ul', 'ol'):
+            continue
+        i_tag = node if node.name == 'i' else node.find('i')
+        if i_tag:
+            film = re.sub(r'\[[^\]]*\]|[‡†*]', '', i_tag.get_text(' ', strip=True))
+            film = re.sub(r'[\s\-–—]+$', '', film)
+            break
+    if not film:
+        film = re.split(r'\s+as\s+', parts[1], maxsplit=1)[0].strip()
+    film = ' '.join(film.split())
+    return (name, film) if film else None
 
 
 def init_results():

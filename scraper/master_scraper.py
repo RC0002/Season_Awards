@@ -15,7 +15,7 @@ import requests
 sys.stdout.reconfigure(encoding='utf-8')
 
 from scrapers import (CEREMONY_MAP, URL_TEMPLATES, TMDB_API_KEY, TMDB_BASE_URL,
-                      fetch_page, ordinal, current_season_year)
+                      fetch_page, ordinal, current_season_year, person_and_film)
 from scrapers.gg import scrape_gg_old_format
 from scrapers.sag import scrape_sag_old_format
 from scrapers.afi import scrape_afi
@@ -175,10 +175,13 @@ def parse_nominees_from_cell(cell, category_type, award_name):
         
         full_text = li.get_text()
         is_winner = li.find('b') is not None or '‡' in full_text
-        
+
         # Get film name for person categories
         film = None
-        if category_type in ['director', 'actor']:
+        parsed = person_and_film(li) if category_type in ['director', 'actor'] else None
+        if parsed:
+            name, film = parsed
+        elif category_type in ['director', 'actor']:
             all_links = li.find_all('a')
             for link in all_links[1:]:
                 link_text = link.get_text().strip()

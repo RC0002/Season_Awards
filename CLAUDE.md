@@ -52,6 +52,9 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - `CEREMONY_MAP` is generated from per-award offsets; never hand-edit year tables
 - `scraper/data_quality.py` is the safety net: `consolidate()` (called by `merge_results`) cleans titles and merges rows split by title variants / missing film (never two different films, never conflicting outcomes); `find_issues()` runs before upload and blocks seasons with problems
 - Parsers: read list items with `own_text(li)` (winner `<li>` often nests the other nominees) and split "Name – Film" only on en/em dash or a spaced hyphen (bare hyphens are part of names/titles: "Lee Byung-hun", "Spider-Man")
+- Person lines are read from text ("Name – *Film* as Character" via `scrapers.person_and_film`), not from the first/second link: unlinked names and duos ("Joel Coen and Ethan Coen") broke the link-based reading
+- `data_quality.norm_name` treats "&"/"and", "Joel & Ethan Coen"/"Joel Coen and Ethan Coen", "Joon-ho"/"Joon Ho" and "Jr."/", Jr." as the same person, so such variants are merged instead of splitting a person's awards across rows
+- Venice is the only award scraped from Italian Wikipedia: winners and films take the English article title, read from the Italian article page's language links (not the API, which throttles); redirects and different-word-count names are rejected
 - `--force` re-uploads only the requested seasons (it no longer uploads the whole history)
 - Each award's scraper lives only in `scraper/scrapers/<award>.py` (no duplicates in master_scraper.py)
 - Run tests with `py -m pytest` (no network). Add a fixture via `scraper/tests/make_fixtures.py` when changing a parser

@@ -41,6 +41,7 @@ def clean_title(title):
     t = re.sub(r'\s*\(tie\)', '', t, flags=re.I)    # "Dune (TIE)"
     t = _DISTRIBUTOR.sub('', t)
     t = re.sub(r'^[\s\-–—|:,]+', '', t)            # leading "- " left by a split
+    t = re.sub(r'[\s\-–—|:,]+$', '', t)            # trailing " —" (Annie: "Early Man —")
     return ' '.join(t.split())
 
 
@@ -50,6 +51,7 @@ def _strip_accents(s):
 
 def norm_title(title):
     t = _strip_accents(clean_title(title) or '').lower()
+    t = re.sub(r'\s&\s', ' and ', t)                 # "Extremely Loud & Incredibly Close" 
     m = re.match(r'^(.*), (the|a|an)$', t)            # "Curious Case Of Benjamin Button, The"
     if m:
         t = f'{m.group(2)} {m.group(1)}'
@@ -77,7 +79,19 @@ def same_title(a, b):
 
 
 def norm_name(name):
-    return ' '.join(_strip_accents(name).lower().split())
+    """Key for "same person": ignores case, accents, punctuation and the duo spelling.
+    "Bong Joon-ho" = "Bong Joon Ho", "Leslie Odom, Jr." = "Leslie Odom Jr.",
+    "Joel & Ethan Coen" = "Joel Coen and Ethan Coen"."""
+    n = _strip_accents(name).lower()
+    n = re.sub(r'\s*&\s*', ' and ', n)
+    n = re.sub(r'[.,]', ' ', n)
+    parts = [p.split() for p in n.split(' and ')]
+    # Shared surname written once: "joel and ethan coen" -> "joel coen and ethan coen"
+    if len(parts) == 2 and len(parts[0]) == 1 and len(parts[1]) >= 2:
+        parts[0].append(parts[1][-1])
+    n = ' and '.join(' '.join(p) for p in parts)
+    n = n.replace('-', ' ')
+    return ' '.join(n.split())
 
 
 def _title_badness(title):

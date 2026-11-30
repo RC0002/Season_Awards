@@ -4,35 +4,104 @@ VENICE Awards Scraper
 """
 
 import re
+from urllib.parse import quote, unquote
 
 import requests
+from bs4 import BeautifulSoup
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results
+from . import CEREMONY_MAP, URL_TEMPLATES, HTTP_HEADERS, fetch_page, ordinal, init_results
 
-IT_WIKI_API = 'https://it.wikipedia.org/w/api.php'
-# Wikimedia asks API clients for a descriptive User-Agent (a browser one gets throttled sooner)
-API_HEADERS = {'User-Agent': 'SeasonAwardsScraper/1.0 (python-requests)'}
+IT_WIKI = 'https://it.wikipedia.org/wiki/'
+
+
+def _title_from_url(url):
+    return unquote(url.rsplit('/wiki/', 1)[-1]).replace('_', ' ')
 
 
 def english_title(it_title):
-    """English Wikipedia title for an Italian Wikipedia article, without the
-    disambiguation suffix ("The Return (2003 film)" -> "The Return"). None if there
-    is no English article or the request fails."""
-    params = {'action': 'query', 'prop': 'langlinks', 'lllang': 'en', 'titles': it_title,
-              'redirects': 1, 'format': 'json', 'formatversion': 2}
+    """English Wikipedia title for an Italian Wikipedia article, read from the article
+    page itself (its language links), without the disambiguation suffix:
+    "Il segreto di Vera Drake" -> "Vera Drake". None if there is no English article,
+    if the Italian title is a redirect to another article ("Benny Safdie" -> the Safdie
+    brothers) or if the request fails. Plain page loads, not the API: the API throttles
+    anonymous clients after a few dozen calls."""
+    url = IT_WIKI + quote(it_title.replace(' ', '_'), safe="()'!,")
     try:
-        response = requests.get(IT_WIKI_API, params=params, headers=API_HEADERS, timeout=15)
-        query = response.json().get('query', {})
+        response = requests.get(url, headers=HTTP_HEADERS, timeout=15)
     except Exception:
         return None
-    if query.get('redirects'):
-        return None  # e.g. "Benny Safdie" redirects to the article on both Safdie brothers
-    pages = query.get('pages', [])
-    links = pages[0].get('langlinks') if pages else None
-    if not links:
+    if response.status_code != 200:
         return None
-    return re.sub(r'\s*\([^)]*\)$', '', links[0]['title']).strip() or None
+    soup = BeautifulSoup(response.text, 'html.parser')
+    canonical = soup.find('link', rel='canonical')
+    if canonical and canonical.get('href'):
+        if _title_from_url(canonical['href']).lower() != it_title.replace('_', ' ').lower():
+            return None
+    link = soup.find('a', attrs={'hreflang': 'en'})
+    if not link or not link.get('href'):
+        return None
+    return re.sub(r'\s*\([^)]*\)$', '', _title_from_url(link['href'])).strip() or None
 
+
+_LEADING_A = re.compile(r"^(?:a|ad)\s+(?=[A-ZÀ-ÖØ-Þ0-9])")   # "a The Wrestler", "a Shirin Neshat"
+_TRAILING_PAREN = re.compile(r"\s*\([^)]*\)\s*$")              # "Brian de Palma (USA)"
+_REF = re.compile(r"\[[^\]]*\]")
+
+
+def _own_tags(li, name):
+    """Tags of a list item outside its nested lists."""
+    out = []
+    for node in li.children:
+        if getattr(node, 'name', None) in ('ul', 'ol'):
+            continue
+        if getattr(node, 'name', None) == name:
+            out.append(node)
+        elif hasattr(node, 'find_all'):
+            out.extend(node.find_all(name))
+    return out
+
+
+def _clean(text):
+    return ' '.join(_REF.sub('', text or '').split()).strip(' ,;:')
+
+
+def fix_from_markup(li, entry, cat):
+    """Italian Wikipedia marks the winning title in italics and the person in bold.
+    Reading them from the markup avoids the regex debris: "a The Wrestler",
+    "Il segreto" (cut at "di" in "Il segreto di Vera Drake"), "Il clan ( El Clan ) (Argentina)"."""
+    italics = [_clean(i.get_text(' ', strip=True)) for i in _own_tags(li, 'i')]
+    italics = [t for t in italics if t]
+    bolds = [b for b in _own_tags(li, 'b') if not b.find_parent('i')]
+    bolds = [_clean(b.get_text(' ', strip=True)) for b in bolds]
+    bolds = [t for t in bolds if t and 'leone' not in t.lower() and 'coppa' not in t.lower()]
+    if cat == 'best-film':
+        if italics:
+            entry['name'] = italics[0]
+    else:
+        # Each person takes the first title after their own name: one item can hold two
+        # winners ("Amat Escalante per La región salvaje e Andrei Konchalovsky per Paradise")
+        film_after = None
+        seen_name = False
+        for node in li.descendants:
+            if getattr(node, 'name', None) in ('ul', 'ol'):
+                break
+            if getattr(node, 'name', None) == 'b' and not node.find_parent('i'):
+                text = _clean(node.get_text(' ', strip=True))
+                seen_name = bool(text) and (text in entry['name'] or entry['name'] in text)
+            elif seen_name and getattr(node, 'name', None) == 'i':
+                film_after = _clean(node.get_text(' ', strip=True)) or None
+                break
+        if entry.get('film') and (film_after or italics):
+            entry['film'] = film_after or italics[0]
+        for b in bolds:
+            if b in entry['name'] or entry['name'] in b:
+                entry['name'] = b
+                break
+    entry['name'] = _LEADING_A.sub('', _clean(entry['name']))
+    if cat != 'best-film':
+        entry['name'] = _TRAILING_PAREN.sub('', entry['name'])
+    if entry.get('film'):
+        entry['film'] = _LEADING_A.sub('', _clean(entry['film']))
 
 def use_english_names(soup, results):
     """Italian Wikipedia transliterates names ("Il'ja Chržanovskij" for Ilya Khrzhanovsky).
@@ -47,22 +116,28 @@ def use_english_names(soup, results):
             linked[text] = a['title']
     cache = {}
 
-    def english(name):
+    def english(name, person=True):
         title = linked.get(name)
         if not title:
             return name
         if title not in cache:
             cache[title] = english_title(title)
         new = cache[title]
+        if not new or new.lower() == name.lower():
+            return name  # no English article, or only the capitalisation differs ("DAU"/"Dau")
         # Same person, different spelling: a different word count means another article
-        if new and new != name and len(new.split()) == len(name.split()):
+        if not person or len(new.split()) == len(name.split()):
             print(f"    Venice: '{name}' -> '{new}' (English Wikipedia)")
             return new
         return name
 
+    for entry in results.get('best-film', []):
+        entry['name'] = english(entry['name'], person=False)
     for cat in ('best-director', 'best-actor', 'best-actress'):
         for entry in results.get(cat, []):
             entry['name'] = english(entry['name'])
+            if entry.get('film'):
+                entry['film'] = english(entry['film'], person=False)
     return results
 
 
@@ -136,6 +211,15 @@ def scrape_venice(ceremony_num):
 
     # Helper function to parse awards from li items
     def parse_venice_li(li, results, forced_category=None):
+        before = {cat: len(v) for cat, v in results.items()}
+        _parse_venice_li(li, results, forced_category)
+        for cat, entries in results.items():
+            for entry in entries[before[cat]:]:
+                if not entry.get('_from_markup'):
+                    fix_from_markup(li, entry, cat)
+                    entry['_from_markup'] = True
+
+    def _parse_venice_li(li, results, forced_category=None):
         nested_ul = li.find('ul')
         text = li.get_text(" ", strip=True)
         # Remove nested UL text if present to process the main line
@@ -151,7 +235,7 @@ def scrape_venice(ceremony_num):
         # 1. EXCLUSIONS for special awards
         # "Leone d'oro alla carriera", "Leone d'oro speciale", "Gran Premio della Giuria" are NOT the main prizes we track.
         # Exception: "Premio speciale per la regia" IS a director award we WANT.
-        if "carriera" in text_lower or "ensemble" in text_lower:
+        if "carriera" in text_lower or "ensemble" in text_lower or "dell'opera" in text_lower:
             return
         
         # Skip "speciale" UNLESS it's specifically for "regia"
@@ -450,6 +534,9 @@ def scrape_venice(ceremony_num):
 
         current = current.next_sibling
     
+    for entries in results.values():
+        for entry in entries:
+            entry.pop('_from_markup', None)
     use_english_names(soup, results)
 
     total = sum(len(v) for v in results.values())

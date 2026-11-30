@@ -3,7 +3,7 @@
 GG Awards Scraper
 """
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results
+from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results, person_and_film
 
 def scrape_gg_old_format(tables_or_soup, award_key):
     """
@@ -263,12 +263,18 @@ def scrape_gg_old_format(tables_or_soup, award_key):
                         if len(name) < 2:
                             continue
                         
-                        # For actors/directors, get film name FIRST (before dedup check)
+                        # For actors/directors, get film name FIRST (before dedup check).
+                        # Read "Name – Film as Character" from the text: links mislead when the
+                        # name is not linked ("Matt Damon – Invictus as [François Pienaar]").
                         entry_film = ''
                         if key in ['best-actor', 'best-actress', 'best-director']:
-                            all_links = li.find_all('a')
-                            if len(all_links) >= 2:
-                                entry_film = all_links[1].get_text().strip()
+                            parsed = person_and_film(li)
+                            if parsed:
+                                name, entry_film = parsed
+                            else:
+                                all_links = li.find_all('a')
+                                if len(all_links) >= 2:
+                                    entry_film = all_links[1].get_text().strip()
                         
                         # Skip if already seen (use name+film as unique key)
                         seen_key = f"{name}|{entry_film}"
