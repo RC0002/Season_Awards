@@ -1079,8 +1079,8 @@
       "tmdbId": 566101
     },
     {
-      "name": "Gugu Mbatha",
-      "film": "Raw",
+      "name": "Gugu Mbatha-Raw",
+      "film": "Belle",
       "awards": {
         "bifa": "Y"
       },
@@ -1368,11 +1368,12 @@
       "tmdbId": 227454
     },
     {
-      "name": "Cheng Pei",
-      "film": "pei",
+      "name": "Cheng Pei-pei",
+      "film": "Lilting",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/2l8UII2blRKYUNlPZloTugku2zD.jpg"
     },
     {
       "name": "Sameena Jabeen Ahmed",

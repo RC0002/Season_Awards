@@ -712,14 +712,16 @@
       "film": "Ali & Ava",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/3t7kB3miBr9bvGIs1948MLDpUQM.jpg"
     },
     {
       "name": "Philip Barantini",
       "film": "Boiling Point",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/8v03JkqIDNm6TnaTuCiD929bexm.jpg"
     },
     {
       "name": "Sean Durkin",
@@ -735,7 +737,8 @@
       "film": "The Souvenir Part II",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/sF5ZZ8b51u4yNeoahJQD1UQfLHk.jpg"
     }
   ],
   "best-actor": [

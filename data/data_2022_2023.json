@@ -465,7 +465,8 @@
       "film": "Decision to Leave",
       "awards": {
         "bafta": "X",
-        "cannes": "Y"
+        "cannes": "Y",
+        "astra": "X"
       },
       "profilePath": "/jsSFCVB7MhuVbSLwTgESiXEiNjt.jpg",
       "tmdbId": 10099
@@ -606,13 +607,6 @@
       "profilePath": "/vXEqrYSSqeAssUanykR3h98KfXz.jpg"
     },
     {
-      "name": "Park Chan",
-      "awards": {
-        "astra": "X"
-      },
-      "film": "wook"
-    },
-    {
       "name": "Oliver Hermanus",
       "film": "Living",
       "awards": {
@@ -625,7 +619,8 @@
       "film": "Good Luck to You, Leo Grande",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/7TnCR9KmcfNG1Yv0kjcEePXVsg0.jpg"
     },
     {
       "name": "Sebastián Lelio",
@@ -640,7 +635,8 @@
       "film": "Blue Jean",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/x9cx7YFnfAjdcvnhvJ99ixIGYHC.jpg"
     },
     {
       "name": "Kogonada",

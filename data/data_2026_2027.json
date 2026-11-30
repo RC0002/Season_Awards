@@ -7,6 +7,133 @@
       },
       "posterPath": "/ly8Zf4McOMane0caBwnmuft6TTM.jpg",
       "tmdbId": 1511780
+    },
+    {
+      "name": "Clarissa",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/9qS8heXhQdLoyGsqZHHb3HkrK62.jpg",
+      "tmdbId": 1630464
+    },
+    {
+      "name": "Club Kid",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "tmdbId": 1585239
+    },
+    {
+      "name": "The Debut",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+      "tmdbId": 1391239
+    },
+    {
+      "name": "Dreams in Nightmares",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/j5dxzoXeQB9pmOnO0TjSoMDceSk.jpg",
+      "tmdbId": 1308858
+    },
+    {
+      "name": "The Invite",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
+      "tmdbId": 950028
+    },
+    {
+      "name": "Josephine",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
+      "tmdbId": 1299329
+    },
+    {
+      "name": "Mouse",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/iKBFfOCdeu21lxxLxWaSAXxkmJ5.jpg",
+      "tmdbId": 1241052
+    },
+    {
+      "name": "Paper Tiger",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
+      "tmdbId": 1381273
+    },
+    {
+      "name": "Primetime",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+      "tmdbId": 1375441
+    },
+    {
+      "name": "Teenage Sex and Death at Camp Miasma",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/jcGvB76v8p1sqYXXkBetWASV0uM.jpg",
+      "tmdbId": 1240889
+    },
+    {
+      "name": "Your Mother Your Mother Your Mother",
+      "awards": {
+        "gotham": "X"
+      },
+      "posterPath": "/58g3PjU11nBszOWc836lC8t2Mzi.jpg",
+      "tmdbId": 1437396
+    },
+    {
+      "name": "Effi o Blaenau",
+      "awards": {
+        "bifa": "X"
+      },
+      "posterPath": "/u14qwIqaGl676NnM0tPSYoxsJZc.jpg"
+    },
+    {
+      "name": "Elsinore",
+      "awards": {
+        "bifa": "X"
+      },
+      "posterPath": "/kohUtEueIVyDXC30MaOdi36aAwn.jpg",
+      "tmdbId": 1599230
+    },
+    {
+      "name": "I See Buildings Fall like Lightning",
+      "awards": {
+        "bifa": "X"
+      },
+      "posterPath": "/qoHvMUCuSwdtSZZQpLrZebjVXHg.jpg",
+      "tmdbId": 1455247
+    },
+    {
+      "name": "Queen at Sea",
+      "awards": {
+        "bifa": "X"
+      },
+      "posterPath": "/ueYawr1nldKchzyP8Q9KJpn31SK.jpg",
+      "tmdbId": 1021848
+    },
+    {
+      "name": "Tender Loving Care",
+      "awards": {
+        "bifa": "X"
+      },
+      "posterPath": "/ritUkpIiQU1IofeQdG4RFMrSu9J.jpg",
+      "tmdbId": 1370191
     }
   ],
   "best-director": [
@@ -16,6 +143,87 @@
       "awards": {
         "venice": "Y"
       }
+    },
+    {
+      "name": "Mike Leigh",
+      "awards": {
+        "gotham": "X",
+        "bifa": "X"
+      },
+      "film": "Tender Loving Care",
+      "profilePath": "/vicxsud2ejTWcG8u5bU3aiX0ief.jpg"
+    },
+    {
+      "name": "Ryusuke Hamaguchi",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "All of a Sudden",
+      "profilePath": "/dwvo9EKhFlIXoe8d7u9LtF0XnNR.jpg",
+      "tmdbId": 1487492
+    },
+    {
+      "name": "Sandra Wollner",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Everytime",
+      "profilePath": "/sf6WmnyMHJRbq75xOUJIDspaKQU.jpg",
+      "tmdbId": 1589053
+    },
+    {
+      "name": "Andrey Zvyagintsev",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Minotaur",
+      "profilePath": "/zBvUhqznHopl4AFVqVTJDXBOSGG.jpg",
+      "tmdbId": 68519
+    },
+    {
+      "name": "Jane Schoenbrun",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Teenage Sex and Death at Camp Miasma",
+      "profilePath": "/gHqq6STc0lnPFXs8CuZ6fZMwMPA.jpg",
+      "tmdbId": 1827119
+    },
+    {
+      "name": "Clio Barnard",
+      "film": "I See Buildings Fall like Lightning",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/3t7kB3miBr9bvGIs1948MLDpUQM.jpg",
+      "tmdbId": 229604
+    },
+    {
+      "name": "Andrew Haigh",
+      "film": "A Long Winter",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/kP9cbEzPh9mswRq47ey7PIaaWbA.jpg",
+      "tmdbId": 586002
+    },
+    {
+      "name": "Mark Jenkin",
+      "film": "Rose of Nevada",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/pHRY0UTPHZhP8JNKwg9LpxyRU6R.jpg",
+      "tmdbId": 1540861
+    },
+    {
+      "name": "Simon Stone",
+      "film": "Elsinore",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/1zPGrAPePV1fRSxR45vS3ndz9aD.jpg",
+      "tmdbId": 38785
     }
   ],
   "best-actor": [
@@ -23,10 +231,138 @@
       "name": "John Malkovich",
       "film": "Wild Horse Nine",
       "awards": {
-        "venice": "Y"
+        "venice": "Y",
+        "gotham": "X"
       },
       "profilePath": "/7GoOdGNc4ra1L0F5nJTkmIB37iu.jpg",
       "tmdbId": 6949
+    },
+    {
+      "name": "Andrew Scott",
+      "awards": {
+        "gotham": "X",
+        "bifa": "X"
+      },
+      "film": "Elsinore",
+      "profilePath": "/4F8XpjyQCvtuu21WFm5d8RF5Rl.jpg",
+      "tmdbId": 125660
+    },
+    {
+      "name": "Tom Courtenay",
+      "awards": {
+        "gotham": "X",
+        "bifa": "X"
+      },
+      "film": "Queen at Sea",
+      "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg"
+    },
+    {
+      "name": "Mahershala Ali",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Your Mother Your Mother Your Mother",
+      "profilePath": "/9ZmSejm5lnUVY5IJ1iNx2QEjnHb.jpg",
+      "tmdbId": 932967
+    },
+    {
+      "name": "John Early",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Maddie's Secret",
+      "profilePath": "/gQ0nZXm11wnB7kvk4Oz2zIeisLx.jpg",
+      "tmdbId": 1542758
+    },
+    {
+      "name": "Ian McKellen",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "The Christophers",
+      "profilePath": "/5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg",
+      "tmdbId": 1327
+    },
+    {
+      "name": "John Turturro",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "The Only Living Pickpocket in New York",
+      "profilePath": "/6O9W9cJW0kCqMzYeLupV9oH0ftn.jpg",
+      "tmdbId": 1241
+    },
+    {
+      "name": "Adam Driver",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Paper Tiger",
+      "profilePath": "/b5w381C8Z33D1iF30KT4k8tJNsk.jpg",
+      "tmdbId": 1023139
+    },
+    {
+      "name": "Andrew Garfield",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Artificial",
+      "profilePath": "/beO5YvbTjrr5yy8hW26KVDMSr35.jpg",
+      "tmdbId": 37625
+    },
+    {
+      "name": "Skyler Gisondo",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Primetime",
+      "profilePath": "/4oywya1Roukq6FJFuWjU5z61WUg.jpg",
+      "tmdbId": 61263
+    },
+    {
+      "name": "Channing Tatum",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Josephine",
+      "profilePath": "/a6RUGyodDsJLzb0ypXnrks2ol1G.jpg",
+      "tmdbId": 38673
+    },
+    {
+      "name": "Jonathan Jules",
+      "film": "Florid",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/6aoDGdUOSEM9OGh1ckG9ORfyhup.jpg",
+      "tmdbId": 2011573
+    },
+    {
+      "name": "Tut Nyuot",
+      "film": "Animol",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/nnQCY629iCcf5veJ7pJVG6onMgC.jpg",
+      "tmdbId": 2362672
+    },
+    {
+      "name": "Sekou Diaby",
+      "film": "Animol",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/hMMfgROdg2PCnShii47JyRUAnHC.jpg",
+      "tmdbId": 2992096
+    },
+    {
+      "name": "Bill Pullman",
+      "film": "Everybody Digs Bill Evans",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/AlLhgmcX5zh3frPT82OSPY9gqXO.jpg",
+      "tmdbId": 8984
     }
   ],
   "best-actress": [
@@ -36,8 +372,139 @@
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/ev7ShFvkPttMVlCfQU6dvNEEzmk.jpg",
-      "tmdbId": 2986668
+      "profilePath": "/ev7ShFvkPttMVlCfQU6dvNEEzmk.jpg"
+    },
+    {
+      "name": "Gillian Anderson",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Teenage Sex and Death at Camp Miasma",
+      "profilePath": "/3Ny8ZYahb33vpqNEPNCE2IOXPew.jpg",
+      "tmdbId": 12214
+    },
+    {
+      "name": "Jeon Do-yeon",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Possible Love",
+      "profilePath": "/ev2tT7ZbReE06rZy7SX0Mv8evZ7.jpg",
+      "tmdbId": 20737
+    },
+    {
+      "name": "Julianne Moore",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "The Debut",
+      "profilePath": "/3YF19rWusxWfEI59ZM33dFhasRq.jpg",
+      "tmdbId": 1231
+    },
+    {
+      "name": "Sophie Okonedo",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Clarissa",
+      "profilePath": "/tG5XragN8l5Npg6viwEmvVKwt2r.jpg",
+      "tmdbId": 2598
+    },
+    {
+      "name": "Esmé Creed-Miles",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Sense and Sensibility",
+      "profilePath": "/hmGkEC4OWsyDe7ZGVkZ7e1RjViD.jpg",
+      "tmdbId": 79510
+    },
+    {
+      "name": "Penélope Cruz",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "The Invite",
+      "profilePath": "/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
+      "tmdbId": 955
+    },
+    {
+      "name": "Sandra Hüller",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Fatherland",
+      "profilePath": "/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg",
+      "tmdbId": 7152
+    },
+    {
+      "name": "Kate O'Flynn",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Tender Loving Care",
+      "profilePath": "/xgQteVK9coyTuXc40WJIyx3TxfU.jpg",
+      "tmdbId": 65446
+    },
+    {
+      "name": "Tao Okamoto",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "All of a Sudden",
+      "profilePath": "/ztnb6OVslOSaTILOvGVpUOCY88W.jpg",
+      "tmdbId": 1156024
+    },
+    {
+      "name": "Juliette Binoche",
+      "film": "Queen at Sea",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/htdZZIroEyJaeHQAUTqokNfkPgl.jpg"
+    },
+    {
+      "name": "Erin Doherty",
+      "film": "Faith",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/brqo9iAILtnkWj1WaQKUCNxLGfQ.jpg",
+      "tmdbId": 2121856
+    },
+    {
+      "name": "Leisa Gwenllian",
+      "film": "Effi o Blaenau",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/ev60YsyEBHWyrO38iRU68Vz9U3l.jpg"
+    },
+    {
+      "name": "Anna Calder-Marshall",
+      "film": "Queen at Sea",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/3SirMyLWytJDRRpgEZh8A5QRGOX.jpg"
+    },
+    {
+      "name": "Claire Foy",
+      "film": "Ink",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/pI1lOswQWZRhc8TKu0MESulw9uF.jpg",
+      "tmdbId": 120932
+    },
+    {
+      "name": "Billie Piper",
+      "film": "Elsinore",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/yCzwrP8iPQac943hW3nNA4ViuDd.jpg",
+      "tmdbId": 26076
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-29T17:28:29.201121",
+  "generated": "2026-11-30T11:35:08.970640",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -14036,27 +14036,27 @@
       },
       "gotham": {
         "best-film": {
-          "nominations": 0,
+          "nominations": 11,
           "winners": 0,
-          "status": "pending",
-          "expected": 10
+          "status": "ok",
+          "expected": 11
         },
         "best-director": {
-          "nominations": 0,
+          "nominations": 5,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 5
         },
         "best-actor": {
-          "nominations": 0,
+          "nominations": 11,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 0,
+          "nominations": 9,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 10
         }
       },
@@ -14114,27 +14114,27 @@
       },
       "bifa": {
         "best-film": {
-          "nominations": 0,
+          "nominations": 5,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 5
         },
         "best-director": {
-          "nominations": 0,
+          "nominations": 5,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 5
         },
         "best-actor": {
-          "nominations": 0,
+          "nominations": 6,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 6
         },
         "best-actress": {
-          "nominations": 0,
+          "nominations": 6,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 6
         }
       },

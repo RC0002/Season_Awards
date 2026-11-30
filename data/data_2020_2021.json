@@ -1161,7 +1161,8 @@
         "sag": "Y",
         "critics": "X",
         "lafca": "Y",
-        "spirit": "Y"
+        "spirit": "Y",
+        "astra": "Y"
       },
       "profilePath": "/rSoSAX85gvPNSWmWXcCaJ2eBPrp.jpg",
       "tmdbId": 1080935
@@ -1303,15 +1304,6 @@
       "role": "Supporting",
       "profilePath": "/8DAd9knKivHR4CCStxlNEQXzjIh.jpg",
       "tmdbId": 1038
-    },
-    {
-      "name": "Youn Yuh",
-      "awards": {
-        "astra": "Y"
-      },
-      "film": "jung",
-      "profilePath": "/rSoSAX85gvPNSWmWXcCaJ2eBPrp.jpg",
-      "tmdbId": 1080935
     },
     {
       "name": "Glenn Close",

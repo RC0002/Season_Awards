@@ -955,7 +955,8 @@
       "role": "Leading",
       "awards": {
         "gg": "X",
-        "gotham": "X"
+        "gotham": "X",
+        "astra": "X"
       },
       "profilePath": "/j7SUd9Qi8iOxgrQGb3nQyEYcXur.jpg",
       "tmdbId": 25002
@@ -1019,15 +1020,6 @@
       },
       "profilePath": "/dW5U5yrIIPmMjRThR9KT2xH6nTz.jpg",
       "tmdbId": 25072
-    },
-    {
-      "name": "Lee Byung",
-      "awards": {
-        "astra": "X"
-      },
-      "film": "hun",
-      "profilePath": "/j7SUd9Qi8iOxgrQGb3nQyEYcXur.jpg",
-      "tmdbId": 25002
     },
     {
       "name": "Brendan Fraser",
@@ -1099,7 +1091,8 @@
       "awards": {
         "spirit": "X"
       },
-      "film": "Lucky Lu"
+      "film": "Lucky Lu",
+      "profilePath": "/tkROVkn6yoqF3AcQ4hneOursHXR.jpg"
     },
     {
       "name": "Théodore Pellerin",
@@ -1185,7 +1178,8 @@
       "film": "I Swear",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "profilePath": "/rRDFMBujtG0pZXpozYiIqUxM9Hh.jpg"
     }
   ],
   "best-actress": [
@@ -1627,7 +1621,8 @@
       "awards": {
         "spirit": "X"
       },
-      "film": "Rebuilding"
+      "film": "Rebuilding",
+      "profilePath": "/ruLDXHnKA4aHEQCcFGDAJ7bLTdt.jpg"
     },
     {
       "name": "Maxine Peake",

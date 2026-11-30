@@ -1195,7 +1195,8 @@
       "awards": {
         "critics": "X",
         "lafca": "X",
-        "spirit": "Y"
+        "spirit": "Y",
+        "astra": "X"
       },
       "profilePath": "/wmzMng0em26kja1iouCswHflMSj.jpg",
       "tmdbId": 2309757
@@ -1462,14 +1463,6 @@
       "role": "Supporting",
       "profilePath": "/lfW2cDigTcvuoe4k6UfCdGVE1R6.jpg",
       "tmdbId": 2227
-    },
-    {
-      "name": "Zhao Shu",
-      "awards": {
-        "astra": "X"
-      },
-      "film": "zhen",
-      "profilePath": "/ml7qxU3Z8N3xphUMHZaN6L2iID1.jpg"
     },
     {
       "name": "Karen Allen",
