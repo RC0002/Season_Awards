@@ -125,7 +125,8 @@
         "pga": "X",
         "lafca": "X",
         "spirit": "X",
-        "adg": "X"
+        "adg": "X",
+        "wga": "X"
       },
       "posterPath": "/6NkJ4gnLrvLj0PZDW6sNM85JMbj.jpg",
       "tmdbId": 2013
@@ -210,7 +211,7 @@
       "tmdbId": 2009
     },
     {
-      "name": "Lussuria - Seduzione e tradimento ( Se, jie )",
+      "name": "Lust, Caution",
       "awards": {
         "venice": "Y"
       },
@@ -351,15 +352,6 @@
       "tmdbId": 35
     },
     {
-      "name": "Le scaphandre et le papillon (The Diving Bell and the Butterfly)",
-      "awards": {
-        "wga": "X"
-      },
-      "screenplay_type": "Adapted",
-      "posterPath": "/6NkJ4gnLrvLj0PZDW6sNM85JMbj.jpg",
-      "tmdbId": 2013
-    },
-    {
       "name": "Zodiac",
       "awards": {
         "wga": "X"
@@ -488,8 +480,12 @@
         "oscar": "Y",
         "gg": "X",
         "critics": "Y",
-        "nyfcc": "Y"
-      }
+        "nyfcc": "Y",
+        "dga": "Y",
+        "bafta": "Y"
+      },
+      "profilePath": "/rgVaJNkZCgMarUcZuUAsVfXMWk3.jpg",
+      "tmdbId": 1223
     },
     {
       "name": "Paul Thomas Anderson",
@@ -515,27 +511,13 @@
       "tmdbId": 510
     },
     {
-      "name": "Joel Coen",
-      "film": "Ethan Coen",
-      "awards": {
-        "bafta": "Y"
-      },
-      "profilePath": "/rgVaJNkZCgMarUcZuUAsVfXMWk3.jpg",
-      "tmdbId": 1223
-    },
-    {
-      "name": "Joel & Ethan Coen",
-      "film": "No Country for Old Men",
-      "awards": {
-        "dga": "Y"
-      }
-    },
-    {
-      "name": "Brian de Palma (USA)",
+      "name": "Brian De Palma",
       "film": "Redacted",
       "awards": {
         "venice": "Y"
-      }
+      },
+      "profilePath": "/bdOEznqMT4IHPJL6PWk1JowPsOJ.jpg",
+      "tmdbId": 1150
     },
     {
       "name": "Anton Corbijn",
@@ -795,7 +777,7 @@
     },
     {
       "name": "Brad Pitt",
-      "film": "L'assassinio di Jesse James per mano del codardo Robert Ford",
+      "film": "The Assassination of Jesse James by the Coward Robert Ford",
       "awards": {
         "venice": "Y"
       },

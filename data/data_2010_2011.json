@@ -210,7 +210,7 @@
       "tmdbId": 44603
     },
     {
-      "name": "a Somewhere",
+      "name": "Somewhere",
       "awards": {
         "venice": "Y"
       },
@@ -472,11 +472,13 @@
       "tmdbId": 6431
     },
     {
-      "name": "a Álex de la Iglesia",
-      "film": "Ballata dell'odio e dell'amore ( Balada triste de trompeta )",
+      "name": "Álex de la Iglesia",
+      "film": "The Last Circus",
       "awards": {
         "venice": "Y"
-      }
+      },
+      "profilePath": "/n67diBAoT58ODgqXNHHyPWIE1Nc.jpg",
+      "tmdbId": 57865
     },
     {
       "name": "Olivier Assayas",

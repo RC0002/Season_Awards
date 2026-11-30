@@ -264,7 +264,8 @@
       "name": "Extremely Loud & Incredibly Close",
       "awards": {
         "oscar": "X",
-        "critics": "X"
+        "critics": "X",
+        "adg": "X"
       },
       "posterPath": "/6pszViNvKr1r31pP7gJNYDHEx5P.jpg",
       "tmdbId": 64685
@@ -441,14 +442,6 @@
       },
       "posterPath": "/keGfSvCmYj7CvdRx36OdVrAEibE.jpg",
       "tmdbId": 1865
-    },
-    {
-      "name": "Extremely Loud and Incredibly Close",
-      "awards": {
-        "adg": "X"
-      },
-      "posterPath": "/6pszViNvKr1r31pP7gJNYDHEx5P.jpg",
-      "tmdbId": 64685
     }
   ],
   "best-director": [

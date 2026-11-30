@@ -76,7 +76,8 @@
         "gotham": "X",
         "wga": "X",
         "adg": "X",
-        "spirit": "Y"
+        "spirit": "Y",
+        "venice": "Y"
       },
       "posterPath": "/6OTR8dSoNGjWohJNo3UhIGd3Tj.jpg",
       "tmdbId": 12163
@@ -189,14 +190,6 @@
       },
       "posterPath": "/60tQXho1pIxH4tCfArJ80u6I82h.jpg",
       "tmdbId": 179798
-    },
-    {
-      "name": "a The Wrestler",
-      "awards": {
-        "venice": "Y"
-      },
-      "posterPath": "/awXiQSoc3Cjp21GPDO7iewegMP4.jpg",
-      "tmdbId": 642673
     },
     {
       "name": "Palme d'Or",
@@ -411,11 +404,13 @@
       "tmdbId": 7467
     },
     {
-      "name": "Aleksej Alekseevič German",
-      "film": "Bumažnyj soldat",
+      "name": "Aleksei Alekseivich German",
+      "film": "Paper Soldier",
       "awards": {
         "venice": "Y"
-      }
+      },
+      "profilePath": "/u8wlnGIOGO2NudItUdymlZ9UsAn.jpg",
+      "tmdbId": 72195
     },
     {
       "name": "Nuri Bilge Ceylan",

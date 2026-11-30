@@ -29,7 +29,8 @@
         "critics": "Y",
         "pga": "Y",
         "wga": "X",
-        "adg": "Y"
+        "adg": "Y",
+        "venice": "Y"
       },
       "genre": "Drama",
       "posterPath": "/9zfwPffUXpBrEP26yp0q1ckXDcj.jpg",
@@ -211,14 +212,6 @@
       },
       "posterPath": "/tYzFuYXmT8LOYASlFCkaPiAFAl0.jpg",
       "tmdbId": 339403
-    },
-    {
-      "name": "La forma dell'acqua - The Shape of Water ( The Shape of Water )",
-      "awards": {
-        "venice": "Y"
-      },
-      "posterPath": "/9zfwPffUXpBrEP26yp0q1ckXDcj.jpg",
-      "tmdbId": 399055
     },
     {
       "name": "The Square",
@@ -461,7 +454,7 @@
     },
     {
       "name": "Xavier Legrand",
-      "film": "L'affido ( Jusqu'à la garde )",
+      "film": "Custody",
       "awards": {
         "venice": "Y"
       },
@@ -708,7 +701,7 @@
     },
     {
       "name": "Kamil al-Basha",
-      "film": "L'insulto",
+      "film": "The Insult",
       "awards": {
         "venice": "Y"
       }

@@ -48,7 +48,8 @@
         "nbr": "Y",
         "critics": "X",
         "pga": "X",
-        "adg": "Y"
+        "adg": "Y",
+        "venice": "Y"
       },
       "genre": "Comedy",
       "posterPath": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
@@ -231,14 +232,6 @@
       },
       "posterPath": "/s2VLjcykJfwplJNGT5iEeCA0mRx.jpg",
       "tmdbId": 850165
-    },
-    {
-      "name": "Povere creature! ( Poor Things )",
-      "awards": {
-        "venice": "Y"
-      },
-      "posterPath": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
-      "tmdbId": 792307
     },
     {
       "name": "Air",

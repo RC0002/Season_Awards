@@ -114,7 +114,8 @@
       "awards": {
         "bafta": "X",
         "nbr": "Y",
-        "bifa": "Y"
+        "bifa": "Y",
+        "venice": "Y"
       },
       "posterPath": "/556fElboCLlEmP8UULaYosU45Bc.jpg",
       "tmdbId": 11109
@@ -204,14 +205,6 @@
       "note": "Director: Michael Moore",
       "posterPath": "/1WQgOCJj22zF7Bsr0pIBgGBr71q.jpg",
       "tmdbId": 1777
-    },
-    {
-      "name": "Il segreto",
-      "awards": {
-        "venice": "Y"
-      },
-      "posterPath": "/g631O1PrivmGT0tpMQXOdvXiq0j.jpg",
-      "tmdbId": 263354
     },
     {
       "name": "The Terminal",
@@ -440,7 +433,7 @@
     },
     {
       "name": "Kim Ki-duk",
-      "film": "Ferro 3 - La casa vuota",
+      "film": "3-Iron",
       "awards": {
         "venice": "Y"
       },

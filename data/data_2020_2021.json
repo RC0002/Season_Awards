@@ -798,7 +798,8 @@
         "gg": "X",
         "bafta": "X",
         "sag": "X",
-        "critics": "X"
+        "critics": "X",
+        "astra": "X"
       },
       "profilePath": "/pDA11JMNAGQGJo7nRpZHp7pdp9N.jpg",
       "tmdbId": 1254614
@@ -1070,15 +1071,6 @@
       "film": "Promising Young Woman",
       "profilePath": "/xMAatohXadCfz9ipvqvIaTLwOmV.jpg",
       "tmdbId": 115128
-    },
-    {
-      "name": "Leslie Odom, Jr.",
-      "awards": {
-        "astra": "X"
-      },
-      "film": "One Night in Miami...",
-      "profilePath": "/pDA11JMNAGQGJo7nRpZHp7pdp9N.jpg",
-      "tmdbId": 1254614
     },
     {
       "name": "Cosmo Jarvis",

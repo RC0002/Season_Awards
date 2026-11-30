@@ -457,18 +457,6 @@
       "tmdbId": 39
     },
     {
-      "name": "Bong Joon-ho",
-      "film": "Parasite",
-      "awards": {
-        "oscar": "Y",
-        "critics": "Y",
-        "bafta": "X",
-        "lafca": "Y"
-      },
-      "profilePath": "/stwnTvZAoD8gEJEDHpDQyLCyDy5.jpg",
-      "tmdbId": 21684
-    },
-    {
       "name": "Quentin Tarantino",
       "awards": {
         "gg": "X",
@@ -487,7 +475,8 @@
       "film": "Uncut Gems",
       "awards": {
         "critics": "X",
-        "spirit": "Y"
+        "spirit": "Y",
+        "nyfcc": "Y"
       }
     },
     {
@@ -543,7 +532,11 @@
       "name": "Bong Joon Ho",
       "awards": {
         "gg": "X",
-        "dga": "X"
+        "dga": "X",
+        "oscar": "Y",
+        "critics": "Y",
+        "bafta": "X",
+        "lafca": "Y"
       },
       "film": "Parasite",
       "profilePath": "/stwnTvZAoD8gEJEDHpDQyLCyDy5.jpg",
@@ -646,13 +639,6 @@
       },
       "profilePath": "/5FuAWpePS3R5UcIysUrmeNZEGFe.jpg",
       "tmdbId": 55251
-    },
-    {
-      "name": "Josh and Benny Safdie",
-      "awards": {
-        "nyfcc": "Y"
-      },
-      "film": "Uncut Gems"
     }
   ],
   "best-actor": [

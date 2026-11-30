@@ -15,7 +15,8 @@
         "wga": "Y",
         "spirit": "Y",
         "gotham": "X",
-        "nyfcc": "Y"
+        "nyfcc": "Y",
+        "venice": "Y"
       },
       "genre": "Drama",
       "posterPath": "/aByfQOQBNa4CMFwIgq3QrqY2ZHh.jpg",
@@ -203,14 +204,6 @@
       "note": "Director: Jean-Pierre and Luc Dardenne",
       "posterPath": "/dk7ZpsVKLt2nwjQZZIde0WP4oQV.jpg",
       "tmdbId": 11490
-    },
-    {
-      "name": "I segreti",
-      "awards": {
-        "venice": "Y"
-      },
-      "posterPath": "/wNDc7bdu2M3zTJFS4qE7XWge9tV.jpg",
-      "tmdbId": 96703
     },
     {
       "name": "Wallace & Gromit: The Curse of the Were-Rabbit",

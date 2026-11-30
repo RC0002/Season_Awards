@@ -112,7 +112,8 @@
         "afi": "Y",
         "critics": "X",
         "nbr": "Y",
-        "lafca": "X"
+        "lafca": "X",
+        "nyfcc": "Y"
       },
       "genre": "Drama",
       "posterPath": "/x7A59t6ySylr1L7aubOQEA480vM.jpg",
@@ -186,7 +187,7 @@
       "tmdbId": 5955
     },
     {
-      "name": "Monsoon Wedding - Matrimonio indiano ( Monsoon Wedding )",
+      "name": "Monsoon Wedding",
       "awards": {
         "venice": "Y"
       },
@@ -370,14 +371,6 @@
       },
       "posterPath": "/wXYKA6s6iFSYerh0nwb2zySFKvB.jpg",
       "tmdbId": 23305
-    },
-    {
-      "name": "Mulholland Dr.",
-      "awards": {
-        "nyfcc": "Y"
-      },
-      "posterPath": "/x7A59t6ySylr1L7aubOQEA480vM.jpg",
-      "tmdbId": 1018
     }
   ],
   "best-director": [
@@ -465,7 +458,7 @@
     },
     {
       "name": "Babak Payami",
-      "film": "Il voto è segreto (Raye Makhfi)",
+      "film": "Secret Ballot",
       "awards": {
         "venice": "Y"
       }

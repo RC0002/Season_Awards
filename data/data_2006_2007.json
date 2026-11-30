@@ -475,12 +475,13 @@
       "film": "Little Miss Sunshine",
       "awards": {
         "bafta": "X",
-        "spirit": "Y"
+        "spirit": "Y",
+        "dga": "X"
       }
     },
     {
       "name": "Alain Resnais",
-      "film": "Cuori ( Coeurs )",
+      "film": "Private Fears in Public Places",
       "awards": {
         "venice": "Y"
       },
@@ -538,13 +539,6 @@
       },
       "profilePath": "/dk7EK0mbUxgoDr7ki9kgYHu4cZs.jpg",
       "tmdbId": 15557
-    },
-    {
-      "name": "Jonathan Dayton & Valerie Faris",
-      "film": "Little Miss Sunshine",
-      "awards": {
-        "dga": "X"
-      }
     },
     {
       "name": "William Condon",

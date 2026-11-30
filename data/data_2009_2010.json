@@ -216,7 +216,7 @@
       "tmdbId": 16523
     },
     {
-      "name": "a Lebanon",
+      "name": "Lebanon",
       "awards": {
         "venice": "Y"
       },
@@ -489,8 +489,8 @@
       "tmdbId": 2710
     },
     {
-      "name": "a Shirin Neshat",
-      "film": "Donne senza uomini",
+      "name": "Shirin Neshat",
+      "film": "Women Without Men",
       "awards": {
         "venice": "Y"
       },
@@ -817,7 +817,8 @@
       "awards": {
         "oscar": "X",
         "sag": "X",
-        "critics": "X"
+        "critics": "X",
+        "gg": "X"
       },
       "profilePath": "/andBr2Vvf5Gj54gFyoz7ctBKLBj.jpg",
       "tmdbId": 1892
@@ -906,13 +907,6 @@
       "role": "Leading",
       "profilePath": "/aYB3SQm3h6ZyAdlbGyiNfakjx56.jpg",
       "tmdbId": 72873
-    },
-    {
-      "name": "François Pienaar",
-      "awards": {
-        "gg": "X"
-      },
-      "role": "Supporting"
     },
     {
       "name": "Viggo Mortensen",
@@ -1247,11 +1241,14 @@
       "tmdbId": 37058
     },
     {
-      "name": "The Proposal",
+      "name": "Sandra Bullock",
       "awards": {
         "gg": "X"
       },
-      "role": "Leading"
+      "role": "Leading",
+      "film": "The Proposal",
+      "profilePath": "/iYk1dueFEQpJwriOgMdnhyDDeDz.jpg",
+      "tmdbId": 18277
     },
     {
       "name": "Julia Roberts",

@@ -255,7 +255,7 @@
       "tmdbId": 555604
     },
     {
-      "name": "Tutta la bellezza e il dolore - All the Beauty and the Bloodshed",
+      "name": "All the Beauty and the Bloodshed",
       "awards": {
         "venice": "Y"
       },
@@ -427,7 +427,8 @@
         "critics": "Y",
         "bafta": "X",
         "astra": "Y",
-        "spirit": "Y"
+        "spirit": "Y",
+        "dga": "Y"
       },
       "film": "Everything Everywhere All at Once"
     },
@@ -478,13 +479,6 @@
         "bafta": "Y"
       },
       "profilePath": "/st8iwTbaPHmX0lOiyGFC4sIcA8H.jpg"
-    },
-    {
-      "name": "Daniel Kwan & Daniel Scheinert",
-      "film": "Everything Everywhere All at Once",
-      "awards": {
-        "dga": "Y"
-      }
     },
     {
       "name": "Luca Guadagnino",
