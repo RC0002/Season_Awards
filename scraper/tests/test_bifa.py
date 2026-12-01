@@ -41,3 +41,12 @@ def test_matches_verified_data(monkeypatch):
     with open(os.path.join(DATA_DIR, 'data_2014_2015.json'), encoding='utf-8') as f:
         expected = _rows(json.load(f))
     assert _rows(_scrape(monkeypatch)) == expected
+
+
+def test_lead_and_supporting_roles(monkeypatch):
+    result = _scrape(monkeypatch)
+    roles = {(e['name'], e.get('role')) for cat in ('best-actor', 'best-actress') for e in result[cat]}
+    assert ('Gugu Mbatha-Raw', 'Leading') in roles      # Best Actress
+    assert ('Brendan Gleeson', 'Leading') in roles      # Best Actor
+    assert ('Andrew Scott', 'Supporting') in roles      # Best Supporting Actor
+    assert ('Imelda Staunton', 'Supporting') in roles   # Best Supporting Actress

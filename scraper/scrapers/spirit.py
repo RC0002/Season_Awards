@@ -89,6 +89,10 @@ def scrape_spirit_logic(url):
                 elif 'best supporting female' in header_text:
                     cat_found = 'best-actress'
                 
+                # Lead / Supporting comes from the category itself: early in the season
+                # Gotham, BIFA and Spirit are the only sources, so nothing else sets it
+                role = 'Supporting' if 'supporting' in header_text else 'Leading'
+
                 if not cat_found or i >= len(data_cells):
                     continue
                 
@@ -174,6 +178,7 @@ def scrape_spirit_logic(url):
                                 if gender == 1: # Female
                                     target_cat = 'best-actress'
                                     
+                            entry['role'] = role
                             results[target_cat].append(entry)
                     
                     elif cat_found == 'best-actress':
@@ -189,6 +194,7 @@ def scrape_spirit_logic(url):
                             entry = {'name': person_name, 'awards': {'spirit': award_val}}
                             if film_name:
                                 entry['film'] = film_name
+                            entry['role'] = role
                             results['best-actress'].append(entry)
     
     total = sum(len(v) for v in results.values())

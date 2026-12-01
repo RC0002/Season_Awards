@@ -72,3 +72,10 @@ def test_before_ceremony_has_only_nominees(monkeypatch):
     assert names['Ryusuke Hamaguchi'] == 'All of a Sudden'
     assert names['Mahershala Ali'] == 'Your Mother Your Mother Your Mother'
     assert names['Tom Courtenay'] == 'Queen at Sea'  # "as Character" stripped
+
+    # Lead / Supporting comes from the Gotham category (nothing else sets it this early)
+    roles = {e['name']: e.get('role') for cat in ('best-actor', 'best-actress') for e in result[cat]}
+    assert roles['Mahershala Ali'] == 'Leading'
+    assert roles['Julianne Moore'] == 'Leading'
+    assert roles['Tom Courtenay'] == 'Supporting'
+    assert roles['Penélope Cruz'] == 'Supporting'

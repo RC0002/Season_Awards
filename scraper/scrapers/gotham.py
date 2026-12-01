@@ -18,9 +18,9 @@ def _category_of(header):
     if 'best director' in header:
         return 'best-director'
     if 'lead performance' in header or 'outstanding lead' in header:
-        return 'performance'
+        return 'lead'
     if 'supporting performance' in header or 'outstanding supporting' in header:
-        return 'performance'
+        return 'supporting'
     return None
 
 
@@ -106,7 +106,7 @@ def scrape_gotham(year):
             if category_type == 'best-film':
                 cat, entry = 'best-film', {'name': name, 'awards': {'gotham': outcome}}
             else:
-                if category_type == 'performance':
+                if category_type in ('lead', 'supporting'):
                     # "Name – Film as Character" (sometimes "Name as Character – Film")
                     name = re.split(r'\s+as\s+', name, maxsplit=1)[0].strip()
                     if film:
@@ -117,6 +117,8 @@ def scrape_gotham(year):
                 entry = {'name': name, 'awards': {'gotham': outcome}}
                 if film:
                     entry['film'] = film
+                if category_type in ('lead', 'supporting'):
+                    entry['role'] = 'Leading' if category_type == 'lead' else 'Supporting'
 
             if name in seen[cat]:
                 continue

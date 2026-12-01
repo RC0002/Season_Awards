@@ -61,8 +61,6 @@ def scrape_bifa_logic(url):
             
             for i, header in enumerate(headers):
                 header_text = header.get_text(separator=' ').strip().lower()
-                # print(f"DEBUG: Header '{header_text}'")
-                print(f"DEBUG: Header '{header_text}'")
                 
                 cat_found = None
                 
@@ -88,6 +86,10 @@ def scrape_bifa_logic(url):
                 elif 'best supporting actress' in header_text:
                     cat_found = 'best-actress-direct'
                 
+                # Lead / Supporting comes from the category itself: early in the season
+                # Gotham, BIFA and Spirit are the only sources, so nothing else sets it
+                role = 'Supporting' if 'supporting' in header_text else 'Leading'
+
                 if not cat_found or i >= len(data_cells):
                     continue
                 
@@ -146,6 +148,7 @@ def scrape_bifa_logic(url):
                                 'film': film_name,
                                 'awards': {'bifa': 'Y' if is_winner else 'X'}
                             }
+                            entry['role'] = role
                             results[target_cat].append(entry)
                     
                     elif cat_found == 'best-actor-direct':
@@ -162,6 +165,7 @@ def scrape_bifa_logic(url):
                                 'film': film_name,
                                 'awards': {'bifa': 'Y' if is_winner else 'X'}
                             }
+                            entry['role'] = role
                             results['best-actor'].append(entry)
                     
                     elif cat_found == 'best-actress-direct':
@@ -178,6 +182,7 @@ def scrape_bifa_logic(url):
                                 'film': film_name,
                                 'awards': {'bifa': 'Y' if is_winner else 'X'}
                             }
+                            entry['role'] = role
                             results['best-actress'].append(entry)
 
     total = sum(len(v) for v in results.values())
@@ -327,11 +332,14 @@ def scrape_bifa_section_format(soup):
                     'awards': {'bifa': 'Y' if is_winner else 'X'}
                 })
             else:
-                 results[final_cat].append({
+                 entry = {
                     'name': name,
                     'film': film,
                     'awards': {'bifa': 'Y' if is_winner else 'X'}
-                })
+                 }
+                 if final_cat in ('best-actor', 'best-actress'):
+                     entry['role'] = 'Supporting' if 'supporting' in text else 'Leading'
+                 results[final_cat].append(entry)
 
     total = sum(len(v) for v in results.values())
     print(f"    BIFA (Section): Found {total} entries (F:{len(results['best-film'])}, D:{len(results['best-director'])}, A:{len(results['best-actor'])}, As:{len(results['best-actress'])})")
