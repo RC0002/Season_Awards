@@ -38,7 +38,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 │   ├── scrapers/               # Per-award scraper modules; __init__.py = CEREMONY_MAP, URL_TEMPLATES, season logic
 │   ├── tests/                  # pytest suite (offline, fixtures in tests/fixtures)
 ├── ScraperWPF.cs           # C# WPF desktop launcher (build with build_wpf.bat; .exe is gitignored)
-├── .github/workflows/      # deploy.yml (GitHub Pages on push to main); scrape.yml (weekly scrape → pull request, no upload)
+├── .github/workflows/      # deploy.yml (GitHub Pages on push to main). Scraping is run by hand, never from CI
 ```
 
 ## Key Conventions
@@ -62,7 +62,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - Run tests with `py -m pytest` (no network). Add a fixture via `scraper/tests/make_fixtures.py` when changing a parser
 - Past seasons in `data/` are NEVER re-scraped. They may be corrected only for verified errors, carefully: check every change against the original (no award lost or added), review ambiguous cases with the user, keep a backup. A person on two rows for two DIFFERENT films is legitimate — never merge those
 - Run with: `python scraper/scrape_and_upload.py`
-- `--local-only` scrapes and saves files without touching Firebase at all (not even analysis.json); `firebase_upload` is imported lazily so it runs without the service account. The weekly CI workflow uses it and opens a PR; uploading stays manual (`--upload-only`)
+- `--local-only` scrapes and saves files without touching Firebase at all (not even analysis.json); `firebase_upload` is imported lazily so it runs without the service account
 
 ### Frontend
 - Pure vanilla JS — no frameworks, no build tools
