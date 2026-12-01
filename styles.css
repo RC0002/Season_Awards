@@ -1210,24 +1210,166 @@ footer {
     font-size: 11px;
 }
 
-/* ============ LOADING ============ */
-.loading-overlay {
+/* ============ LOADING: film countdown leader ============ */
+/* Centred loader from index.html. "boot" = first load, an opaque page; afterwards a
+   frosted layer over the page (season changes). */
+.app-loader {
+    --leader-gold: #d4a84b;
+    --leader-line: rgba(212, 168, 75, 0.45);
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.9);
-    display: none;
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    z-index: 2000;
+    gap: 20px;
+    background: rgba(6, 6, 7, 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
 }
 
-.loading-overlay.active {
-    display: flex;
+.app-loader.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.25s ease, visibility 0s;
 }
 
-.loading-text {
-    color: var(--gold);
-    font-size: 16px;
+.app-loader.boot {
+    background: #060607 radial-gradient(900px 480px at 50% 40%, rgba(212, 168, 75, 0.12), transparent 70%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body.light-mode .app-loader {
+    --leader-gold: #a57a1f;
+    --leader-line: rgba(140, 106, 23, 0.4);
+    background: rgba(251, 250, 247, 0.75);
+}
+
+body.light-mode .app-loader.boot {
+    background: #fbfaf7 radial-gradient(900px 480px at 50% 40%, rgba(212, 168, 75, 0.16), transparent 70%);
+}
+
+/* The leader: two rings, a crosshair, a sweep turning once a second, 3-2-1 */
+.leader {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    border: 2px solid var(--leader-line);
+    overflow: hidden;
+}
+
+.leader::after {
+    /* inner ring */
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--leader-line);
+}
+
+.leader-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0turn, rgba(212, 168, 75, 0.05) 0.55turn, rgba(212, 168, 75, 0.42) 0.999turn, transparent 1turn);
+    animation: leader-sweep 1s linear infinite;
+}
+
+.leader-cross::before,
+.leader-cross::after {
+    content: '';
+    position: absolute;
+    background: var(--leader-line);
+}
+
+.leader-cross::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+}
+
+.leader-cross::after {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+}
+
+.leader-num i {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-style: normal;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--leader-gold);
+    opacity: 0;
+    animation: leader-num 3s step-end infinite;
+}
+
+/* each number shows for one turn of the sweep */
+.leader-num i:nth-child(2) { animation-delay: -2s; }
+.leader-num i:nth-child(3) { animation-delay: -1s; }
+
+.app-loader-title {
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    background: var(--gold-grad, linear-gradient(135deg, #f6dc98, #d9ae55 45%, #a97f28));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.app-loader-text {
+    margin-top: -12px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+/* Later loads: just the leader, the page stays recognisable behind the glass */
+.app-loader:not(.boot) .app-loader-title,
+.app-loader:not(.boot) .app-loader-text {
+    display: none;
+}
+
+@keyframes leader-sweep {
+    to { transform: rotate(1turn); }
+}
+
+@keyframes leader-num {
+    0% { opacity: 1; }
+    33.333% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leader-sweep {
+        animation: none;
+    }
+
+    .leader-num i {
+        animation: none;
+    }
+
+    .leader-num i:last-child {
+        opacity: 1;
+    }
 }
 
 /* ============ HINT ============ */

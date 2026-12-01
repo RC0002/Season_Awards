@@ -320,10 +320,6 @@ function buildPage() {
             
             <div class="swipe-indicators" id="swipe-indicators"></div>
         </main>
-        
-        <div class="loading-overlay" id="loading">
-            <div class="loading-text">Loading...</div>
-        </div>
     `;
 
     setupNavigation();
@@ -1061,8 +1057,16 @@ function updateSyncStatus(status) {
     }
 }
 
+// The loader lives in index.html: opaque at start-up ("boot"), frosted glass on later loads
 function showLoading(show) {
-    document.getElementById('loading').classList.toggle('active', show);
+    const loader = document.getElementById('loading');
+    if (!loader) return;
+    loader.classList.toggle('active', show);
+    if (!show) {
+        setTimeout(() => {
+            if (!loader.classList.contains('active')) loader.classList.remove('boot');
+        }, 450);
+    }
 }
 
 // ============ TABLE RENDERING ============
@@ -2331,6 +2335,12 @@ async function showPredictionsPage() {
         // (We'll modify renderPredictionsPage slightly or just use the global function if tailored)
         setTimeout(() => {
             renderPrecursorAnalysis(historyAnalysis, document.getElementById('precursor-analysis-container'));
+            try {
+                renderTrackRecord(backtestPredictions(allYearsData), document.getElementById('track-record-container'));
+                renderWinnersPath(allYearsData, historyAnalysis, document.getElementById('winners-path-container'));
+            } catch (chartErr) {
+                console.error('Error rendering history charts:', chartErr);
+            }
         }, 100);
 
     } catch (err) {
@@ -2594,9 +2604,11 @@ function renderPredictionsPage(predictions, container) {
         
         <div class="pred-analysis-section">
             <h2>Historical Analysis</h2>
+            <div id="track-record-container"></div>
             <div id="precursor-analysis-container">
                 <div class="loading-analysis">Loading historical data...</div>
             </div>
+            <div id="winners-path-container"></div>
         </div>
 
         </div>
@@ -2862,6 +2874,340 @@ function renderPrecursorAnalysis(analysis, container) {
         showTip(row, r.left + r.width / 2, r.bottom - 8);
     });
     rowsEl.addEventListener('focusout', () => { tip.hidden = true; });
+}
+
+// ============ MODEL TRACK RECORD & WINNERS' PATH ============
+const HX_CATEGORY_LABELS = {
+    'best-film': 'Best Picture',
+    'best-director': 'Best Director',
+    'best-actor': 'Best Actor',
+    'best-actress': 'Best Actress'
+};
+
+// "2024_2025" -> "2024/25"
+function seasonShort(season) {
+    const [a, b] = (season || '').split('_');
+    return b ? `${a}/${b.slice(-2)}` : season;
+}
+
+function oscarWinnersOf(yearData, cat) {
+    return (yearData[cat] || []).filter(e => e && e.awards && e.awards.oscar === 'Y');
+}
+
+// Hover / focus tooltip for a chart: render(el) returns the tooltip HTML for the item under the pointer
+function attachChartTooltip(root, itemSelector, render) {
+    const tip = document.createElement('div');
+    tip.className = 'hx-tooltip';
+    tip.hidden = true;
+    root.appendChild(tip);
+
+    const show = (el, x, y) => {
+        const html = render(el);
+        if (!html) { tip.hidden = true; return; }
+        tip.innerHTML = html;
+        tip.hidden = false;
+        const box = root.getBoundingClientRect();
+        const left = Math.min(x - box.left + 16, box.width - tip.offsetWidth - 8);
+        tip.style.left = `${Math.max(8, left)}px`;
+        tip.style.top = `${y - box.top + 16}px`;
+    };
+    const itemAt = target => {
+        const el = target.closest(itemSelector);
+        return el && root.contains(el) ? el : null;
+    };
+
+    root.addEventListener('mousemove', e => {
+        const el = itemAt(e.target);
+        if (el) show(el, e.clientX, e.clientY); else tip.hidden = true;
+    });
+    root.addEventListener('mouseleave', () => { tip.hidden = true; });
+    root.addEventListener('click', e => {   // touch screens have no hover
+        const el = itemAt(e.target);
+        if (el) show(el, e.clientX, e.clientY);
+    });
+    root.addEventListener('focusin', e => {
+        const el = itemAt(e.target);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        show(el, r.left + Math.min(r.width / 2, 120), r.bottom - 4);
+    });
+    root.addEventListener('focusout', () => { tip.hidden = true; });
+}
+
+// Backtest: every decided season is predicted again with weights learned from the OTHER
+// seasons, with all its precursors already announced (the picture on Oscar night).
+// A winner is a hit when it was the favourite of its own race. Acting categories have two
+// races (Leading / Supporting); where both winners carry the same role label (unreliable in
+// older seasons) the races can't be told apart, so a hit is a top-2 place in the category.
+function backtestPredictions(allData) {
+    const seasons = [];
+    Object.keys(allData).sort().forEach(season => {
+        const yearData = allData[season] || {};
+        const decided = Object.keys(HX_CATEGORY_LABELS).some(cat => oscarWinnersOf(yearData, cat).length > 0);
+        if (!decided) return;
+
+        const predictions = calculateOscarPredictions(yearData, analyzeHistoricalPrecursors(allData, season));
+        const row = { season, cats: {} };
+
+        Object.keys(HX_CATEGORY_LABELS).forEach(cat => {
+            const list = predictions[cat] || [];
+            const winners = list.filter(e => e.awards && e.awards.oscar === 'Y');
+            if (winners.length === 0) return;
+            const rolesKnown = new Set(winners.map(w => w.role || '')).size === winners.length;
+            const order = { Leading: 0, Supporting: 1 };
+
+            row.cats[cat] = winners
+                .map(w => {
+                    const race = rolesKnown ? list.filter(e => (e.role || '') === (w.role || '')) : list;
+                    const rank = race.indexOf(w) + 1;
+                    return {
+                        name: w.name,
+                        role: rolesKnown ? (w.role || '') : '',
+                        rank,
+                        hit: rolesKnown ? rank === 1 : rank <= winners.length,
+                        probability: w.probability,
+                        favourite: race[0] ? race[0].name : '',
+                        favouriteProbability: race[0] ? race[0].probability : 0
+                    };
+                })
+                .sort((a, b) => (order[a.role] ?? 2) - (order[b.role] ?? 2));
+        });
+        seasons.push(row);
+    });
+    return seasons;
+}
+
+function renderTrackRecord(backtest, container) {
+    if (!container) return;
+    const cats = Object.keys(HX_CATEGORY_LABELS);
+    if (backtest.length === 0) { container.innerHTML = ''; return; }
+
+    const tallies = {};
+    let allHits = 0, allTotal = 0;
+    cats.forEach(cat => {
+        let n = 0, hits = 0;
+        backtest.forEach(s => (s.cats[cat] || []).forEach(w => { n++; if (w.hit) hits++; }));
+        tallies[cat] = { n, hits, pct: n ? Math.round(hits / n * 100) : 0 };
+        allHits += hits;
+        allTotal += n;
+    });
+    const overall = allTotal ? Math.round(allHits / allTotal * 100) : 0;
+
+    const tiles = cats.map(cat => `
+        <div class="tr-tile">
+            <span class="tr-tile-label">${HX_CATEGORY_LABELS[cat].replace('Best ', '')}</span>
+            <span class="tr-tile-value">${tallies[cat].pct}%</span>
+            <span class="tr-tile-sub">${tallies[cat].hits} of ${tallies[cat].n} winners</span>
+        </div>`).join('');
+
+    // One column per season; the year label every 5 seasons
+    const columns = `repeat(${backtest.length}, minmax(16px, 1fr))`;
+    const axis = backtest.map((s, i) => {
+        const start = parseInt(s.season);
+        const show = start % 5 === 0 || i === backtest.length - 1;
+        return `<span class="tr-tick">${show ? seasonShort(s.season) : ''}</span>`;
+    }).join('');
+
+    const rows = cats.map(cat => {
+        const misses = backtest.filter(s => (s.cats[cat] || []).some(w => !w.hit)).map(s => seasonShort(s.season));
+        const label = `${HX_CATEGORY_LABELS[cat]}: favourite won ${tallies[cat].hits} of ${tallies[cat].n}`;
+        const cells = backtest.map((s, i) => {
+            const winners = s.cats[cat] || [];
+            const dots = winners.map(w => `<i class="tr-dot ${w.hit ? 'hit' : 'miss'}"></i>`).join('');
+            return `<span class="tr-cell" data-s="${i}" data-c="${cat}">${dots}</span>`;
+        }).join('');
+        return `
+            <div class="tr-row" tabindex="0" data-c="${cat}" aria-label="${escapeHtml(label)}${misses.length ? `; missed ${misses.join(', ')}` : ''}">
+                <span class="tr-row-label">${HX_CATEGORY_LABELS[cat].replace('Best ', '')}</span>
+                <div class="tr-cells" style="grid-template-columns:${columns}">${cells}</div>
+            </div>`;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="hx-block tr">
+            <div class="hx-head">
+                <div class="hx-head-text">
+                    <h3 class="hx-title">The model's favourite won the Oscar ${overall}% of the time</h3>
+                    <p class="hx-note">Each past season predicted again with weights learned only from the other seasons, with all its precursors announced. Actor and actress count the leading and the supporting winner, each against its own race.</p>
+                </div>
+                <div class="hx-legend" aria-hidden="true">
+                    <span><i class="tr-dot hit"></i>Favourite won</span>
+                    <span><i class="tr-dot miss"></i>Missed</span>
+                </div>
+            </div>
+            <div class="tr-tiles">${tiles}</div>
+            <div class="hx-scroll">
+                <div class="tr-strip">
+                    ${rows}
+                    <div class="tr-row tr-axis" aria-hidden="true">
+                        <span></span>
+                        <div class="tr-cells" style="grid-template-columns:${columns}">${axis}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    attachChartTooltip(container.querySelector('.tr'), '.tr-cell, .tr-row', el => {
+        const cat = el.dataset.c;
+        if (!cat) return '';   // axis row
+        if (el.classList.contains('tr-row')) {
+            const t = tallies[cat];
+            const missed = backtest
+                .filter(s => (s.cats[cat] || []).some(w => !w.hit))
+                .map(s => `${seasonShort(s.season)} ${escapeHtml((s.cats[cat].find(w => !w.hit) || {}).name || '')}`);
+            return `<strong>${HX_CATEGORY_LABELS[cat]}</strong>
+                <span>Favourite won ${t.hits} of ${t.n} (${t.pct}%)</span>
+                ${missed.length ? `<span class="tr-tip-muted">Missed: ${missed.join(' · ')}</span>` : ''}`;
+        }
+        const s = backtest[Number(el.dataset.s)];
+        const winners = (s && s.cats[cat]) || [];
+        if (winners.length === 0) return '';
+        const lines = winners.map(w => {
+            const who = `${escapeHtml(w.name)}${w.role ? ` <em>(${w.role})</em>` : ''}`;
+            return w.hit
+                ? `<span><i class="tr-dot hit"></i>${who}: the favourite, ${w.probability}%</span>`
+                : `<span><i class="tr-dot miss"></i>${who}: ranked #${w.rank} with ${w.probability}%${w.role ? `; favourite ${escapeHtml(w.favourite)} (${w.favouriteProbability}%)` : ''}</span>`;
+        }).join('');
+        return `<strong>${seasonShort(s.season)} · ${HX_CATEGORY_LABELS[cat]}</strong>${lines}`;
+    });
+}
+
+// Every Oscar winner against every precursor: won it, nominated, not nominated, or the
+// precursor did not cover the category that season.
+function renderWinnersPath(allData, analysis, container) {
+    if (!container) return;
+    const LATEST = 12;
+    let current = 'best-film';
+    let showAll = false;
+
+    const pathFor = cat => {
+        const seasons = Object.keys(allData).sort().reverse();
+        // Columns: precursors that covered the category, strongest signal first
+        const strength = {};
+        (analysis.byCategory[cat] || []).forEach(item => { strength[item.key] = item.percentage * 1000 + item.total; });
+        const keys = PRECURSOR_KEYS.filter(p => p in strength).sort((a, b) => strength[b] - strength[a]);
+
+        const rows = [];
+        seasons.forEach(season => {
+            const entries = (allData[season][cat] || []).filter(e => e && e.awards);
+            const winners = entries.filter(e => e.awards.oscar === 'Y');
+            winners.forEach(w => {
+                const cells = keys.map(p => {
+                    if (!entries.some(e => p in e.awards)) return 'na';
+                    if (w.awards[p] === 'Y') return 'won';
+                    return p in w.awards ? 'nom' : 'none';
+                });
+                rows.push({ season, name: w.name, role: w.role || '', cells, wins: cells.filter(c => c === 'won').length });
+            });
+        });
+        return { keys, rows };
+    };
+
+    const median = values => {
+        const v = [...values].sort((a, b) => a - b);
+        if (!v.length) return 0;
+        const m = Math.floor(v.length / 2);
+        return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2);
+    };
+
+    const labelOf = key => (CONFIG.AWARDS.find(a => a.key === key) || {}).label || key.toUpperCase();
+    const stateText = { won: 'won', nom: 'nominated, did not win', none: 'not nominated', na: 'not awarded in this category that season' };
+
+    const filterButtons = Object.entries(HX_CATEGORY_LABELS)
+        .map(([key, label]) => `<button type="button" class="hx-filter-btn${key === current ? ' active' : ''}" data-view="${key}" aria-pressed="${key === current}">${label.replace('Best ', '')}</button>`)
+        .join('');
+
+    container.innerHTML = `
+        <div class="hx-block wp">
+            <div class="hx-head">
+                <div class="hx-head-text">
+                    <h3 class="hx-title" id="wp-title"></h3>
+                    <p class="hx-note">Every Oscar winner against every precursor, strongest signal on the left. Hover a square for the detail.</p>
+                </div>
+                <div class="hx-legend" aria-hidden="true">
+                    <span><i class="hx-key hx-key-won"></i>Won</span>
+                    <span><i class="hx-key hx-key-nom"></i>Nominated</span>
+                    <span><i class="hx-key wp-key-none"></i>Not nominated</span>
+                    <span><i class="hx-key wp-key-na"></i>Not awarded</span>
+                </div>
+            </div>
+            <div class="hx-filter" role="group" aria-label="Category">${filterButtons}</div>
+            <div class="hx-scroll"><div class="wp-grid" id="wp-grid"></div></div>
+            <button type="button" class="wp-more" id="wp-more"></button>
+        </div>
+    `;
+
+    const gridEl = container.querySelector('#wp-grid');
+    const titleEl = container.querySelector('#wp-title');
+    const moreEl = container.querySelector('#wp-more');
+    let data = null;
+
+    const draw = () => {
+        data = pathFor(current);
+        const seasonsTotal = new Set(data.rows.map(r => r.season)).size;
+        const visibleSeasons = new Set([...new Set(data.rows.map(r => r.season))].slice(0, showAll ? Infinity : LATEST));
+        const rows = data.rows.filter(r => visibleSeasons.has(r.season));
+        const cols = `var(--wp-label) repeat(${data.keys.length}, minmax(26px, 1fr)) 44px`;
+
+        const head = `
+            <div class="wp-row wp-head" style="grid-template-columns:${cols}" aria-hidden="true">
+                <span></span>
+                ${data.keys.map(k => `<span class="wp-col">${escapeHtml(labelOf(k))}</span>`).join('')}
+                <span class="wp-col wp-wins-head">Wins</span>
+            </div>`;
+        const body = rows.map(r => {
+            const i = data.rows.indexOf(r);
+            const won = data.keys.filter((k, j) => r.cells[j] === 'won').map(labelOf);
+            const aria = `${seasonShort(r.season)} ${r.name}: won ${r.wins} precursors${won.length ? ` (${won.join(', ')})` : ''}`;
+            return `
+                <div class="wp-row" style="grid-template-columns:${cols}" tabindex="0" data-r="${i}" aria-label="${escapeHtml(aria)}">
+                    <span class="wp-name"><span class="wp-season">${seasonShort(r.season)}</span><span class="wp-who">${escapeHtml(r.name)}</span></span>
+                    ${r.cells.map((c, j) => `<span class="wp-cell wp-${c}" data-r="${i}" data-k="${j}"></span>`).join('')}
+                    <span class="wp-wins">${r.wins}</span>
+                </div>`;
+        }).join('');
+        gridEl.innerHTML = head + body;
+
+        const scope = current === 'best-film' ? 'Best Picture winners'
+            : current === 'best-director' ? 'Best Director winners'
+            : current === 'best-actor' ? 'Acting winners (actors)'
+            : 'Acting winners (actresses)';
+        titleEl.textContent = data.rows.length
+            ? `${scope} had won a median of ${median(data.rows.map(r => r.wins))} precursors by Oscar night`
+            : 'No decided seasons yet';
+
+        moreEl.hidden = seasonsTotal <= LATEST;
+        moreEl.textContent = showAll ? `Show the latest ${LATEST} seasons` : `Show all ${seasonsTotal} seasons`;
+    };
+
+    container.querySelectorAll('.hx-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            current = btn.dataset.view;
+            container.querySelectorAll('.hx-filter-btn').forEach(b => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on);
+            });
+            draw();
+        });
+    });
+    moreEl.addEventListener('click', () => { showAll = !showAll; draw(); });
+
+    attachChartTooltip(container.querySelector('.wp'), '.wp-cell, .wp-row', el => {
+        const r = data && data.rows[Number(el.dataset.r)];
+        if (!r) return '';
+        const head = `<strong>${seasonShort(r.season)} · ${escapeHtml(r.name)}${r.role && current !== 'best-film' && current !== 'best-director' ? ` <em>(${escapeHtml(r.role)})</em>` : ''}</strong>`;
+        if (el.classList.contains('wp-cell')) {
+            const state = r.cells[Number(el.dataset.k)];
+            const key = state === 'won' ? 'hx-key-won' : state === 'nom' ? 'hx-key-nom' : state === 'none' ? 'wp-key-none' : 'wp-key-na';
+            return `${head}<span><i class="hx-key ${key}"></i>${escapeHtml(labelOf(data.keys[Number(el.dataset.k)]))}: ${stateText[state]}</span>`;
+        }
+        const won = data.keys.filter((k, j) => r.cells[j] === 'won').map(labelOf);
+        return `${head}<span>Won ${r.wins} precursor${r.wins === 1 ? '' : 's'}${won.length ? `: ${escapeHtml(won.join(', '))}` : ''}</span>`;
+    });
+
+    draw();
 }
 
 // ============ GLOBAL SCROLL TRACKING ============

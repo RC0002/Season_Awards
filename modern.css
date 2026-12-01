@@ -1354,3 +1354,317 @@ body.light-mode .stats-visual-item:hover {
 body.light-mode .pred-winner-badge {
     box-shadow: 0 4px 12px rgba(140, 106, 23, 0.25);
 }
+
+/* ============ TRACK RECORD & WINNERS' PATH ============ */
+/* Same two-step gold ramp as the charts above (validated): won / hit = --hx-won,
+   nominated = --hx-nom. A miss is a hollow ring, so hit/miss never rests on colour alone. */
+.hx-block {
+    position: relative;
+}
+
+#track-record-container:not(:empty) + #precursor-analysis-container,
+#winners-path-container > .hx-block {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--stroke);
+}
+
+.hx-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+}
+
+/* Track record: one stat tile per category, then a season strip */
+.tr-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0 24px;
+}
+
+.tr-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+body.light-mode .tr-tile {
+    background: #ffffff;
+}
+
+.tr-tile-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.tr-tile-value {
+    font-family: var(--font-ui);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.tr-tile-sub {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tr-strip {
+    min-width: 560px;
+}
+
+.tr-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    min-height: 34px;
+    border-radius: 8px;
+}
+
+.tr-row:not(.tr-axis):hover {
+    background: rgba(212, 168, 75, 0.06);
+}
+
+.tr-row:focus-visible,
+.wp-row:focus-visible {
+    outline: 2px solid var(--hx-won);
+    outline-offset: 2px;
+}
+
+.tr-row-label {
+    padding-left: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.tr-cells {
+    display: grid;
+    gap: 2px;
+    align-items: center;
+}
+
+.tr-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 30px;
+    border-radius: 6px;
+}
+
+.tr-cell:hover {
+    background: rgba(212, 168, 75, 0.12);
+}
+
+.tr-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tr-dot.hit {
+    background: var(--hx-won);
+}
+
+.tr-dot.miss {
+    box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+
+.tr-axis {
+    min-height: 22px;
+}
+
+.tr-tick {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.tr-tick:last-child {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.tr-tip-muted {
+    color: var(--muted);
+    max-width: 320px;
+    line-height: 1.45;
+}
+
+/* Winners' path: Oscar winner x precursor grid */
+.wp {
+    --wp-line: rgba(255, 255, 255, 0.16);
+    --wp-label: minmax(200px, 270px);
+}
+
+body.light-mode .wp {
+    --wp-line: rgba(0, 0, 0, 0.16);
+}
+
+.wp-grid {
+    min-width: 640px;
+}
+
+.wp-row {
+    display: grid;
+    align-items: center;
+    column-gap: 2px;
+    min-height: 22px;
+    border-radius: 6px;
+}
+
+.wp-row:not(.wp-head):hover {
+    background: rgba(212, 168, 75, 0.06);
+}
+
+.wp-head {
+    min-height: 30px;
+    align-items: end;
+    padding-bottom: 6px;
+}
+
+.wp-col {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wp-name {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 10px 0 8px;
+    background: var(--hx-surface);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.wp-season {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.wp-who {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wp-cell {
+    height: 16px;
+    border-radius: 4px;
+}
+
+.wp-won {
+    background: var(--hx-won);
+}
+
+.wp-nom {
+    background: var(--hx-nom);
+}
+
+.wp-none {
+    box-shadow: inset 0 0 0 1px var(--wp-line);
+}
+
+.wp-na {
+    background: repeating-linear-gradient(135deg, var(--hx-grid) 0 1.5px, transparent 1.5px 5px);
+}
+
+.wp-key-none {
+    box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.wp-key-na {
+    background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4px);
+    opacity: 0.6;
+}
+
+.wp-wins,
+.wp-wins-head {
+    padding-right: 8px;
+    text-align: right;
+}
+
+.wp-wins {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.wp-more {
+    margin-top: 14px;
+    padding: 0;
+    border: none;
+    background: none;
+    font: 600 13px var(--font-ui);
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.wp-more:hover {
+    text-decoration: underline;
+}
+
+body.light-mode .wp-more {
+    color: #8c6a17;
+}
+
+@media (max-width: 768px) {
+    .tr-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .tr-tile-value {
+        font-size: 28px;
+    }
+
+    .tr-row {
+        grid-template-columns: 64px minmax(0, 1fr);
+        column-gap: 8px;
+    }
+
+    .tr-row-label {
+        font-size: 13px;
+    }
+
+    .wp {
+        --wp-label: minmax(140px, 160px);
+    }
+
+    /* Legends wrap instead of running off the screen */
+    .hx-legend {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+}
