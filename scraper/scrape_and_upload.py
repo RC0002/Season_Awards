@@ -32,7 +32,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 # Import functions from existing modules
 from master_scraper import save_year_data, CEREMONY_MAP
 from scrapers import current_season_year
-from firebase_upload import upload_year_data, load_json_file
+# firebase_upload is imported lazily, where an upload happens: importing it needs the service
+# account, and --local-only (CI) runs without one.
 
 
 def emit_event(event_type, data=None):
@@ -822,6 +823,7 @@ def upload_with_change_detection(years, force=False):
             print(f"  {year_key}: ⏭️ No changes, skipping")
             skipped += 1
         else:
+            from firebase_upload import upload_year_data, load_json_file
             data = load_json_file(filepath)
             total = sum(len(entries) for entries in data.values())
             
@@ -835,7 +837,7 @@ def upload_with_change_detection(years, force=False):
     return uploaded, skipped
 
 
-def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=False):
+def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=False, local_only=False):
     """
     Run the full scrape and upload pipeline.
     
@@ -843,6 +845,8 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
         years: List of season end years to process (default: current season)
         parallel: Use parallel scraping
         force_upload: Skip change detection and upload all
+        no_upload: Skip the season upload (analysis.json is still uploaded)
+        local_only: Never touch Firebase, not even analysis.json (used by the scheduled CI scrape)
     """
     if years is None:
         years = [current_season_year()]
@@ -881,7 +885,7 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     
     # Step 2: Generate analysis JSON for control panel
     emit_event('award_start', {'award': 'gen_analysis'})
-    generate_analysis_json(years_to_update=years)
+    generate_analysis_json(years_to_update=years, upload=not local_only)
     emit_event('award_finish', {'award': 'gen_analysis', 'success': True, 'stats': {'best-film': 0, 'best-director': 0}}) # Dummy stats for success
     
     # Step 3: Fetch missing TMDB images for ALL years (updates local JSON files)
@@ -889,7 +893,7 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     
     # Step 4: Upload ONCE to Firebase (after all local updates are done)
     # Step 4: Upload ONCE to Firebase (after all local updates are done)
-    if not no_upload:
+    if not (no_upload or local_only):
         emit_event('upload_start')
         print(f"\n{'='*60}")
         print(f"  📤 UPLOAD TO FIREBASE")
@@ -902,7 +906,7 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
         uploaded, skipped = upload_with_change_detection(to_upload, force=force_upload)
     else:
         print(f"\n{'='*60}")
-        print(f"  🚫 UPLOAD SKIPPED (--no-upload)")
+        print(f"  🚫 UPLOAD SKIPPED ({'--local-only' if local_only else '--no-upload'})")
         print(f"{'='*60}")
 
     print("\n" + "="*60)
@@ -1027,7 +1031,7 @@ def fetch_tmdb_image(name, is_person, year=None):
     return None
 
 
-def generate_analysis_json(years_to_update=None):
+def generate_analysis_json(years_to_update=None, upload=True):
     """
     Generate analysis.json with detailed scraping statistics for the control panel.
     
@@ -1231,6 +1235,10 @@ def generate_analysis_json(years_to_update=None):
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(analysis, f, indent=2, ensure_ascii=False)
     
+    if not upload:
+        print(f"\n  📊 Generated analysis.json (local only, not uploaded)")
+        return
+
     # Upload to Firebase
     from firebase_upload import upload_analysis
     if upload_analysis(analysis):
@@ -1294,7 +1302,9 @@ Season Logic:
     parser.add_argument('--upload-only', action='store_true',
                         help='Skip scraping, only upload existing files')
     parser.add_argument('--no-upload', action='store_true',
-                        help='Skip Firebase upload (save local only)')
+                        help='Skip the season upload (analysis.json is still uploaded)')
+    parser.add_argument('--local-only', action='store_true',
+                        help='Scrape and save local files only: no Firebase at all, not even analysis.json')
     args = parser.parse_args()
     
     # Determine years to process
@@ -1313,6 +1323,9 @@ Season Logic:
             years = [int(args.years)]
         print(f"\n  📚 Historical scraping for: {', '.join(f'{y-1}_{y}' for y in years)}\n")
     
+    if args.upload_only and args.local_only:
+        parser.error('--upload-only and --local-only exclude each other')
+
     if args.upload_only:
         upload_with_change_detection(years, force=args.force)
         # Also regenerate analysis.json for these years to update stats
@@ -1322,5 +1335,6 @@ Season Logic:
             years=years,
             parallel=not args.no_parallel,
             force_upload=args.force,
-            no_upload=args.no_upload
+            no_upload=args.no_upload,
+            local_only=args.local_only
         )

@@ -8,7 +8,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - **Uploads** to Firebase Realtime Database for live updates
 
 ## Tech Stack
-- **Frontend:** Vanilla JS SPA (`app.js` ~2.8K lines / ~110 KB), HTML, CSS (dark/gold theme). No framework.
+- **Frontend:** Vanilla JS SPA (`app.js` ~3.7K lines), HTML, CSS (dark/gold theme). No framework.
 - **Scraper:** Python 3 (`scraper/`), uses `requests` + `beautifulsoup4` for Wikipedia parsing, `tmdbv3api` for enrichment.
 - **Data:** JSON files in `data/` (one per season: `data_YYYY_YYYY.json`, plus `analysis.json`).
 - **Backend:** Firebase Realtime Database (public read, anonymous writes denied). Web config in `firebase-config.js` (gitignored, generated from the `FIREBASE_CONFIG` secret on deploy).
@@ -24,8 +24,8 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 ├── styles.css / mobile.css # Styling (dark/gold premium theme)
 ├── modern.css              # Theme layer (fonts, glass cards, charts); drop its <link> to revert
 ├── overlay.css             # Film / person detail overlay (glass card); owns all .film-detail-* and .fd-* rules
+├── manifest.webmanifest    # Home-screen app (standalone on iPhone/Android); icons icon-192/512, apple-touch-icon
 ├── firebase-config.js      # Firebase web config (gitignored)
-├── modules/                # UNUSED legacy category modules (not loaded by any page)
 ├── data/                   # JSON data store
 │   ├── data_YYYY_YYYY.json # Per-season awards data (2000-2026)
 │   └── analysis.json       # Aggregated stats for control panel
@@ -38,6 +38,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 │   ├── scrapers/               # Per-award scraper modules; __init__.py = CEREMONY_MAP, URL_TEMPLATES, season logic
 │   ├── tests/                  # pytest suite (offline, fixtures in tests/fixtures)
 ├── ScraperWPF.cs           # C# WPF desktop launcher (build with build_wpf.bat; .exe is gitignored)
+├── .github/workflows/      # deploy.yml (GitHub Pages on push to main); scrape.yml (weekly scrape → pull request, no upload)
 ```
 
 ## Key Conventions
@@ -61,12 +62,14 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - Run tests with `py -m pytest` (no network). Add a fixture via `scraper/tests/make_fixtures.py` when changing a parser
 - Past seasons in `data/` are NEVER re-scraped. They may be corrected only for verified errors, carefully: check every change against the original (no award lost or added), review ambiguous cases with the user, keep a backup. A person on two rows for two DIFFERENT films is legitimate — never merge those
 - Run with: `python scraper/scrape_and_upload.py`
+- `--local-only` scrapes and saves files without touching Firebase at all (not even analysis.json); `firebase_upload` is imported lazily so it runs without the service account. The weekly CI workflow uses it and opens a PR; uploading stays manual (`--upload-only`)
 
 ### Frontend
 - Pure vanilla JS — no frameworks, no build tools
-- SPA routing handled in `app.js`
+- SPA routing handled in `app.js`: page and season live in the hash (`#/actress/2024-2025`, `#/predictions/2025-2026`); `syncUrl()` writes it, `applyRoute()` reads it on load and on back/forward. Page switches go through `openHomePage` / `openCategoryPage` / `openStatisticsPage` / `openPredictionsPage`
 - Premium "Netflix-style" UI with poster marquees
 - Predictions: score = Σ historical P(Oscar win | precursor win / nomination) per category, excluding the predicted season
+- The race chart (`renderRaceTimeline`) re-runs the prediction after each precursor in `PRECURSOR_CALENDAR` order (a typical calendar, not real dates); its three series colours are validated all-pairs
 - The track record chart (`backtestPredictions`) re-predicts every past season the same way; acting hits are per Leading/Supporting race, or top-2 in the category when both winners carry the same role label
 - Escape Firebase/TMDB text with `escapeHtml()` before interpolating into innerHTML
 - When changing CSS/JS, bump the `?v=` query on its tag in `index.html` (GitHub Pages caches files for 10 min and browsers keep them longer)
@@ -80,6 +83,6 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - `firebase-config.js` is gitignored — do not re-add it to the repo
 - Do NOT run `scrape_and_upload.py` casually — it makes real HTTP requests to Wikipedia/TMDB and uploads to Firebase
 - The `data/` JSON files are large — avoid reading them fully unless necessary
-- `app.js` is ~2.8K lines — prefer targeted search/edit over reading it whole
-- `generate_analysis_json()` also uploads analysis to Firebase — don't call it just to refresh local files. `--no-upload` and `--upload-only` both call it, so they still upload `analysis.json`
+- `app.js` is ~3.7K lines — prefer targeted search/edit over reading it whole
+- `generate_analysis_json()` also uploads analysis to Firebase — don't call it just to refresh local files. `--no-upload` and `--upload-only` both call it, so they still upload `analysis.json`; only `--local-only` (or `generate_analysis_json(upload=False)`) keeps it local
 - Historical Leading/Supporting `role` labels are unreliable in older seasons (often both winners marked Leading)

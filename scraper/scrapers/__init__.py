@@ -14,7 +14,8 @@ import requests
 from bs4 import BeautifulSoup, Tag
 
 # TMDB v3 key (read-only, also used client-side). Override with the TMDB_API_KEY env var.
-TMDB_API_KEY = os.environ.get('TMDB_API_KEY', "4399b8147e098e80be332f172d1fe490")
+# An empty variable (e.g. a CI secret that is not set) falls back to the default key too
+TMDB_API_KEY = os.environ.get('TMDB_API_KEY') or "4399b8147e098e80be332f172d1fe490"
 TMDB_BASE_URL = "https://api.themoviedb.org/3"
 
 # ============ YEAR TO CEREMONY MAPPING ============
