@@ -1410,7 +1410,7 @@ function createTableRow(entry, categoryId, index, isPerson) {
         nameCell.style.cursor = 'pointer';
         nameCell.addEventListener('click', (e) => {
             if (e.target.closest('.winner, .nominee') || !isClickAllowed()) return;
-            showPersonDetails(entry);
+            showPersonDetails(entry, categoryId);
         });
     }
 
@@ -1499,7 +1499,10 @@ function toggleCell(categoryId, entryIndex, awardKey, cell, award) {
 window.addEventListener('resize', () => { setPositionByIndex(); });
 
 
-// ============ FILM DETAIL OVERLAY LOGIC ============
+// ============ DETAIL OVERLAY (films, actors, directors) ============
+// Glass card over a blurred copy of the artwork; markup styled by overlay.css.
+let overlayRequestId = 0;   // a response for an overlay that was closed or replaced is dropped
+
 function setupFilmOverlay() {
     const overlay = document.getElementById('film-detail-overlay');
     const closeBtn = document.getElementById('film-detail-close');
@@ -1517,26 +1520,98 @@ function setupFilmOverlay() {
 }
 
 function closeOverlay() {
+    overlayRequestId++;
     const overlay = document.getElementById('film-detail-overlay');
     overlay.classList.remove('active');
     setTimeout(() => {
+        if (overlay.classList.contains('active')) return;   // reopened meanwhile
         document.getElementById('film-detail-content').innerHTML = '';
+        setOverlayAmbient([]);
     }, 300);
 }
 
-async function showFilmDetails(entry) {
+// Opens the overlay on a loading state; returns the id the response must still match
+function openOverlay(loadingLabel) {
     const overlay = document.getElementById('film-detail-overlay');
-    const content = document.getElementById('film-detail-content');
-
+    const card = document.getElementById('film-detail-card');
     overlay.classList.add('active');
-
-    // Show loading state
-    content.innerHTML = `
+    if (card) card.scrollTop = 0;
+    setOverlayAmbient([]);
+    document.getElementById('film-detail-content').innerHTML = `
         <div class="fd-loading">
             <div class="fd-spinner"></div>
-            <span>Loading details for "${escapeHtml(entry.name)}"...</span>
+            <span>${escapeHtml(loadingLabel)}</span>
         </div>
     `;
+    return ++overlayRequestId;
+}
+
+function showOverlayError(err) {
+    document.getElementById('film-detail-content').innerHTML = `
+        <div class="fd-loading">
+            <span class="fd-error">Failed to load details.</span>
+            <span class="fd-error-detail">${escapeHtml(err && err.message ? err.message : String(err))}</span>
+            <button type="button" class="fd-btn" onclick="closeOverlay()">Close</button>
+        </div>
+    `;
+}
+
+function setOverlayAmbient(urls) {
+    const ambient = document.getElementById('film-detail-ambient');
+    if (!ambient) return;
+    const layers = urls.filter(Boolean);
+    ambient.style.backgroundImage = layers.map(u => `url("${u}")`).join(', ');
+    ambient.classList.toggle('visible', layers.length > 0);
+}
+
+function tmdbImg(size, path) {
+    return path ? `${CONFIG.TMDB_IMAGE_BASE}${size}${path}` : '';
+}
+
+function fdHero(url) {
+    return url
+        ? `<div class="fd-hero"><img src="${url}" alt=""></div>`
+        : '<div class="fd-hero fd-hero-empty"></div>';
+}
+
+function fdPoster(url, alt) {
+    return `<div class="fd-poster">${url ? `<img src="${url}" alt="${escapeHtml(alt)}">` : ''}</div>`;
+}
+
+function fdChips(items) {
+    return items.filter(Boolean).map(t => `<span class="fd-chip">${escapeHtml(t)}</span>`).join('');
+}
+
+function fdFacts(rows) {
+    const items = rows
+        .filter(([, value]) => value)
+        .map(([label, value]) => `<div class="fd-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`)
+        .join('');
+    return items ? `<dl class="fd-panel fd-facts">${items}</dl>` : '';
+}
+
+function fdAvatar(path, name) {
+    if (path) return `<img src="${tmdbImg('w185', path)}" class="fd-cast-photo" alt="" loading="lazy">`;
+    const initials = (name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    return `<div class="fd-cast-photo fd-initials">${escapeHtml(initials)}</div>`;
+}
+
+function fdDate(iso) {
+    return iso ? new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+}
+
+// Puts the markup in the card; images that fail to load are dropped instead of showing a broken icon
+function mountOverlay(html) {
+    const content = document.getElementById('film-detail-content');
+    content.innerHTML = html;
+    content.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => img.remove(), { once: true });
+    });
+    return content;
+}
+
+async function showFilmDetails(entry) {
+    const requestId = openOverlay(`Loading "${entry.name}"…`);
 
     try {
         let tmdbId = entry.tmdbId;
@@ -1563,195 +1638,117 @@ async function showFilmDetails(entry) {
         const detailsUrl = `${CONFIG.TMDB_BASE_URL}/movie/${tmdbId}?api_key=${CONFIG.TMDB_API_KEY}&append_to_response=credits,keywords,release_dates`;
         const movie = await CacheManager.fetch(detailsUrl);
 
+        if (requestId !== overlayRequestId) return;
         renderFilmDetails(movie, entry);
 
     } catch (err) {
         console.error('Error fetching film details:', err);
-        content.innerHTML = `
-            <div class="fd-loading">
-                <span style="color: #ff6b6b;">Failed to load details.</span>
-                <span style="font-size: 12px;">${err.message}</span>
-                <button onclick="closeOverlay()" class="header-btn" style="margin-top:20px;">Close</button>
-            </div>
-        `;
+        if (requestId === overlayRequestId) showOverlayError(err);
     }
 }
 
 function renderFilmDetails(movie, entry) {
-    const content = document.getElementById('film-detail-content');
+    const crew = movie.credits?.crew || [];
+    const names = (people, max) => [...new Set(people.map(p => p.name))].slice(0, max).join(', ');
+    const money = (num) => num ? '$' + num.toLocaleString('en-US') : '';
 
-    const year = movie.release_date ? movie.release_date.substring(0, 4) : 'N/A';
-    const releaseDate = movie.release_date ? new Date(movie.release_date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A';
-    const runtime = movie.runtime ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : 'N/A';
-    const genres = movie.genres ? escapeHtml(movie.genres.map(g => g.name).join(', ')) : 'N/A';
-    const tagline = movie.tagline ? `<div class="fd-tagline">"${escapeHtml(movie.tagline)}"</div>` : '';
+    const year = movie.release_date ? movie.release_date.substring(0, 4) : '';
+    const runtime = movie.runtime ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : '';
+    const genres = (movie.genres || []).slice(0, 3).map(g => g.name);
+    const rating = movie.vote_count && movie.vote_average ? movie.vote_average.toFixed(1) : '';
+    const originalTitle = movie.original_title && movie.original_title !== movie.title ? movie.original_title : '';
+    const languages = (movie.spoken_languages || []).slice(0, 3).map(l => l.english_name).join(', ')
+        || (movie.original_language || '').toUpperCase();
 
-    // Format currency
-    const formatMoney = (num) => {
-        if (!num || num === 0) return 'N/A';
-        return '$' + num.toLocaleString('en-US');
-    };
+    const facts = fdFacts([
+        ['Director', names(crew.filter(p => p.job === 'Director'), 4)],
+        ['Screenplay', names(crew.filter(p => p.job === 'Screenplay' || p.job === 'Writer'), 3)],
+        ['Release', fdDate(movie.release_date)],
+        ['Country', (movie.production_countries || []).map(c => c.name).join(', ')],
+        ['Language', languages],
+        ['Budget', money(movie.budget)],
+        ['Box office', money(movie.revenue)],
+        ['Production', (movie.production_companies || []).slice(0, 3).map(c => c.name).join(', ')]
+    ]);
 
-    const budget = formatMoney(movie.budget);
-    const revenue = formatMoney(movie.revenue);
-
-    // Countries and languages
-    const countries = escapeHtml(movie.production_countries?.map(c => c.name).join(', ') || 'N/A');
-    const languages = escapeHtml(movie.spoken_languages?.map(l => l.english_name).join(', ') || 'N/A');
-    const originalLanguage = movie.original_language?.toUpperCase() || 'N/A';
-    const originalTitle = movie.original_title !== movie.title ? movie.original_title : null;
-
-    // Production companies
-    const productionCompanies = movie.production_companies?.slice(0, 3).map(c => c.name).join(', ') || 'N/A';
-
-    // Rating
-    const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
-    const voteCount = movie.vote_count ? movie.vote_count.toLocaleString() : '0';
-
-    // Director(s)
-    const directors = movie.credits?.crew?.filter(p => p.job === 'Director').map(d => d.name) || [];
-    const directorText = directors.length > 0 ? escapeHtml(directors.join(', ')) : 'Unknown';
-
-    // Writers
-    const writers = movie.credits?.crew?.filter(p => p.job === 'Writer' || p.job === 'Screenplay').slice(0, 3).map(w => w.name) || [];
-    const writerText = writers.length > 0 ? escapeHtml(writers.join(', ')) : null;
-
-    // Cast (top 6)
-    const cast = movie.credits?.cast?.slice(0, 6).map(c => `
+    const cast = (movie.credits?.cast || []).slice(0, 10).map(c => `
         <div class="fd-cast-item">
-            ${c.profile_path ? `<img src="${CONFIG.TMDB_IMAGE_BASE}w92${c.profile_path}" class="fd-cast-photo" alt="">` : '<div class="fd-cast-photo-placeholder"></div>'}
-            <div class="fd-cast-info">
-                <span class="fd-cast-name">${escapeHtml(c.name)}</span>
-                <span class="fd-cast-role">${escapeHtml(c.character)}</span>
-            </div>
+            ${fdAvatar(c.profile_path, c.name)}
+            <span class="fd-cast-name">${escapeHtml(c.name)}</span>
+            ${c.character ? `<span class="fd-cast-role">${escapeHtml(c.character)}</span>` : ''}
         </div>
-    `).join('') || '';
+    `).join('');
 
-    // Backdrop
-    const backdropUrl = movie.backdrop_path
-        ? `${CONFIG.TMDB_IMAGE_BASE}original${movie.backdrop_path}`
-        : '';
+    setOverlayAmbient([tmdbImg('w342', movie.poster_path), tmdbImg('w780', movie.backdrop_path)]);
 
-    const posterUrl = movie.poster_path
-        ? `${CONFIG.TMDB_IMAGE_BASE}w500${movie.poster_path}`
-        : '';
+    mountOverlay(`
+        ${fdHero(tmdbImg('w1280', movie.backdrop_path))}
 
-    const html = `
-        <div class="fd-header">
-            ${backdropUrl ? `<img src="${backdropUrl}" class="fd-backdrop-img" alt="">` : ''}
-        </div>
-        
-        <div class="fd-layout">
-            <div class="fd-poster-side">
-                <img src="${posterUrl}" class="fd-poster-full" alt="${escapeHtml(movie.title)}">
-                
-                <div class="fd-crew-section">
-                    <div class="fd-crew-item">
-                        <span class="fd-crew-label">Director</span>
-                        <span class="fd-crew-value">${directorText}</span>
-                    </div>
-                    ${writerText ? `
-                    <div class="fd-crew-item">
-                        <span class="fd-crew-label">Screenplay</span>
-                        <span class="fd-crew-value">${writerText}</span>
-                    </div>` : ''}
-                    <div class="fd-crew-item">
-                        <span class="fd-crew-label">Production</span>
-                        <span class="fd-crew-value">${productionCompanies}</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="fd-info-side">
+        <div class="fd-top">
+            ${fdPoster(tmdbImg('w500', movie.poster_path), movie.title)}
+            <div class="fd-heading">
+                <div class="fd-kicker">Best Film</div>
                 <h1 class="fd-title">${escapeHtml(movie.title)}</h1>
-                ${originalTitle ? `<div class="fd-original-title">${escapeHtml(originalTitle)}</div>` : ''}
-                
-                ${tagline}
-                
-                <div class="fd-meta-grid">
-                    <div class="fd-meta-row"><span class="fd-meta-label">Year</span><span class="fd-meta-value">${year}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Runtime</span><span class="fd-meta-value">${runtime}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Genre</span><span class="fd-meta-value">${genres}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Release</span><span class="fd-meta-value">${releaseDate}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Language</span><span class="fd-meta-value">${originalLanguage}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Country</span><span class="fd-meta-value">${countries}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Budget</span><span class="fd-meta-value">${budget}</span></div>
-                    <div class="fd-meta-row"><span class="fd-meta-label">Revenue</span><span class="fd-meta-value">${revenue}</span></div>
+                ${originalTitle ? `<div class="fd-subtitle">${escapeHtml(originalTitle)}</div>` : ''}
+                <div class="fd-chips">
+                    ${rating ? `<span class="fd-chip fd-chip-rating">★ ${rating}</span>` : ''}
+                    ${fdChips([year, runtime, ...genres])}
                 </div>
-                
-                <div class="fd-section">
-                    <h3>Trama</h3>
-                    <p class="fd-overview">${escapeHtml(movie.overview || 'Nessuna trama disponibile.')}</p>
-                </div>
-                
-                ${cast ? `
-                <div class="fd-section">
-                    <h3>Cast Principale</h3>
-                    <div class="fd-cast-grid">
-                        ${cast}
-                    </div>
-                </div>` : ''}
-                
-                ${renderAwardsSection(entry)}
             </div>
         </div>
-    `;
 
-    content.innerHTML = html;
+        <div class="fd-body">
+            ${movie.tagline ? `<p class="fd-tagline">“${escapeHtml(movie.tagline)}”</p>` : ''}
+
+            ${renderAwardsSection(entry)}
+
+            <section>
+                <h3 class="fd-section-title">Trama</h3>
+                <p class="fd-overview">${escapeHtml(movie.overview || 'Nessuna trama disponibile.')}</p>
+            </section>
+
+            ${facts}
+
+            ${cast ? `
+            <section>
+                <h3 class="fd-section-title">Cast Principale</h3>
+                <div class="fd-cast">${cast}</div>
+            </section>` : ''}
+        </div>
+    `);
 }
 
-// Generate awards HTML section for overlay
+// Season awards of an entry: wins in gold, nominations in glass, with the tally
 function renderAwardsSection(entry) {
-    if (!entry || !entry.awards || Object.keys(entry.awards).length === 0) {
-        return '';
-    }
+    const awards = (entry && entry.awards) || {};
+    const items = CONFIG.AWARDS.filter(award => awards[award.key] === 'Y' || awards[award.key] === 'X');
+    if (items.length === 0) return '';
 
-    const awardItems = CONFIG.AWARDS
-        .filter(award => entry.awards[award.key])
-        .map(award => {
-            const status = entry.awards[award.key];
-            const isWinner = status === 'Y';
-            const isNominee = status === 'X';
-
-            if (!isWinner && !isNominee) return '';
-
-            return `
-                <div class="fd-award-item ${isWinner ? 'winner' : 'nominee'}" title="${isWinner ? 'Winner' : 'Nominee'}">
-                    <span class="fd-award-name">${award.label}</span>
-                </div>
-            `;
-        })
-        .filter(html => html)
-        .join('');
-
-    if (!awardItems) return '';
+    const wins = items.filter(award => awards[award.key] === 'Y').length;
+    const chips = items.map(award => {
+        const won = awards[award.key] === 'Y';
+        return `<span class="fd-award ${won ? 'winner' : 'nominee'}" title="${won ? 'Winner' : 'Nominee'}">${escapeHtml(award.label)}</span>`;
+    }).join('');
 
     const yearNum = parseInt(currentYear) || 0;
-    const yearDisplay = yearNum ? `${yearNum}/${yearNum + 1}` : '';
+    const season = yearNum ? ` ${yearNum}/${String(yearNum + 1).slice(-2)}` : '';
 
     return `
-        <div class="fd-awards-section">
-            <h3>Awards & Nominations ${yearDisplay}</h3>
-            <div class="fd-awards-grid">
-                ${awardItems}
+        <section class="fd-panel fd-awards">
+            <div class="fd-awards-head">
+                <h3 class="fd-section-title">Awards Season${season}</h3>
+                <div class="fd-tally">
+                    <b class="gold">${wins}</b> ${wins === 1 ? 'win' : 'wins'}<span class="fd-tally-sep">·</span><b>${items.length}</b> ${items.length === 1 ? 'nomination' : 'nominations'}
+                </div>
             </div>
-        </div>
+            <div class="fd-awards-grid">${chips}</div>
+        </section>
     `;
 }
 
 // ============ PERSON DETAIL OVERLAY ============
-async function showPersonDetails(entry) {
-    const overlay = document.getElementById('film-detail-overlay');
-    const content = document.getElementById('film-detail-content');
-
-    overlay.classList.add('active');
-
-    // Show loading state
-    content.innerHTML = `
-        <div class="fd-loading">
-            <div class="loading-text">Loading...</div>
-        </div>
-    `;
+async function showPersonDetails(entry, categoryId) {
+    const requestId = openOverlay(`Loading ${entry.name}…`);
 
     try {
         let personId = entry.tmdbId;
@@ -1759,8 +1756,7 @@ async function showPersonDetails(entry) {
         // If no TMDB ID, search for the person
         if (!personId) {
             const searchUrl = `${CONFIG.TMDB_BASE_URL}/search/person?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.name)}`;
-            const searchResPromise = CacheManager.fetch(searchUrl);
-            const searchData = await searchResPromise;
+            const searchData = await CacheManager.fetch(searchUrl);
 
             if (searchData.results && searchData.results.length > 0) {
                 personId = searchData.results[0].id;
@@ -1774,104 +1770,142 @@ async function showPersonDetails(entry) {
         const detailsUrl = `${CONFIG.TMDB_BASE_URL}/person/${personId}?api_key=${CONFIG.TMDB_API_KEY}&append_to_response=combined_credits`;
         const data = await CacheManager.fetch(detailsUrl);
 
-        renderPersonDetails(data, entry);
+        if (requestId !== overlayRequestId) return;
+        renderPersonDetails(data, entry, categoryId);
 
     } catch (err) {
         console.error('Error fetching person details:', err);
-        content.innerHTML = `
-            <div class="fd-loading">
-                <span style="color: #ff6b6b;">Failed to load details.</span>
-                <span style="font-size: 12px;">${err.message}</span>
-                <button onclick="closeOverlay()" class="header-btn" style="margin-top:20px;">Close</button>
-            </div>
-        `;
+        if (requestId === overlayRequestId) showOverlayError(err);
     }
 }
 
-function renderPersonDetails(person, entry) {
-    const content = document.getElementById('film-detail-content');
+function renderPersonDetails(person, entry, categoryId) {
+    const isDirector = categoryId
+        ? categoryId === 'best-director'
+        : person.known_for_department === 'Directing';
 
-    const birthday = person.birthday ? new Date(person.birthday).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A';
-    const birthplace = escapeHtml(person.place_of_birth || 'N/A');
-    const age = person.birthday ? Math.floor((new Date() - new Date(person.birthday)) / (365.25 * 24 * 60 * 60 * 1000)) : null;
-    const ageText = age ? `${age} anni` : '';
+    // Films only (no TV), with a poster, once each: directed films for directors, roles for
+    // actors (not appearances as themselves in specials and documentaries)
+    const credits = person.combined_credits || {};
+    const pool = isDirector ? (credits.crew || []).filter(c => c.job === 'Director') : (credits.cast || []);
+    const isSelf = c => /^(self|himself|herself|themselves)\b/i.test((c.character || '').trim());
+    const seen = new Set();
+    const films = pool.filter(c => {
+        const isMovie = c.media_type === 'movie' || (c.title && !c.name);
+        if (!isMovie || !c.poster_path || isSelf(c) || seen.has(c.id)) return false;
+        seen.add(c.id);
+        return true;
+    });
 
-    const photoUrl = person.profile_path
-        ? `${CONFIG.TMDB_IMAGE_BASE}w500${person.profile_path}`
+    // The film of this season's nomination, highlighted and used as the hero still
+    const key = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const nominated = entry.film
+        ? films.find(c => key(c.title) === key(entry.film) || key(c.original_title) === key(entry.film))
+        : null;
+
+    const byDate = [...films].sort((a, b) =>
+        parseInt((b.release_date || '0').substring(0, 4)) - parseInt((a.release_date || '0').substring(0, 4)));
+    const shown = byDate.slice(0, 12);
+    if (nominated && !shown.includes(nominated)) {
+        shown.pop();
+        shown.unshift(nominated);
+    }
+
+    const heroFilm = (nominated && nominated.backdrop_path)
+        ? nominated
+        : [...films].filter(c => c.backdrop_path).sort((a, b) => (b.popularity || 0) - (a.popularity || 0))[0];
+    const heroUrl = heroFilm ? tmdbImg('w1280', heroFilm.backdrop_path) : '';
+
+    // Age today, or at death
+    const born = person.birthday ? new Date(person.birthday) : null;
+    const died = person.deathday ? new Date(person.deathday) : null;
+    const age = born ? Math.floor(((died || new Date()) - born) / (365.25 * 24 * 60 * 60 * 1000)) : null;
+
+    const category = CONFIG.CATEGORIES.find(c => c.id === categoryId);
+    const kicker = [category ? category.title : '', entry.role || ''].filter(Boolean).join(' · ');
+
+    const facts = fdFacts([
+        ['Born', fdDate(person.birthday)],
+        ['Died', fdDate(person.deathday)],
+        ['Birthplace', person.place_of_birth],
+        ['Known for', person.known_for_department]
+    ]);
+
+    const bio = (person.biography || '').trim();
+    const bioHtml = bio
+        ? bio.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('')
         : '';
 
-    // Talk shows and similar to exclude
-    const excludeTitles = ['saturday night live', 'the tonight show', 'the late show', 'the daily show',
-        'late night with', 'the talk', 'the view', 'ellen', 'jimmy kimmel',
-        'the graham norton', 'conan', 'good morning', 'today show', 'live with', 'kelly clarkson'];
+    const filmCards = shown.map(c => {
+        const title = c.title || c.name;
+        const year = (c.release_date || '').substring(0, 4);
+        const isNominated = c === nominated;
+        return `
+            <div class="fd-film${isNominated ? ' is-nominated' : ''}">
+                <div class="fd-film-poster">
+                    <img src="${tmdbImg('w342', c.poster_path)}" alt="" loading="lazy">
+                    ${isNominated ? '<span class="fd-film-badge">This season</span>' : ''}
+                </div>
+                <span class="fd-film-title">${escapeHtml(title)}</span>
+                ${year ? `<span class="fd-film-year">${year}</span>` : ''}
+            </div>
+        `;
+    }).join('');
 
-    // Get notable credits - ONLY MOVIES, sorted by year (newest first), max 8
-    const notableCredits = person.combined_credits?.cast
-        ?.filter(c => {
-            // ONLY movies (no TV shows like MasterChef, The Voice, Drag Race, etc.)
-            const isMovie = c.media_type === 'movie' || (c.title && !c.name);
-            return isMovie && c.poster_path;
-        })
-        .sort((a, b) => {
-            // Sort by year descending (newest first)
-            const yearA = parseInt((a.release_date || '0000').substring(0, 4));
-            const yearB = parseInt((b.release_date || '0000').substring(0, 4));
-            return yearB - yearA;
-        })
-        .slice(0, 8)
-        .map(c => {
-            const year = c.release_date?.substring(0, 4) || '';
-            const title = c.title || c.name;
-            const posterUrl = `${CONFIG.TMDB_IMAGE_BASE}w154${c.poster_path}`;
-            return `
-                <div class="fd-credit-card">
-                    <img src="${posterUrl}" class="fd-credit-poster" alt="${escapeHtml(title)}">
-                    <div class="fd-credit-overlay">
-                        <span class="fd-credit-title">${escapeHtml(title)}${year ? ` (${year})` : ''}</span>
-                    </div>
-                </div>`;
-        })
-        .join('') || '';
+    setOverlayAmbient([tmdbImg('w342', person.profile_path), heroFilm ? tmdbImg('w780', heroFilm.backdrop_path) : '']);
 
-    const html = `
-        <div class="fd-layout">
-            <div class="fd-poster-side">
-                ${photoUrl ? `<img src="${photoUrl}" class="fd-poster-full" alt="${escapeHtml(person.name)}">` : '<div class="fd-photo-placeholder"></div>'}
-                
-                <div class="fd-crew-section">
-                    <div class="fd-crew-item">
-                        <span class="fd-crew-label">Born</span>
-                        <span class="fd-crew-value">${birthday} ${ageText}</span>
-                    </div>
-                    <div class="fd-crew-item">
-                        <span class="fd-crew-label">Place</span>
-                        <span class="fd-crew-value">${birthplace}</span>
-                    </div>
-                    ${person.known_for_department ? `
-                    <div class="fd-crew-item">
-                        <span class="fd-crew-label">Role</span>
-                        <span class="fd-crew-value">${escapeHtml(person.known_for_department)}</span>
-                    </div>` : ''}
+    const content = mountOverlay(`
+        ${fdHero(heroUrl)}
+
+        <div class="fd-top">
+            ${fdPoster(tmdbImg('w500', person.profile_path), person.name)}
+            <div class="fd-heading">
+                ${kicker ? `<div class="fd-kicker">${escapeHtml(kicker)}</div>` : ''}
+                <h1 class="fd-title">${escapeHtml(person.name)}</h1>
+                ${entry.film ? `<div class="fd-subtitle">for <em>${escapeHtml(entry.film)}</em></div>` : ''}
+                <div class="fd-chips">
+                    ${fdChips([person.known_for_department, age ? `${age} anni` : '', person.place_of_birth ? person.place_of_birth.split(',').pop().trim() : ''])}
                 </div>
             </div>
-            
-            <div class="fd-info-side">
-                <h1 class="fd-title">${escapeHtml(person.name)}</h1>
-                
-                ${renderAwardsSection(entry)}
-
-                ${notableCredits ? `
-                <div class="fd-section">
-                    <h3>Notable Filmography</h3>
-                    <div class="fd-credits-list">
-                        ${notableCredits}
-                    </div>
-                </div>` : ''}
-            </div>
         </div>
-    `;
 
-    content.innerHTML = html;
+        <div class="fd-body">
+            ${renderAwardsSection(entry)}
+
+            ${bioHtml ? `
+            <section>
+                <h3 class="fd-section-title">Biography</h3>
+                <div class="fd-bio clamped">${bioHtml}</div>
+                <button type="button" class="fd-more" hidden>Read more</button>
+            </section>` : ''}
+
+            ${facts}
+
+            ${filmCards ? `
+            <section>
+                <h3 class="fd-section-title">${isDirector ? 'Filmography as Director' : 'Notable Filmography'}</h3>
+                <div class="fd-films">${filmCards}</div>
+            </section>` : ''}
+        </div>
+    `);
+
+    // "Read more" only when the biography is actually cut
+    const bioEl = content.querySelector('.fd-bio');
+    const more = content.querySelector('.fd-more');
+    if (bioEl && more) {
+        requestAnimationFrame(() => {
+            if (bioEl.scrollHeight <= bioEl.clientHeight + 4) {
+                bioEl.classList.remove('clamped');
+                more.remove();
+                return;
+            }
+            more.hidden = false;
+        });
+        more.addEventListener('click', () => {
+            const clamped = bioEl.classList.toggle('clamped');
+            more.textContent = clamped ? 'Read more' : 'Show less';
+        });
+    }
 }
 
 // ============ STATISTICS PAGE ============

@@ -606,15 +606,6 @@ body.light-mode .pred-winner-badge {
     }
 }
 
-/* ============ DETAIL CARD ============ */
-@media (min-width: 769px) {
-    /* No overflow override here: the card itself is the scroll container */
-    .film-detail-card {
-        border-radius: 20px;
-        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .swipe-dot,
     .stats-list-row,
@@ -1077,8 +1068,9 @@ body.light-mode .hx-card {
 }
 
 body.light-mode .card-ambient {
-    opacity: 0.6;
-    filter: blur(72px) saturate(1.35);
+    /* brightened: dark posters would otherwise leave grey clouds on the light glass */
+    opacity: 0.45;
+    filter: blur(72px) saturate(1.5) brightness(1.4);
 }
 
 .category-card-inner,
@@ -1341,4 +1333,24 @@ body.light-mode .category-card-inner tr:nth-child(even) td {
     .nav-links .nav-link {
         transition: none;
     }
+}
+
+/* ============ LIGHT THEME: warm, soft shadows ============ */
+/* The dark theme's black shadows read as grey smudges on the light background */
+body.light-mode .poster-marquee img {
+    box-shadow: 0 12px 28px rgba(60, 45, 10, 0.14);
+    outline-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .stats-visual-item {
+    box-shadow: 0 10px 26px rgba(60, 45, 10, 0.16);
+    outline-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .stats-visual-item:hover {
+    box-shadow: 0 14px 32px rgba(60, 45, 10, 0.2);
+}
+
+body.light-mode .pred-winner-badge {
+    box-shadow: 0 4px 12px rgba(140, 106, 23, 0.25);
 }

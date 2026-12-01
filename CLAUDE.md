@@ -22,7 +22,8 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 ├── home.js                 # Home page logic (marquees, trending, animations)
 ├── control.js              # Control panel logic (validates data integrity)
 ├── styles.css / mobile.css # Styling (dark/gold premium theme)
-├── modern.css              # Theme layer loaded last (fonts, glass cards, charts); drop its <link> to revert
+├── modern.css              # Theme layer (fonts, glass cards, charts); drop its <link> to revert
+├── overlay.css             # Film / person detail overlay (glass card); owns all .film-detail-* and .fd-* rules
 ├── firebase-config.js      # Firebase web config (gitignored)
 ├── modules/                # UNUSED legacy category modules (not loaded by any page)
 ├── data/                   # JSON data store
