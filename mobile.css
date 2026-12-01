@@ -26,8 +26,6 @@
         display: none !important;
     }
 
-    /* nav-links, theme-toggle visibility handled by styles.css now */
-
     /* ============ MAIN CONTENT ============ */
     body {
         padding-top: 56px;
@@ -148,14 +146,6 @@
         font-size: 16px;
     }
 
-    .entry-film {
-        font-size: 13px;
-    }
-
-    .entry-film {
-        font-size: 13px;
-    }
-
     /* Hide right-side poster/photo background on mobile (since we have the left one now) */
     .poster-bg,
     .person-photo-bg {
@@ -175,10 +165,6 @@
     /* Home page mobile */
     .home-title {
         font-size: 32px;
-    }
-
-    .home-subtitle {
-        font-size: 14px;
     }
 
     /* Header Layout: Logo Left, Actions Right */
