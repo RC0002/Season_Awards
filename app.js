@@ -231,12 +231,38 @@ const CacheManager = {
 setTimeout(() => CacheManager.cleanup(), 5000); // Run cleanup 5s after load
 
 // ============ INITIALIZATION ============
+// A TMDB image that fails to load (network hiccup, removed file) is dropped instead of showing a
+// broken-image icon; its frame gets .img-missing. The home marquees handle their own images.
+document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.src.includes('image.tmdb.org')) return;
+    if (img.closest('.poster-marquee')) return;
+    const frame = img.closest('.mobile-poster-wrapper, .pred-winner-poster-wrapper, .pred-list-poster-mobile');
+    if (frame) frame.classList.add('img-missing');
+    img.style.visibility = 'hidden';   // keeps the layout, drops the broken-image icon
+}, true);
+
 document.addEventListener('DOMContentLoaded', async () => {
     calculateCurrentYear();
     await resolveInitialSeason();
+
+    // A link like #/actress/2024-2025 opens that page and season
+    const initialRoute = parseRoute(location.hash);
+    if (initialRoute && initialRoute.season && isKnownSeason(initialRoute.season)) {
+        currentYear = initialRoute.season;
+    }
+
+    applyingRoute = true;   // building the page must not write intermediate states to the URL
     buildPage();
-    loadData();
     setupFilmOverlay();
+    await loadData();
+    if (initialRoute && initialRoute.page !== 'home') {
+        await applyRoute({ ...initialRoute, season: null });
+    }
+    applyingRoute = false;
+    syncUrl({ replace: true });
+
+    window.addEventListener('popstate', () => applyRoute(parseRoute(location.hash)));
 });
 
 // Season starts in September (Venice). Keep in sync with scraper/scrapers/__init__.py
@@ -406,15 +432,7 @@ function setupNavigation() {
 
         link.addEventListener('click', (e) => {
             e.preventDefault();
-            // Hide stats page if open
-            if (isStatsPageActive) {
-                hideStatisticsPage();
-            }
-            if (isPredictionsPageActive) {
-                hidePredictionsPage();
-            }
-            leaveHomePage();
-            goToCategory(i);
+            openCategoryPage(i);
         });
 
         navLinks.appendChild(link);
@@ -432,11 +450,7 @@ function setupNavigation() {
     statsLink.textContent = 'Statistics';
     statsLink.addEventListener('click', (e) => {
         e.preventDefault();
-        // Force hide main content if it was active
-        if (isPredictionsPageActive) hidePredictionsPage();
-        // Hide main content (important if we came from home without standard navigation)
-        document.querySelector('.main-content').style.display = 'none';
-        showStatisticsPage();
+        openStatisticsPage();
     });
     navLinks.appendChild(statsLink);
 
@@ -447,11 +461,107 @@ function setupNavigation() {
     predictionsLink.textContent = 'Predictions';
     predictionsLink.addEventListener('click', (e) => {
         e.preventDefault();
-        if (isStatsPageActive) hideStatisticsPage();
-        document.querySelector('.main-content').style.display = 'none';
-        showPredictionsPage();
+        openPredictionsPage();
     });
     navLinks.appendChild(predictionsLink);
+}
+
+// ============ PAGES & URL ROUTING ============
+// The page and the season live in the hash (#/actress/2024-2025): a refresh stays on the same
+// page, a link can be shared, and the browser's back / forward buttons work.
+const ROUTE_PAGES = ['home', 'statistics', 'predictions'];
+let routeTimer = null;
+let applyingRoute = false;
+
+function openHomePage() {
+    if (isStatsPageActive) hideStatisticsPage();
+    if (isPredictionsPageActive) hidePredictionsPage();
+    if (isHomePage) return;
+    isHomePage = true;
+    const overlay = document.getElementById('home-overlay');
+    overlay.style.opacity = 1;
+    overlay.classList.add('active');
+    updateCategoryTitle();
+    updateNavigation();
+}
+
+function openCategoryPage(index) {
+    if (isStatsPageActive) hideStatisticsPage();
+    if (isPredictionsPageActive) hidePredictionsPage();
+    leaveHomePage();
+    goToCategory(index);
+}
+
+function openStatisticsPage() {
+    if (isPredictionsPageActive) hidePredictionsPage();
+    document.querySelector('.main-content').style.display = 'none';
+    return showStatisticsPage();
+}
+
+function openPredictionsPage() {
+    if (isStatsPageActive) hideStatisticsPage();
+    document.querySelector('.main-content').style.display = 'none';
+    return showPredictionsPage();
+}
+
+// "best-actress" -> "actress"
+function categorySlug(index) {
+    return CONFIG.CATEGORIES[index].id.replace(/^best-/, '');
+}
+
+function isKnownSeason(season) {
+    const [start, end] = (season || '').split('_').map(Number);
+    return end === start + 1 && start >= CONFIG.START_YEAR && end <= getSeasonEndYear();
+}
+
+function routeFromState() {
+    let page = 'home';
+    if (isStatsPageActive) page = 'statistics';
+    else if (isPredictionsPageActive) page = 'predictions';
+    else if (!isHomePage) page = categorySlug(currentCategoryIndex);
+    return `#/${page}/${currentYear.replace('_', '-')}`;
+}
+
+function parseRoute(hash) {
+    const m = /^#\/([a-z]+)(?:\/(\d{4})-(\d{4}))?\/?$/.exec(hash || '');
+    if (!m) return null;
+    const categoryIndex = CONFIG.CATEGORIES.findIndex((c, i) => categorySlug(i) === m[1]);
+    if (categoryIndex < 0 && !ROUTE_PAGES.includes(m[1])) return null;
+    return { page: m[1], categoryIndex, season: m[2] ? `${m[2]}_${m[3]}` : null };
+}
+
+// Write the current page into the URL. Deferred, so a switch made of several steps (hide one
+// page, show another) leaves a single history entry.
+function syncUrl({ replace = false } = {}) {
+    if (applyingRoute) return;
+    clearTimeout(routeTimer);
+    routeTimer = setTimeout(() => {
+        const hash = routeFromState();
+        if (location.hash === hash) return;
+        history[replace ? 'replaceState' : 'pushState'](null, '', hash);
+    }, 0);
+}
+
+// Show the page a URL points to (initial link, back / forward)
+async function applyRoute(route) {
+    if (!route) return;
+    const wasApplying = applyingRoute;
+    applyingRoute = true;
+    try {
+        if (route.season && route.season !== currentYear && isKnownSeason(route.season)) {
+            currentYear = route.season;
+            const select = document.getElementById('year-select');
+            if (select) select.value = currentYear;
+            await loadData();
+        }
+        if (route.page === 'statistics') await openStatisticsPage();
+        else if (route.page === 'predictions') await openPredictionsPage();
+        else if (route.page === 'home') openHomePage();
+        else openCategoryPage(route.categoryIndex);
+        updateYearDisplay();
+    } finally {
+        applyingRoute = wasApplying;
+    }
 }
 
 function setupYearSelector() {
@@ -483,6 +593,7 @@ function setupYearSelector() {
         } else if (isStatsPageActive) {
             showStatisticsPage();
         }
+        syncUrl();
     });
 }
 
@@ -592,15 +703,7 @@ function createSwipeIndicators() {
     const homeIcon = document.createElement('div');
     homeIcon.className = 'swipe-dot home-icon';
     homeIcon.innerHTML = '';
-    homeIcon.addEventListener('click', () => {
-        if (!isHomePage) {
-            isHomePage = true;
-            document.getElementById('home-overlay').style.opacity = 1;
-            document.getElementById('home-overlay').classList.add('active');
-            updateHomeIndicator();
-            updateCategoryTitle();
-        }
-    });
+    homeIcon.addEventListener('click', openHomePage);
     indicators.appendChild(homeIcon);
 
     CONFIG.CATEGORIES.forEach((cat, i) => {
@@ -632,6 +735,7 @@ function updateHomeIndicator() {
     document.querySelectorAll('.swipe-dot:not(.home-icon)').forEach((dot, i) => {
         dot.classList.toggle('active', !isHomePage && i === currentCategoryIndex);
     });
+    syncUrl();
 }
 
 // ============ SWIPE GESTURES ============
@@ -942,6 +1046,76 @@ async function loadData() {
     showLoading(false);
     // Initialize home page (from home.js)
     initHomePage();
+    checkWhatsNew();
+}
+
+// ============ WHAT'S NEW SINCE THE LAST VISIT ============
+// The browser keeps the results of the season in progress as last seen; on the next visit the
+// new wins and nominations are summed up per award in a small card. First visit: nothing shown.
+function seasonResultsSnapshot(yearData) {
+    const results = {};
+    CONFIG.CATEGORIES.forEach(cat => {
+        (yearData[cat.id] || []).forEach(entry => {
+            Object.entries(entry.awards || {}).forEach(([award, value]) => {
+                if (value === 'Y' || value === 'X') results[`${cat.id}|${entry.name}|${award}`] = value;
+            });
+        });
+    });
+    return results;
+}
+
+function checkWhatsNew() {
+    const endYear = getSeasonEndYear();
+    if (currentYear !== `${endYear - 1}_${endYear}`) return;   // only the season in progress
+
+    const key = `seasonAwards_seen_${currentYear}`;
+    const now = seasonResultsSnapshot(data);
+    let previous = null;
+    try { previous = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { previous = null; }
+    try { localStorage.setItem(key, JSON.stringify({ at: new Date().toISOString(), results: now })); } catch (e) { /* private mode */ }
+    if (!previous || !previous.results) return;
+
+    const perAward = {};
+    Object.entries(now).forEach(([k, value]) => {
+        const before = previous.results[k];
+        if (before === value) return;
+        const award = k.split('|')[2];
+        perAward[award] = perAward[award] || { wins: 0, noms: 0 };
+        if (value === 'Y') perAward[award].wins++;
+        else if (!before) perAward[award].noms++;
+    });
+    const awards = Object.entries(perAward).filter(([, c]) => c.wins || c.noms);
+    if (awards.length === 0) return;
+
+    const labelOf = k => (CONFIG.AWARDS.find(a => a.key === k) || {}).label || k.toUpperCase();
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    awards.sort((a, b) => (b[1].wins - a[1].wins) || (b[1].noms - a[1].noms));
+    const lines = awards.slice(0, 6).map(([k, c]) => `
+        <li><span class="wn-award">${escapeHtml(labelOf(k))}</span>
+            <span class="wn-count">${[c.wins ? plural(c.wins, 'win', 'wins') : '', c.noms ? plural(c.noms, 'nomination', 'nominations') : ''].filter(Boolean).join(' · ')}</span></li>`).join('');
+    const more = awards.length > 6 ? `<li class="wn-more">+${awards.length - 6} more awards</li>` : '';
+    const since = previous.at ? new Date(previous.at).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '';
+
+    document.querySelector('.whats-new')?.remove();
+    const card = document.createElement('aside');
+    card.className = 'whats-new';
+    card.setAttribute('role', 'status');
+    card.innerHTML = `
+        <div class="wn-head">
+            <span class="wn-title">New since your last visit${since ? ` <span class="wn-since">(${escapeHtml(since)})</span>` : ''}</span>
+            <button type="button" class="wn-close" aria-label="Dismiss">&times;</button>
+        </div>
+        <ul class="wn-list">${lines}${more}</ul>
+    `;
+    document.body.appendChild(card);
+    requestAnimationFrame(() => card.classList.add('visible'));
+
+    const close = () => {
+        card.classList.remove('visible');
+        setTimeout(() => card.remove(), 400);
+    };
+    card.querySelector('.wn-close').addEventListener('click', close);
+    setTimeout(close, 15000);
 }
 
 // Load pre-scraped awards data from JSON file for current year
@@ -1383,7 +1557,7 @@ function createTableRow(entry, categoryId, index, isPerson) {
 
     const mobilePosterHtml = mobilePosterUrl
         ? `<div class="mobile-poster-wrapper"><img src="${mobilePosterUrl}" class="mobile-poster-img" loading="lazy"></div>`
-        : `<div class="mobile-poster-wrapper" style="background:#222;"></div>`;
+        : `<div class="mobile-poster-wrapper img-missing"></div>`;
 
     nameCell.innerHTML = `
         <div class="name-cell-content">
@@ -1644,6 +1818,7 @@ async function showFilmDetails(entry) {
 
         if (requestId !== overlayRequestId) return;
         renderFilmDetails(movie, entry);
+        renderOverlayHistory('film', entry, requestId);
 
     } catch (err) {
         console.error('Error fetching film details:', err);
@@ -1706,6 +1881,8 @@ function renderFilmDetails(movie, entry) {
 
             ${renderAwardsSection(entry)}
 
+            <div id="fd-history"></div>
+
             <section>
                 <h3 class="fd-section-title">Trama</h3>
                 <p class="fd-overview">${escapeHtml(movie.overview || 'Nessuna trama disponibile.')}</p>
@@ -1750,6 +1927,99 @@ function renderAwardsSection(entry) {
     `;
 }
 
+// ============ OVERLAY: HISTORY ACROSS SEASONS ============
+// Person: every season and category they appear in, with the Oscar outcome and precursor tally.
+// Film: the people nominated for it in the other categories of the same season.
+function nameKey(s) {
+    return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function precursorTally(awards) {
+    let wins = 0, noms = 0;
+    Object.entries(awards || {}).forEach(([k, v]) => {
+        if (k === 'oscar' || (v !== 'Y' && v !== 'X')) return;
+        noms++;
+        if (v === 'Y') wins++;
+    });
+    return { wins, noms };
+}
+
+async function renderOverlayHistory(kind, entry, requestId) {
+    const host = document.getElementById('fd-history');
+    if (!host) return;
+    let all;
+    try {
+        all = await loadAllYearsData();
+    } catch (err) {
+        return;
+    }
+    if (requestId !== overlayRequestId || !document.body.contains(host)) return;
+
+    const catTitle = id => (CONFIG.CATEGORIES.find(c => c.id === id) || {}).title || id;
+    const target = nameKey(entry.name);
+    const rows = [];
+    const seasons = Object.keys(all).sort().reverse();
+
+    if (kind === 'person') {
+        seasons.forEach(season => {
+            CONFIG.CATEGORIES.forEach(cat => {
+                if (cat.id === 'best-film') return;
+                (all[season][cat.id] || []).forEach(e => {
+                    if (e && nameKey(e.name) === target) rows.push({ season, cat: cat.id, label: e.film || '', awards: e.awards || {} });
+                });
+            });
+        });
+        // Only worth a section when there is more than this season
+        if (!rows.some(r => r.season !== currentYear)) return;
+    } else {
+        const yearData = all[currentYear] || {};
+        CONFIG.CATEGORIES.forEach(cat => {
+            if (cat.id === 'best-film') return;
+            (yearData[cat.id] || []).forEach(e => {
+                if (e && e.film && nameKey(e.film) === target) rows.push({ season: currentYear, cat: cat.id, label: e.name, awards: e.awards || {} });
+            });
+        });
+        if (rows.length === 0) return;
+    }
+
+    const oscarWins = rows.filter(r => r.awards.oscar === 'Y').length;
+    const oscarNoms = rows.filter(r => r.awards.oscar === 'Y' || r.awards.oscar === 'X').length;
+    const precursorWins = rows.reduce((n, r) => n + precursorTally(r.awards).wins, 0);
+    const seasonCount = new Set(rows.map(r => r.season)).size;
+
+    const stat = (value, label) => `<div class="fd-hstat"><span class="fd-hstat-value">${value}</span><span class="fd-hstat-label">${label}</span></div>`;
+    const stats = kind === 'person'
+        ? [stat(seasonCount, seasonCount === 1 ? 'season' : 'seasons'), stat(oscarWins, oscarWins === 1 ? 'Oscar' : 'Oscars'),
+           stat(oscarNoms, oscarNoms === 1 ? 'Oscar nomination' : 'Oscar nominations'), stat(precursorWins, 'precursor wins')].join('')
+        : [stat(rows.length, rows.length === 1 ? 'nominated person' : 'nominated people'),
+           rows.some(r => 'oscar' in r.awards) ? stat(oscarWins, oscarWins === 1 ? 'Oscar' : 'Oscars') : '',
+           stat(precursorWins, 'precursor wins')].join('');
+
+    const list = rows.map(r => {
+        const t = precursorTally(r.awards);
+        const oscar = r.awards.oscar === 'Y' ? '<span class="fd-hoscar won">Oscar winner</span>'
+            : r.awards.oscar === 'X' ? '<span class="fd-hoscar">Oscar nominee</span>' : '<span></span>';
+        const what = kind === 'person'
+            ? `<b>${escapeHtml(catTitle(r.cat))}</b>${r.label ? ` · <em>${escapeHtml(r.label)}</em>` : ''}`
+            : `<b>${escapeHtml(r.label)}</b> · ${escapeHtml(catTitle(r.cat))}`;
+        return `
+            <div class="fd-hrow${r.season === currentYear ? ' current' : ''}">
+                ${kind === 'person' ? `<span class="fd-hseason">${seasonShort(r.season)}</span>` : ''}
+                <span class="fd-hwhat">${what}</span>
+                ${oscar}
+                <span class="fd-hcount">${t.wins} ${t.wins === 1 ? 'win' : 'wins'} · ${t.noms} ${t.noms === 1 ? 'nom.' : 'noms.'}</span>
+            </div>`;
+    }).join('');
+
+    host.innerHTML = `
+        <section class="fd-panel fd-history">
+            <h3 class="fd-section-title">${kind === 'person' ? 'Across the seasons' : 'The film across the categories'}</h3>
+            <div class="fd-hstats">${stats}</div>
+            <div class="fd-hlist${kind === 'film' ? ' no-season' : ''}">${list}</div>
+        </section>
+    `;
+}
+
 // ============ PERSON DETAIL OVERLAY ============
 async function showPersonDetails(entry, categoryId) {
     const requestId = openOverlay(`Loading ${entry.name}…`);
@@ -1776,6 +2046,7 @@ async function showPersonDetails(entry, categoryId) {
 
         if (requestId !== overlayRequestId) return;
         renderPersonDetails(data, entry, categoryId);
+        renderOverlayHistory('person', entry, requestId);
 
     } catch (err) {
         console.error('Error fetching person details:', err);
@@ -1876,6 +2147,8 @@ function renderPersonDetails(person, entry, categoryId) {
         <div class="fd-body">
             ${renderAwardsSection(entry)}
 
+            <div id="fd-history"></div>
+
             ${bioHtml ? `
             <section>
                 <h3 class="fd-section-title">Biography</h3>
@@ -1916,6 +2189,7 @@ function renderPersonDetails(person, entry, categoryId) {
 
 async function showStatisticsPage() {
     isStatsPageActive = true;
+    syncUrl();
 
     // Hide main content, show stats container
     const mainContent = document.querySelector('.main-content');
@@ -2288,6 +2562,7 @@ const PRECURSOR_PRIOR_WEIGHT = 3;
 
 async function showPredictionsPage() {
     isPredictionsPageActive = true;
+    syncUrl();
 
     const mainContent = document.querySelector('.main-content');
     const swipeIndicators = document.getElementById('swipe-indicators');
@@ -2336,6 +2611,7 @@ async function showPredictionsPage() {
         setTimeout(() => {
             renderPrecursorAnalysis(historyAnalysis, document.getElementById('precursor-analysis-container'));
             try {
+                renderRaceTimeline(data, historyAnalysis, document.getElementById('race-timeline-container'));
                 renderTrackRecord(backtestPredictions(allYearsData), document.getElementById('track-record-container'));
                 renderWinnersPath(allYearsData, historyAnalysis, document.getElementById('winners-path-container'));
             } catch (chartErr) {
@@ -2602,6 +2878,11 @@ function renderPredictionsPage(predictions, container) {
              ${htmlSections}
         </div>
         
+        <div class="pred-analysis-section pred-race-section">
+            <h2>The Race Over the Season</h2>
+            <div id="race-timeline-container"></div>
+        </div>
+
         <div class="pred-analysis-section">
             <h2>Historical Analysis</h2>
             <div id="track-record-container"></div>
@@ -3206,6 +3487,217 @@ function renderWinnersPath(allData, analysis, container) {
         const won = data.keys.filter((k, j) => r.cells[j] === 'won').map(labelOf);
         return `${head}<span>Won ${r.wins} precursor${r.wins === 1 ? '' : 's'}${won.length ? `: ${escapeHtml(won.join(', '))}` : ''}</span>`;
     });
+
+    draw();
+}
+
+// ============ THE RACE OVER THE SEASON ============
+// Each precursor in its usual place in the calendar; after each one the prediction is worked
+// out again from the precursors announced so far, giving every contender's chance over time.
+const PRECURSOR_CALENDAR = [
+    'cannes', 'venice', 'gotham', 'nyfcc', 'nbr', 'afi', 'bifa', 'lafca', 'astra', 'gg',
+    'critics', 'annie', 'dga', 'pga', 'adg', 'bafta', 'wga', 'spirit', 'sag'
+];
+const RACE_COLORED = 3;   // the validated palette holds three hues against each other on lines
+let raceResizeHandler = null;
+
+function raceList(yearData) {
+    const races = [];
+    Object.keys(HX_CATEGORY_LABELS).forEach(cat => {
+        const entries = yearData[cat] || [];
+        if (entries.length === 0) return;
+        const roles = [...new Set(entries.map(e => e.role).filter(Boolean))];
+        if ((cat === 'best-actor' || cat === 'best-actress') && roles.length > 0) {
+            ['Leading', 'Supporting'].forEach(role => {
+                if (entries.some(e => e.role === role)) {
+                    races.push({ key: `${cat}|${role}`, cat, role, label: `${HX_CATEGORY_LABELS[cat].replace('Best ', '')} · ${role}` });
+                }
+            });
+        } else {
+            races.push({ key: cat, cat, role: null, label: HX_CATEGORY_LABELS[cat].replace('Best ', '') });
+        }
+    });
+    return races;
+}
+
+// Probability of every contender of one race after each precursor
+function raceTimeline(yearData, analysis, race) {
+    const entries = (yearData[race.cat] || []).filter(e => e && e.awards && (!race.role || e.role === race.role));
+    const steps = PRECURSOR_CALENDAR.filter(k => PRECURSOR_KEYS.includes(k) && entries.some(e => k in e.awards));
+    const series = new Map(entries.map(e => [e.name, { name: e.name, values: [], oscar: e.awards.oscar || '' }]));
+
+    steps.forEach((step, i) => {
+        const announced = new Set(steps.slice(0, i + 1));
+        const filtered = entries.map(e => ({
+            ...e,
+            awards: Object.fromEntries(Object.entries(e.awards).filter(([k]) => announced.has(k)))
+        }));
+        const predicted = calculateOscarPredictions({ [race.cat]: filtered }, analysis)[race.cat] || [];
+        const byName = new Map(predicted.map(p => [p.name, p.probability]));
+        series.forEach(s => s.values.push(byName.get(s.name) || 0));
+    });
+
+    const last = steps.length - 1;
+    const ranked = [...series.values()]
+        .filter(s => s.values.some(v => v > 0))
+        .sort((a, b) => (b.values[last] - a.values[last]) || (Math.max(...b.values) - Math.max(...a.values)));
+    return { steps, series: ranked.slice(0, 6) };
+}
+
+function renderRaceTimeline(yearData, analysis, container) {
+    if (!container) return;
+    const races = raceList(yearData);
+    if (races.length === 0) { container.innerHTML = ''; return; }
+    let current = races[0].key;
+    const labelOf = key => (CONFIG.AWARDS.find(a => a.key === key) || {}).label || key.toUpperCase();
+
+    container.innerHTML = `
+        <div class="hx-block race">
+            <div class="hx-head">
+                <div class="hx-head-text">
+                    <h3 class="hx-title" id="race-title"></h3>
+                    <p class="hx-note">Chance of winning the Oscar after each precursor, in their usual order in the calendar. The top three contenders in colour; hover the chart for every value.</p>
+                </div>
+            </div>
+            <div class="hx-filter" role="group" aria-label="Race">
+                ${races.map(r => `<button type="button" class="hx-filter-btn${r.key === current ? ' active' : ''}" data-race="${r.key}" aria-pressed="${r.key === current}">${escapeHtml(r.label)}</button>`).join('')}
+            </div>
+            <div class="hx-scroll"><div class="race-chart" id="race-chart"></div></div>
+        </div>
+    `;
+
+    const chartEl = container.querySelector('#race-chart');
+    const titleEl = container.querySelector('#race-title');
+    let timeline = null;
+
+    const draw = () => {
+        const race = races.find(r => r.key === current);
+        timeline = raceTimeline(yearData, analysis, race);
+        const { steps, series } = timeline;
+
+        if (steps.length < 2 || series.length === 0) {
+            titleEl.textContent = `${HX_CATEGORY_LABELS[race.cat]}: the race chart starts after two precursors`;
+            chartEl.innerHTML = '<p class="hx-empty">Not enough precursors announced yet.</p>';
+            return;
+        }
+
+        // Headline: who leads, since when, and how it ended
+        const last = steps.length - 1;
+        const leader = series[0];
+        let since = last;
+        while (since > 0 && leader.values[since - 1] > 0 && series.every(s => s === leader || s.values[since - 1] <= leader.values[since - 1])) since--;
+        const winner = series.find(s => s.oscar === 'Y');
+        const raceName = `${HX_CATEGORY_LABELS[race.cat]}${race.role ? ` (${race.role.toLowerCase()})` : ''}`;
+        let headline = `${leader.name} has led ${raceName} since ${labelOf(steps[since])}`;
+        if (winner) headline = winner === leader
+            ? `${leader.name} led ${raceName} from ${labelOf(steps[since])} on, and won the Oscar`
+            : `${leader.name} led ${raceName} at the end, but the Oscar went to ${winner.name}`;
+        titleEl.textContent = headline;
+
+        // Geometry
+        const width = Math.max(560, chartEl.clientWidth || 800);
+        const height = 300;
+        const m = { top: 14, right: 200, bottom: 34, left: 40 };
+        const plotW = width - m.left - m.right;
+        const plotH = height - m.top - m.bottom;
+        const maxV = Math.max(...series.flatMap(s => s.values));
+        const yMax = Math.max(50, Math.ceil(maxV / 25) * 25);
+        const x = i => m.left + (steps.length === 1 ? plotW / 2 : (i / (steps.length - 1)) * plotW);
+        const y = v => m.top + plotH - (v / yMax) * plotH;
+
+        const ticks = [];
+        for (let t = 0; t <= yMax; t += 25) ticks.push(t);
+        const grid = ticks.map(t => `
+            <line class="race-grid" x1="${m.left}" x2="${m.left + plotW}" y1="${y(t)}" y2="${y(t)}"></line>
+            <text class="race-ylabel" x="${m.left - 8}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`).join('');
+        const xLabels = steps.map((k, i) => `
+            <text class="race-xlabel" x="${x(i)}" y="${height - 10}" text-anchor="middle">${escapeHtml(labelOf(k))}</text>`).join('');
+
+        // Grey "others" first so the coloured lines sit on top
+        const order = [...series.keys()].reverse();
+        const lines = order.map(idx => {
+            const s = series[idx];
+            const cls = idx < RACE_COLORED ? `race-line s${idx + 1}` : 'race-line other';
+            const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+            return `<path class="${cls}" d="${d}"></path>`;
+        }).join('');
+
+        // End labels for the coloured lines, pushed apart so they never overlap
+        const ends = series.slice(0, RACE_COLORED).map((s, idx) => ({ s, idx, y: y(s.values[last]) }));
+        ends.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 16);
+        const endLabels = ends.map(({ s, idx, y: ly }) => `
+            <circle class="race-end s${idx + 1}" cx="${x(last)}" cy="${y(s.values[last])}" r="4"></circle>
+            <text class="race-name" x="${x(last) + 10}" y="${ly + 4}">${escapeHtml(s.name.length > 22 ? s.name.slice(0, 21) + '…' : s.name)} <tspan class="race-val">${s.values[last]}%${s.oscar === 'Y' ? ' · Oscar' : ''}</tspan></text>`).join('');
+
+        const hits = steps.map((k, i) => {
+            const half = steps.length > 1 ? plotW / (steps.length - 1) / 2 : plotW / 2;
+            return `<rect class="race-hit" data-i="${i}" x="${x(i) - half}" y="${m.top}" width="${half * 2}" height="${plotH}"></rect>`;
+        }).join('');
+
+        chartEl.innerHTML = `
+            <svg class="race-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"
+                 aria-label="${escapeHtml(headline)}">
+                ${grid}
+                ${xLabels}
+                ${lines}
+                <line class="race-cross" id="race-cross" y1="${m.top}" y2="${m.top + plotH}" x1="0" x2="0" visibility="hidden"></line>
+                <g id="race-dots"></g>
+                ${endLabels}
+                ${hits}
+            </svg>`;
+
+        // Crosshair: vertical rule plus the dots of the hovered step
+        const cross = chartEl.querySelector('#race-cross');
+        const dots = chartEl.querySelector('#race-dots');
+        chartEl.querySelectorAll('.race-hit').forEach(rect => {
+            rect.addEventListener('mouseenter', () => {
+                const i = Number(rect.dataset.i);
+                cross.setAttribute('x1', x(i));
+                cross.setAttribute('x2', x(i));
+                cross.setAttribute('visibility', 'visible');
+                dots.innerHTML = series.map((s, idx) => idx < RACE_COLORED
+                    ? `<circle class="race-dot s${idx + 1}" cx="${x(i)}" cy="${y(s.values[i])}" r="4.5"></circle>` : '').join('');
+            });
+        });
+        chartEl.querySelector('.race-svg').addEventListener('mouseleave', () => {
+            cross.setAttribute('visibility', 'hidden');
+            dots.innerHTML = '';
+        });
+    };
+
+    container.querySelectorAll('.hx-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            current = btn.dataset.race;
+            container.querySelectorAll('.hx-filter-btn').forEach(b => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on);
+            });
+            draw();
+        });
+    });
+
+    attachChartTooltip(container.querySelector('.race'), '.race-hit', el => {
+        if (!timeline) return '';
+        const i = Number(el.dataset.i);
+        const rows = timeline.series
+            .map((s, idx) => ({ s, idx, v: s.values[i] }))
+            .filter(r => r.v > 0)
+            .sort((a, b) => b.v - a.v)
+            .map(({ s, idx, v }) => `<span><i class="race-key ${idx < RACE_COLORED ? `s${idx + 1}` : 'other'}"></i>${escapeHtml(s.name)}: ${v}%</span>`)
+            .join('');
+        return `<strong>After ${escapeHtml(labelOf(timeline.steps[i]))}</strong>${rows || '<span>No contender yet</span>'}`;
+    });
+
+    if (raceResizeHandler) window.removeEventListener('resize', raceResizeHandler);
+    let resizeTimer = null;
+    raceResizeHandler = () => {
+        if (!document.body.contains(chartEl)) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(draw, 150);
+    };
+    window.addEventListener('resize', raceResizeHandler);
 
     draw();
 }
