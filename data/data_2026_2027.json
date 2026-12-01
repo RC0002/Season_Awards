@@ -236,9 +236,9 @@
         "venice": "Y"
       },
       "film": "Wild Horse Nine",
+      "role": "Leading",
       "profilePath": "/7GoOdGNc4ra1L0F5nJTkmIB37iu.jpg",
-      "tmdbId": 6949,
-      "role": "Leading"
+      "tmdbId": 6949
     },
     {
       "name": "Tom Courtenay",
@@ -247,8 +247,8 @@
         "bifa": "X"
       },
       "film": "Queen at Sea",
-      "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg",
-      "role": "Supporting"
+      "role": "Supporting",
+      "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg"
     },
     {
       "name": "Andrew Scott",
@@ -257,9 +257,9 @@
         "bifa": "X"
       },
       "film": "Elsinore",
+      "role": "Leading",
       "profilePath": "/4F8XpjyQCvtuu21WFm5d8RF5Rl.jpg",
-      "tmdbId": 125660,
-      "role": "Leading"
+      "tmdbId": 125660
     },
     {
       "name": "Mahershala Ali",
@@ -267,9 +267,9 @@
         "gotham": "X"
       },
       "film": "Your Mother Your Mother Your Mother",
+      "role": "Leading",
       "profilePath": "/9ZmSejm5lnUVY5IJ1iNx2QEjnHb.jpg",
-      "tmdbId": 932967,
-      "role": "Leading"
+      "tmdbId": 932967
     },
     {
       "name": "John Early",
@@ -277,9 +277,9 @@
         "gotham": "X"
       },
       "film": "Maddie's Secret",
+      "role": "Leading",
       "profilePath": "/gQ0nZXm11wnB7kvk4Oz2zIeisLx.jpg",
-      "tmdbId": 1542758,
-      "role": "Leading"
+      "tmdbId": 1542758
     },
     {
       "name": "Ian McKellen",
@@ -287,9 +287,9 @@
         "gotham": "X"
       },
       "film": "The Christophers",
+      "role": "Leading",
       "profilePath": "/5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg",
-      "tmdbId": 1327,
-      "role": "Leading"
+      "tmdbId": 1327
     },
     {
       "name": "John Turturro",
@@ -297,9 +297,9 @@
         "gotham": "X"
       },
       "film": "The Only Living Pickpocket in New York",
+      "role": "Leading",
       "profilePath": "/6O9W9cJW0kCqMzYeLupV9oH0ftn.jpg",
-      "tmdbId": 1241,
-      "role": "Leading"
+      "tmdbId": 1241
     },
     {
       "name": "Adam Driver",
@@ -307,9 +307,9 @@
         "gotham": "X"
       },
       "film": "Paper Tiger",
+      "role": "Supporting",
       "profilePath": "/b5w381C8Z33D1iF30KT4k8tJNsk.jpg",
-      "tmdbId": 1023139,
-      "role": "Supporting"
+      "tmdbId": 1023139
     },
     {
       "name": "Andrew Garfield",
@@ -317,9 +317,9 @@
         "gotham": "X"
       },
       "film": "Artificial",
+      "role": "Supporting",
       "profilePath": "/beO5YvbTjrr5yy8hW26KVDMSr35.jpg",
-      "tmdbId": 37625,
-      "role": "Supporting"
+      "tmdbId": 37625
     },
     {
       "name": "Skyler Gisondo",
@@ -327,9 +327,9 @@
         "gotham": "X"
       },
       "film": "Primetime",
+      "role": "Supporting",
       "profilePath": "/4oywya1Roukq6FJFuWjU5z61WUg.jpg",
-      "tmdbId": 61263,
-      "role": "Supporting"
+      "tmdbId": 61263
     },
     {
       "name": "Channing Tatum",
@@ -337,9 +337,9 @@
         "gotham": "X"
       },
       "film": "Josephine",
+      "role": "Supporting",
       "profilePath": "/a6RUGyodDsJLzb0ypXnrks2ol1G.jpg",
-      "tmdbId": 38673,
-      "role": "Supporting"
+      "tmdbId": 38673
     },
     {
       "name": "Jonathan Jules",
@@ -347,9 +347,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Leading",
       "profilePath": "/6aoDGdUOSEM9OGh1ckG9ORfyhup.jpg",
-      "tmdbId": 2011573,
-      "role": "Leading"
+      "tmdbId": 2011573
     },
     {
       "name": "Tut Nyuot",
@@ -357,9 +357,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Leading",
       "profilePath": "/nnQCY629iCcf5veJ7pJVG6onMgC.jpg",
-      "tmdbId": 2362672,
-      "role": "Leading"
+      "tmdbId": 2362672
     },
     {
       "name": "Sekou Diaby",
@@ -367,9 +367,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Supporting",
       "profilePath": "/hMMfgROdg2PCnShii47JyRUAnHC.jpg",
-      "tmdbId": 2992096,
-      "role": "Supporting"
+      "tmdbId": 2992096
     },
     {
       "name": "Bill Pullman",
@@ -377,9 +377,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Supporting",
       "profilePath": "/AlLhgmcX5zh3frPT82OSPY9gqXO.jpg",
-      "tmdbId": 8984,
-      "role": "Supporting"
+      "tmdbId": 8984
     }
   ],
   "best-actress": [
@@ -389,9 +389,9 @@
         "gotham": "Y"
       },
       "film": "The Debut",
+      "role": "Leading",
       "profilePath": "/3YF19rWusxWfEI59ZM33dFhasRq.jpg",
-      "tmdbId": 1231,
-      "role": "Leading"
+      "tmdbId": 1231
     },
     {
       "name": "Penélope Cruz",
@@ -399,9 +399,9 @@
         "gotham": "Y"
       },
       "film": "The Invite",
+      "role": "Supporting",
       "profilePath": "/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
-      "tmdbId": 955,
-      "role": "Supporting"
+      "tmdbId": 955
     },
     {
       "name": "Mathilde Arcel",
@@ -417,9 +417,9 @@
         "gotham": "X"
       },
       "film": "Teenage Sex and Death at Camp Miasma",
+      "role": "Leading",
       "profilePath": "/3Ny8ZYahb33vpqNEPNCE2IOXPew.jpg",
-      "tmdbId": 12214,
-      "role": "Leading"
+      "tmdbId": 12214
     },
     {
       "name": "Jeon Do-yeon",
@@ -427,9 +427,9 @@
         "gotham": "X"
       },
       "film": "Possible Love",
+      "role": "Leading",
       "profilePath": "/ev2tT7ZbReE06rZy7SX0Mv8evZ7.jpg",
-      "tmdbId": 20737,
-      "role": "Leading"
+      "tmdbId": 20737
     },
     {
       "name": "Sophie Okonedo",
@@ -437,9 +437,9 @@
         "gotham": "X"
       },
       "film": "Clarissa",
+      "role": "Leading",
       "profilePath": "/tG5XragN8l5Npg6viwEmvVKwt2r.jpg",
-      "tmdbId": 2598,
-      "role": "Leading"
+      "tmdbId": 2598
     },
     {
       "name": "Esmé Creed-Miles",
@@ -447,9 +447,9 @@
         "gotham": "X"
       },
       "film": "Sense and Sensibility",
+      "role": "Supporting",
       "profilePath": "/hmGkEC4OWsyDe7ZGVkZ7e1RjViD.jpg",
-      "tmdbId": 79510,
-      "role": "Supporting"
+      "tmdbId": 79510
     },
     {
       "name": "Sandra Hüller",
@@ -457,9 +457,9 @@
         "gotham": "X"
       },
       "film": "Fatherland",
+      "role": "Supporting",
       "profilePath": "/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg",
-      "tmdbId": 7152,
-      "role": "Supporting"
+      "tmdbId": 7152
     },
     {
       "name": "Kate O'Flynn",
@@ -467,9 +467,9 @@
         "gotham": "X"
       },
       "film": "Tender Loving Care",
+      "role": "Supporting",
       "profilePath": "/xgQteVK9coyTuXc40WJIyx3TxfU.jpg",
-      "tmdbId": 65446,
-      "role": "Supporting"
+      "tmdbId": 65446
     },
     {
       "name": "Tao Okamoto",
@@ -477,9 +477,9 @@
         "gotham": "X"
       },
       "film": "All of a Sudden",
+      "role": "Supporting",
       "profilePath": "/ztnb6OVslOSaTILOvGVpUOCY88W.jpg",
-      "tmdbId": 1156024,
-      "role": "Supporting"
+      "tmdbId": 1156024
     },
     {
       "name": "Juliette Binoche",
@@ -487,8 +487,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/htdZZIroEyJaeHQAUTqokNfkPgl.jpg",
-      "role": "Leading"
+      "role": "Leading",
+      "profilePath": "/htdZZIroEyJaeHQAUTqokNfkPgl.jpg"
     },
     {
       "name": "Erin Doherty",
@@ -496,9 +496,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Leading",
       "profilePath": "/brqo9iAILtnkWj1WaQKUCNxLGfQ.jpg",
-      "tmdbId": 2121856,
-      "role": "Leading"
+      "tmdbId": 2121856
     },
     {
       "name": "Leisa Gwenllian",
@@ -506,8 +506,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/ev60YsyEBHWyrO38iRU68Vz9U3l.jpg",
-      "role": "Leading"
+      "role": "Leading",
+      "profilePath": "/ev60YsyEBHWyrO38iRU68Vz9U3l.jpg"
     },
     {
       "name": "Anna Calder-Marshall",
@@ -515,8 +515,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/3SirMyLWytJDRRpgEZh8A5QRGOX.jpg",
-      "role": "Supporting"
+      "role": "Supporting",
+      "profilePath": "/3SirMyLWytJDRRpgEZh8A5QRGOX.jpg"
     },
     {
       "name": "Claire Foy",
@@ -524,9 +524,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Supporting",
       "profilePath": "/pI1lOswQWZRhc8TKu0MESulw9uF.jpg",
-      "tmdbId": 120932,
-      "role": "Supporting"
+      "tmdbId": 120932
     },
     {
       "name": "Billie Piper",
@@ -534,9 +534,9 @@
       "awards": {
         "bifa": "X"
       },
+      "role": "Supporting",
       "profilePath": "/yCzwrP8iPQac943hW3nNA4ViuDd.jpg",
-      "tmdbId": 26076,
-      "role": "Supporting"
+      "tmdbId": 26076
     }
   ]
 }
