@@ -1,6 +1,14 @@
 {
   "best-film": [
     {
+      "name": "The Invite",
+      "awards": {
+        "gotham": "Y"
+      },
+      "posterPath": "/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
+      "tmdbId": 950028
+    },
+    {
       "name": "Woman Unknown",
       "awards": {
         "venice": "Y"
@@ -39,14 +47,6 @@
       },
       "posterPath": "/j5dxzoXeQB9pmOnO0TjSoMDceSk.jpg",
       "tmdbId": 1308858
-    },
-    {
-      "name": "The Invite",
-      "awards": {
-        "gotham": "X"
-      },
-      "posterPath": "/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
-      "tmdbId": 950028
     },
     {
       "name": "Josephine",
@@ -138,6 +138,24 @@
   ],
   "best-director": [
     {
+      "name": "Andrey Zvyagintsev",
+      "awards": {
+        "gotham": "Y"
+      },
+      "film": "Minotaur",
+      "profilePath": "/zBvUhqznHopl4AFVqVTJDXBOSGG.jpg",
+      "tmdbId": 68519
+    },
+    {
+      "name": "Jane Schoenbrun",
+      "awards": {
+        "gotham": "Y"
+      },
+      "film": "Teenage Sex and Death at Camp Miasma",
+      "profilePath": "/gHqq6STc0lnPFXs8CuZ6fZMwMPA.jpg",
+      "tmdbId": 1827119
+    },
+    {
       "name": "Ilya Khrzhanovsky",
       "film": "DAU",
       "awards": {
@@ -172,24 +190,6 @@
       "film": "Everytime",
       "profilePath": "/sf6WmnyMHJRbq75xOUJIDspaKQU.jpg",
       "tmdbId": 1589053
-    },
-    {
-      "name": "Andrey Zvyagintsev",
-      "awards": {
-        "gotham": "X"
-      },
-      "film": "Minotaur",
-      "profilePath": "/zBvUhqznHopl4AFVqVTJDXBOSGG.jpg",
-      "tmdbId": 68519
-    },
-    {
-      "name": "Jane Schoenbrun",
-      "awards": {
-        "gotham": "X"
-      },
-      "film": "Teenage Sex and Death at Camp Miasma",
-      "profilePath": "/gHqq6STc0lnPFXs8CuZ6fZMwMPA.jpg",
-      "tmdbId": 1827119
     },
     {
       "name": "Clio Barnard",
@@ -231,13 +231,22 @@
   "best-actor": [
     {
       "name": "John Malkovich",
-      "film": "Wild Horse Nine",
       "awards": {
-        "venice": "Y",
-        "gotham": "X"
+        "gotham": "Y",
+        "venice": "Y"
       },
+      "film": "Wild Horse Nine",
       "profilePath": "/7GoOdGNc4ra1L0F5nJTkmIB37iu.jpg",
       "tmdbId": 6949
+    },
+    {
+      "name": "Tom Courtenay",
+      "awards": {
+        "gotham": "Y",
+        "bifa": "X"
+      },
+      "film": "Queen at Sea",
+      "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg"
     },
     {
       "name": "Andrew Scott",
@@ -248,15 +257,6 @@
       "film": "Elsinore",
       "profilePath": "/4F8XpjyQCvtuu21WFm5d8RF5Rl.jpg",
       "tmdbId": 125660
-    },
-    {
-      "name": "Tom Courtenay",
-      "awards": {
-        "gotham": "X",
-        "bifa": "X"
-      },
-      "film": "Queen at Sea",
-      "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg"
     },
     {
       "name": "Mahershala Ali",
@@ -369,6 +369,24 @@
   ],
   "best-actress": [
     {
+      "name": "Julianne Moore",
+      "awards": {
+        "gotham": "Y"
+      },
+      "film": "The Debut",
+      "profilePath": "/3YF19rWusxWfEI59ZM33dFhasRq.jpg",
+      "tmdbId": 1231
+    },
+    {
+      "name": "Penélope Cruz",
+      "awards": {
+        "gotham": "Y"
+      },
+      "film": "The Invite",
+      "profilePath": "/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
+      "tmdbId": 955
+    },
+    {
       "name": "Mathilde Arcel",
       "film": "Woman Unknown",
       "awards": {
@@ -395,15 +413,6 @@
       "tmdbId": 20737
     },
     {
-      "name": "Julianne Moore",
-      "awards": {
-        "gotham": "X"
-      },
-      "film": "The Debut",
-      "profilePath": "/3YF19rWusxWfEI59ZM33dFhasRq.jpg",
-      "tmdbId": 1231
-    },
-    {
       "name": "Sophie Okonedo",
       "awards": {
         "gotham": "X"
@@ -420,15 +429,6 @@
       "film": "Sense and Sensibility",
       "profilePath": "/hmGkEC4OWsyDe7ZGVkZ7e1RjViD.jpg",
       "tmdbId": 79510
-    },
-    {
-      "name": "Penélope Cruz",
-      "awards": {
-        "gotham": "X"
-      },
-      "film": "The Invite",
-      "profilePath": "/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
-      "tmdbId": 955
     },
     {
       "name": "Sandra Hüller",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T22:44:09.443084",
+  "generated": "2026-12-01T09:22:41.458199",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -14037,25 +14037,25 @@
       "gotham": {
         "best-film": {
           "nominations": 11,
-          "winners": 0,
+          "winners": 1,
           "status": "ok",
           "expected": 11
         },
         "best-director": {
           "nominations": 5,
-          "winners": 0,
+          "winners": 2,
           "status": "ok",
           "expected": 5
         },
         "best-actor": {
           "nominations": 11,
-          "winners": 0,
+          "winners": 2,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
           "nominations": 9,
-          "winners": 0,
+          "winners": 2,
           "status": "ok",
           "expected": 10
         }
