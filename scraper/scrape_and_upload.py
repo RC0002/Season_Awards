@@ -255,8 +255,8 @@ HISTORICAL_EXPECTED_OVERRIDES = {
         'best-director': {
             (2017, 2017): 2,  # Venice 2016: 2 co-winners
         },
-        # Venice 67th (2010) = season 10/11: scraper finds 2 films (Leone d'Oro + Gran Premio)
-        'best-film': {(2011, 2011): 2},
+        # Venice 67th (2010) = season 10/11: one Golden Lion (Somewhere). The old "2" accepted a
+        # second row that was a Special Lion, removed from the data as a verified error.
     },
     'adg': {
         # ADG Wikipedia page structure varies by year:

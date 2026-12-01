@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T09:22:41.458199",
+  "generated": "2026-12-01T12:34:31.172675",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -5530,8 +5530,8 @@
         "best-film": {
           "nominations": 1,
           "winners": 1,
-          "status": "error",
-          "expected": 2
+          "status": "ok",
+          "expected": 1
         },
         "best-director": {
           "nominations": 1,
