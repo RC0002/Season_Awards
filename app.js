@@ -406,7 +406,7 @@ function setupNavigation() {
         const link = document.createElement('a');
         link.href = '#';
         link.className = `nav-link ${i === 0 ? 'active' : ''}`;
-        link.textContent = cat.title;
+        link.textContent = cat.title.replace(/^Best\s+/, '');   // "Film", "Actress"…: the page title keeps "Best"
 
         link.addEventListener('click', (e) => {
             e.preventDefault();
