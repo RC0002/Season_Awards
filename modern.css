@@ -100,14 +100,27 @@ body.light-mode .top-nav::before {
     letter-spacing: 0.005em;
 }
 
-.nav-link.active {
+/* Selected / hovered link: gold text only, no pill around it */
+.nav-link:hover,
+body.light-mode .nav-link:hover {
+    background: none;
     color: var(--gold-hi);
-    background: rgba(212, 168, 75, 0.13);
-    box-shadow: inset 0 0 0 1px var(--stroke-gold);
+    opacity: 1;
+}
+
+body.light-mode .nav-link:hover {
+    color: #8c6a17;
+}
+
+.nav-link.active,
+body.light-mode .nav-link.active {
+    color: var(--gold-hi);
+    background: none;
+    box-shadow: none;
 }
 
 body.light-mode .nav-link.active {
-    background: rgba(212, 168, 75, 0.14);
+    color: #8c6a17;
 }
 
 .nav-year-select,
@@ -123,6 +136,22 @@ body.light-mode .nav-year-select,
 body.light-mode .theme-toggle {
     border-color: rgba(0, 0, 0, 0.14);
     background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Theme toggle: text only ("Light" / "Dark"), no icon, also on mobile */
+.theme-toggle-icon {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .theme-toggle-text {
+        display: inline;
+    }
+
+    .theme-toggle {
+        padding: 5px 12px;
+        font-size: 13px;
+    }
 }
 
 /* ============ PAGE HEADER ============ */
