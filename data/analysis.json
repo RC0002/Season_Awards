@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T13:21:17.017610",
+  "generated": "2026-12-04T10:16:12.393103",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -13828,10 +13828,10 @@
       },
       "afi": {
         "best-film": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
-          "expected": 11
+          "nominations": 12,
+          "winners": 12,
+          "status": "ok",
+          "expected": "10+"
         },
         "best-director": {
           "nominations": 0,
@@ -13854,27 +13854,27 @@
       },
       "nbr": {
         "best-film": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
-          "expected": 11
+          "nominations": 10,
+          "winners": 10,
+          "status": "ok",
+          "expected": "10+"
         },
         "best-director": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 1
         },
         "best-actor": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 1
         },
         "best-actress": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 1
         }
       },
@@ -14062,53 +14062,53 @@
       },
       "astra": {
         "best-film": {
-          "nominations": 0,
+          "nominations": 12,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 12
         },
         "best-director": {
-          "nominations": 0,
+          "nominations": 6,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 6
         },
         "best-actor": {
-          "nominations": 0,
+          "nominations": 24,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 24
         },
         "best-actress": {
-          "nominations": 0,
+          "nominations": 24,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 24
         }
       },
       "spirit": {
         "best-film": {
-          "nominations": 0,
+          "nominations": 5,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 5
         },
         "best-director": {
-          "nominations": 0,
+          "nominations": 5,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 5
         },
         "best-actor": {
-          "nominations": 0,
+          "nominations": 9,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 0,
+          "nominations": 11,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 10
         }
       },

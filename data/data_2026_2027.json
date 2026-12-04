@@ -3,10 +3,155 @@
     {
       "name": "The Invite",
       "awards": {
-        "gotham": "Y"
+        "afi": "Y",
+        "gotham": "Y",
+        "astra": "X",
+        "spirit": "X"
       },
       "posterPath": "/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
       "tmdbId": 950028
+    },
+    {
+      "name": "I Play Rocky",
+      "awards": {
+        "afi": "Y",
+        "nbr": "Y",
+        "astra": "X"
+      },
+      "posterPath": "/gAVfLoxLt1RXDLVmboyISrSDICO.jpg",
+      "tmdbId": 1286656
+    },
+    {
+      "name": "The Odyssey",
+      "awards": {
+        "afi": "Y",
+        "nbr": "Y",
+        "astra": "X"
+      },
+      "posterPath": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+      "tmdbId": 1368337
+    },
+    {
+      "name": "Project Hail Mary",
+      "awards": {
+        "afi": "Y",
+        "nbr": "Y",
+        "astra": "X"
+      },
+      "posterPath": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+      "tmdbId": 687163
+    },
+    {
+      "name": "Wild Horse Nine",
+      "awards": {
+        "afi": "Y",
+        "nbr": "Y",
+        "astra": "X"
+      },
+      "posterPath": "/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+      "tmdbId": 891621
+    },
+    {
+      "name": "You Can See Everything",
+      "awards": {
+        "afi": "Y",
+        "nbr": "Y",
+        "astra": "X"
+      },
+      "note": "AFI Special Award",
+      "posterPath": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "tmdbId": 1765072
+    },
+    {
+      "name": "The Further Mis-Adventures of Cliff Booth",
+      "awards": {
+        "afi": "Y",
+        "nbr": "Y"
+      },
+      "posterPath": "/5jO6rhfethzH7xdWl6KCOxCNCzQ.jpg",
+      "tmdbId": 1457866
+    },
+    {
+      "name": "Club Kid",
+      "awards": {
+        "nbr": "Y",
+        "gotham": "X",
+        "astra": "X",
+        "spirit": "X"
+      },
+      "posterPath": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "tmdbId": 1585239
+    },
+    {
+      "name": "Elsinore",
+      "awards": {
+        "afi": "Y",
+        "astra": "X",
+        "bifa": "X"
+      },
+      "posterPath": "/kohUtEueIVyDXC30MaOdi36aAwn.jpg",
+      "tmdbId": 1599230
+    },
+    {
+      "name": "Dune: Part Three",
+      "awards": {
+        "afi": "Y",
+        "astra": "X"
+      },
+      "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+      "tmdbId": 1170608
+    },
+    {
+      "name": "Obsession",
+      "awards": {
+        "afi": "Y",
+        "astra": "X"
+      },
+      "posterPath": "/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
+      "tmdbId": 1339713
+    },
+    {
+      "name": "La Bola Negra",
+      "awards": {
+        "afi": "Y",
+        "astra": "X"
+      },
+      "note": "AFI Special Award",
+      "posterPath": "/7HwFQTMghL6HOvzEnXYUvyuZXeh.jpg",
+      "tmdbId": 1422041
+    },
+    {
+      "name": "Paper Tiger",
+      "awards": {
+        "nbr": "Y",
+        "gotham": "X"
+      },
+      "posterPath": "/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
+      "tmdbId": 1381273
+    },
+    {
+      "name": "Tender Loving Care",
+      "awards": {
+        "nbr": "Y",
+        "bifa": "X"
+      },
+      "posterPath": "/ritUkpIiQU1IofeQdG4RFMrSu9J.jpg",
+      "tmdbId": 1370191
+    },
+    {
+      "name": "Disclosure Day",
+      "awards": {
+        "afi": "Y"
+      },
+      "posterPath": "/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+      "tmdbId": 1275779
+    },
+    {
+      "name": "Heart of the Beast",
+      "awards": {
+        "nbr": "Y"
+      },
+      "posterPath": "/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg"
     },
     {
       "name": "Woman Unknown",
@@ -17,28 +162,48 @@
       "tmdbId": 1511780
     },
     {
+      "name": "The Debut",
+      "awards": {
+        "gotham": "X",
+        "astra": "X"
+      },
+      "posterPath": "/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+      "tmdbId": 1391239
+    },
+    {
+      "name": "Josephine",
+      "awards": {
+        "gotham": "X",
+        "spirit": "X"
+      },
+      "posterPath": "/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
+      "tmdbId": 1299329
+    },
+    {
+      "name": "Your Mother Your Mother Your Mother",
+      "awards": {
+        "gotham": "X",
+        "spirit": "X"
+      },
+      "posterPath": "/58g3PjU11nBszOWc836lC8t2Mzi.jpg",
+      "tmdbId": 1437396
+    },
+    {
+      "name": "Queen at Sea",
+      "awards": {
+        "spirit": "X",
+        "bifa": "X"
+      },
+      "posterPath": "/ueYawr1nldKchzyP8Q9KJpn31SK.jpg",
+      "tmdbId": 1021848
+    },
+    {
       "name": "Clarissa",
       "awards": {
         "gotham": "X"
       },
       "posterPath": "/9qS8heXhQdLoyGsqZHHb3HkrK62.jpg",
       "tmdbId": 1630464
-    },
-    {
-      "name": "Club Kid",
-      "awards": {
-        "gotham": "X"
-      },
-      "posterPath": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
-      "tmdbId": 1585239
-    },
-    {
-      "name": "The Debut",
-      "awards": {
-        "gotham": "X"
-      },
-      "posterPath": "/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
-      "tmdbId": 1391239
     },
     {
       "name": "Dreams in Nightmares",
@@ -49,28 +214,12 @@
       "tmdbId": 1308858
     },
     {
-      "name": "Josephine",
-      "awards": {
-        "gotham": "X"
-      },
-      "posterPath": "/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
-      "tmdbId": 1299329
-    },
-    {
       "name": "Mouse",
       "awards": {
         "gotham": "X"
       },
       "posterPath": "/iKBFfOCdeu21lxxLxWaSAXxkmJ5.jpg",
       "tmdbId": 1241052
-    },
-    {
-      "name": "Paper Tiger",
-      "awards": {
-        "gotham": "X"
-      },
-      "posterPath": "/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
-      "tmdbId": 1381273
     },
     {
       "name": "Primetime",
@@ -89,27 +238,11 @@
       "tmdbId": 1240889
     },
     {
-      "name": "Your Mother Your Mother Your Mother",
-      "awards": {
-        "gotham": "X"
-      },
-      "posterPath": "/58g3PjU11nBszOWc836lC8t2Mzi.jpg",
-      "tmdbId": 1437396
-    },
-    {
       "name": "Effi o Blaenau",
       "awards": {
         "bifa": "X"
       },
       "posterPath": "/u14qwIqaGl676NnM0tPSYoxsJZc.jpg"
-    },
-    {
-      "name": "Elsinore",
-      "awards": {
-        "bifa": "X"
-      },
-      "posterPath": "/kohUtEueIVyDXC30MaOdi36aAwn.jpg",
-      "tmdbId": 1599230
     },
     {
       "name": "I See Buildings Fall like Lightning",
@@ -118,38 +251,22 @@
       },
       "posterPath": "/qoHvMUCuSwdtSZZQpLrZebjVXHg.jpg",
       "tmdbId": 1455247
-    },
-    {
-      "name": "Queen at Sea",
-      "awards": {
-        "bifa": "X"
-      },
-      "posterPath": "/ueYawr1nldKchzyP8Q9KJpn31SK.jpg",
-      "tmdbId": 1021848
-    },
-    {
-      "name": "Tender Loving Care",
-      "awards": {
-        "bifa": "X"
-      },
-      "posterPath": "/ritUkpIiQU1IofeQdG4RFMrSu9J.jpg",
-      "tmdbId": 1370191
     }
   ],
   "best-director": [
     {
-      "name": "Andrey Zvyagintsev",
+      "name": "Phil Lord and Christopher Miller",
       "awards": {
-        "gotham": "Y"
+        "nbr": "Y",
+        "astra": "X"
       },
-      "film": "Minotaur",
-      "profilePath": "/zBvUhqznHopl4AFVqVTJDXBOSGG.jpg",
-      "tmdbId": 68519
+      "film": "Project Hail Mary"
     },
     {
       "name": "Jane Schoenbrun",
       "awards": {
-        "gotham": "Y"
+        "gotham": "Y",
+        "spirit": "X"
       },
       "film": "Teenage Sex and Death at Camp Miasma",
       "profilePath": "/gHqq6STc0lnPFXs8CuZ6fZMwMPA.jpg",
@@ -165,6 +282,15 @@
       "tmdbId": 107821
     },
     {
+      "name": "Andrey Zvyagintsev",
+      "awards": {
+        "gotham": "Y"
+      },
+      "film": "Minotaur",
+      "profilePath": "/zBvUhqznHopl4AFVqVTJDXBOSGG.jpg",
+      "tmdbId": 68519
+    },
+    {
       "name": "Mike Leigh",
       "awards": {
         "gotham": "X",
@@ -172,6 +298,15 @@
       },
       "film": "Tender Loving Care",
       "profilePath": "/vicxsud2ejTWcG8u5bU3aiX0ief.jpg"
+    },
+    {
+      "name": "Olivia Wilde",
+      "awards": {
+        "astra": "X",
+        "spirit": "X"
+      },
+      "film": "The Invite",
+      "profilePath": "/jYopRE6nhYGqpb64fVUKrbJVMy1.jpg"
     },
     {
       "name": "Ryusuke Hamaguchi",
@@ -190,6 +325,64 @@
       "film": "Everytime",
       "profilePath": "/sf6WmnyMHJRbq75xOUJIDspaKQU.jpg",
       "tmdbId": 1589053
+    },
+    {
+      "name": "Javier Ambrossi and Javier Calvo",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "La Bola Negra"
+    },
+    {
+      "name": "Nathan Fielder and Lance Oppenheim",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "You Can See Everything"
+    },
+    {
+      "name": "Christopher Nolan",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Odyssey",
+      "profilePath": "/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg"
+    },
+    {
+      "name": "Denis Villeneuve",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Dune: Part Three",
+      "profilePath": "/xzQYqb4nR8xT7Zdw5itbEL9K3fd.jpg",
+      "tmdbId": 137427
+    },
+    {
+      "name": "Beth de Araújo",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Josephine",
+      "profilePath": "/g7L3ncrTJEzO3d3leipMQPeQ1Pv.jpg",
+      "tmdbId": 3001518
+    },
+    {
+      "name": "Lance Hammer",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Queen at Sea",
+      "profilePath": "/ugaPKUScPhMwECzqQTYPPfspDnL.jpg",
+      "tmdbId": 93184
+    },
+    {
+      "name": "Bassam Tariq",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Your Mother Your Mother Your Mother",
+      "profilePath": "/70QlXbllNG9sNlkhCUG7q537r9D.jpg",
+      "tmdbId": 1161025
     },
     {
       "name": "Clio Barnard",
@@ -232,8 +425,10 @@
     {
       "name": "John Malkovich",
       "awards": {
+        "nbr": "Y",
+        "venice": "Y",
         "gotham": "Y",
-        "venice": "Y"
+        "astra": "X"
       },
       "film": "Wild Horse Nine",
       "role": "Leading",
@@ -244,6 +439,7 @@
       "name": "Tom Courtenay",
       "awards": {
         "gotham": "Y",
+        "spirit": "X",
         "bifa": "X"
       },
       "film": "Queen at Sea",
@@ -251,9 +447,22 @@
       "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg"
     },
     {
+      "name": "Mahershala Ali",
+      "awards": {
+        "gotham": "X",
+        "astra": "X",
+        "spirit": "X"
+      },
+      "film": "Your Mother Your Mother Your Mother",
+      "role": "Leading",
+      "profilePath": "/9ZmSejm5lnUVY5IJ1iNx2QEjnHb.jpg",
+      "tmdbId": 932967
+    },
+    {
       "name": "Andrew Scott",
       "awards": {
         "gotham": "X",
+        "astra": "X",
         "bifa": "X"
       },
       "film": "Elsinore",
@@ -262,14 +471,50 @@
       "tmdbId": 125660
     },
     {
-      "name": "Mahershala Ali",
+      "name": "John Turturro",
       "awards": {
-        "gotham": "X"
+        "gotham": "X",
+        "astra": "X",
+        "spirit": "X"
       },
-      "film": "Your Mother Your Mother Your Mother",
+      "film": "The Only Living Pickpocket in New York",
       "role": "Leading",
-      "profilePath": "/9ZmSejm5lnUVY5IJ1iNx2QEjnHb.jpg",
-      "tmdbId": 932967
+      "profilePath": "/6O9W9cJW0kCqMzYeLupV9oH0ftn.jpg",
+      "tmdbId": 1241
+    },
+    {
+      "name": "Channing Tatum",
+      "awards": {
+        "gotham": "X",
+        "astra": "X",
+        "spirit": "X"
+      },
+      "film": "Josephine",
+      "role": "Supporting",
+      "profilePath": "/a6RUGyodDsJLzb0ypXnrks2ol1G.jpg",
+      "tmdbId": 38673
+    },
+    {
+      "name": "Andrew Garfield",
+      "awards": {
+        "gotham": "X",
+        "astra": "X"
+      },
+      "film": "Artificial",
+      "role": "Supporting",
+      "profilePath": "/beO5YvbTjrr5yy8hW26KVDMSr35.jpg",
+      "tmdbId": 37625
+    },
+    {
+      "name": "Skyler Gisondo",
+      "awards": {
+        "gotham": "X",
+        "spirit": "X"
+      },
+      "film": "Primetime",
+      "role": "Supporting",
+      "profilePath": "/4oywya1Roukq6FJFuWjU5z61WUg.jpg",
+      "tmdbId": 61263
     },
     {
       "name": "John Early",
@@ -292,16 +537,6 @@
       "tmdbId": 1327
     },
     {
-      "name": "John Turturro",
-      "awards": {
-        "gotham": "X"
-      },
-      "film": "The Only Living Pickpocket in New York",
-      "role": "Leading",
-      "profilePath": "/6O9W9cJW0kCqMzYeLupV9oH0ftn.jpg",
-      "tmdbId": 1241
-    },
-    {
       "name": "Adam Driver",
       "awards": {
         "gotham": "X"
@@ -312,34 +547,197 @@
       "tmdbId": 1023139
     },
     {
-      "name": "Andrew Garfield",
+      "name": "Matt Damon",
       "awards": {
-        "gotham": "X"
+        "astra": "X"
       },
-      "film": "Artificial",
-      "role": "Supporting",
-      "profilePath": "/beO5YvbTjrr5yy8hW26KVDMSr35.jpg",
-      "tmdbId": 37625
+      "film": "The Odyssey",
+      "profilePath": "/aCvBXTAR9B1qRjIRzMBYhhbm1fR.jpg"
     },
     {
-      "name": "Skyler Gisondo",
+      "name": "Jaafar Jackson",
       "awards": {
-        "gotham": "X"
+        "astra": "X"
+      },
+      "film": "Michael",
+      "profilePath": "/tVSzFjQxOrLOcvnzFto0772Q9Bw.jpg",
+      "tmdbId": 3898497
+    },
+    {
+      "name": "Robert Pattinson",
+      "awards": {
+        "astra": "X"
       },
       "film": "Primetime",
-      "role": "Supporting",
-      "profilePath": "/4oywya1Roukq6FJFuWjU5z61WUg.jpg",
-      "tmdbId": 61263
+      "profilePath": "/3qZ09UE7lN6AtorfXFRYpEtSY93.jpg"
     },
     {
-      "name": "Channing Tatum",
+      "name": "Robert Pattinson",
       "awards": {
-        "gotham": "X"
+        "astra": "X"
       },
-      "film": "Josephine",
+      "film": "The Odyssey",
+      "profilePath": "/3qZ09UE7lN6AtorfXFRYpEtSY93.jpg"
+    },
+    {
+      "name": "Tom Cruise",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Digger",
+      "profilePath": "/maf8PhSvDCdEwjEMbYfGpojR5RP.jpg",
+      "tmdbId": 500
+    },
+    {
+      "name": "Ryan Gosling",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Project Hail Mary",
+      "profilePath": "/k50021gkK92Lx6m99pBy6FUOvNf.jpg",
+      "tmdbId": 30614
+    },
+    {
+      "name": "Anthony Ippolito",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "I Play Rocky",
+      "profilePath": "/a5wHhLA0HwOHnoajmFGpMRtY6OT.jpg",
+      "tmdbId": 1496755
+    },
+    {
+      "name": "Brad Pitt",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Further Mis-Adventures of Cliff Booth",
+      "profilePath": "/ajNaPmXVVMJFg9GWmu6MJzTaXdV.jpg"
+    },
+    {
+      "name": "Seth Rogen",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Invite",
+      "profilePath": "/nYl9bvQzaPQLzlf0wf75clLN6Hi.jpg"
+    },
+    {
+      "name": "Colman Domingo",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Michael",
+      "profilePath": "/t0cgfvtA7Thxnrtj5baRi656zlc.jpg"
+    },
+    {
+      "name": "Guitarricadelafuente",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "La Bola Negra",
+      "profilePath": "/pawgiLDdntzzkbIua8kZVR7Styn.jpg",
+      "tmdbId": 3153596
+    },
+    {
+      "name": "John Leguizamo",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Odyssey",
+      "profilePath": "/kwYCdxTlDh9zauUCg4mp2XTCQTw.jpg",
+      "tmdbId": 5723
+    },
+    {
+      "name": "Steve Buscemi",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Wild Horse Nine",
+      "profilePath": "/n0pZumkrcZrAPMoPq684RhYnjPV.jpg",
+      "tmdbId": 884
+    },
+    {
+      "name": "Paul Giamatti",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Debut",
+      "profilePath": "/wbrVVJRr5TwhDZuvijBgOorzcAb.jpg",
+      "tmdbId": 13242
+    },
+    {
+      "name": "Edward Norton",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Invite",
+      "profilePath": "/8nytsqL59SFJTVYVrN72k6qkGgJ.jpg"
+    },
+    {
+      "name": "James Ortiz",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Project Hail Mary",
+      "profilePath": "/unzBwVsoq8rAH8BAYlPR1zsWQ4E.jpg"
+    },
+    {
+      "name": "Sam Rockwell",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Wild Horse Nine",
+      "profilePath": "/afYhNpLwpa65Yy0Q0g00FNFhzx5.jpg",
+      "tmdbId": 6807
+    },
+    {
+      "name": "Alexander Skarsgård",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Wicker",
+      "profilePath": "/6VNNddrSrIVgdzhXr4Zg89gmOzY.jpg",
+      "tmdbId": 28846
+    },
+    {
+      "name": "Willem Dafoe",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Late Fame",
+      "role": "Leading",
+      "profilePath": "/ui8e4sgZAwMPi3hzEO53jyBJF9B.jpg",
+      "tmdbId": 5293
+    },
+    {
+      "name": "Will Poulter",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Union County",
+      "role": "Leading",
+      "profilePath": "/9blYMaj79VGC6BHTLmJp3V5S8r3.jpg"
+    },
+    {
+      "name": "Reed Birney",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Blue Film",
       "role": "Supporting",
-      "profilePath": "/a6RUGyodDsJLzb0ypXnrks2ol1G.jpg",
-      "tmdbId": 38673
+      "profilePath": "/dfLgNLUt6Xs2MJJTi6B1iWdXjU6.jpg",
+      "tmdbId": 163774
+    },
+    {
+      "name": "John Cho",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Your Mother Your Mother Your Mother",
+      "role": "Supporting",
+      "profilePath": "/4Lar4uy8gk78cEocq6ERPRFWt3e.jpg",
+      "tmdbId": 68842
     },
     {
       "name": "Jonathan Jules",
@@ -386,7 +784,9 @@
     {
       "name": "Julianne Moore",
       "awards": {
-        "gotham": "Y"
+        "gotham": "Y",
+        "astra": "X",
+        "spirit": "X"
       },
       "film": "The Debut",
       "role": "Leading",
@@ -396,12 +796,24 @@
     {
       "name": "Penélope Cruz",
       "awards": {
-        "gotham": "Y"
+        "gotham": "Y",
+        "astra": "X",
+        "spirit": "X"
       },
       "film": "The Invite",
       "role": "Supporting",
       "profilePath": "/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
       "tmdbId": 955
+    },
+    {
+      "name": "Sandra Hüller",
+      "awards": {
+        "nbr": "Y",
+        "astra": "X"
+      },
+      "film": "Rose",
+      "profilePath": "/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg",
+      "tmdbId": 7152
     },
     {
       "name": "Mathilde Arcel",
@@ -410,6 +822,78 @@
         "venice": "Y"
       },
       "profilePath": "/ev7ShFvkPttMVlCfQU6dvNEEzmk.jpg"
+    },
+    {
+      "name": "Kate O'Flynn",
+      "awards": {
+        "gotham": "X",
+        "astra": "X"
+      },
+      "film": "Tender Loving Care",
+      "role": "Supporting",
+      "profilePath": "/xgQteVK9coyTuXc40WJIyx3TxfU.jpg",
+      "tmdbId": 65446
+    },
+    {
+      "name": "Tao Okamoto",
+      "awards": {
+        "gotham": "X",
+        "astra": "X"
+      },
+      "film": "All of a Sudden",
+      "role": "Supporting",
+      "profilePath": "/ztnb6OVslOSaTILOvGVpUOCY88W.jpg",
+      "tmdbId": 1156024
+    },
+    {
+      "name": "Inde Navarrette",
+      "awards": {
+        "astra": "X",
+        "spirit": "X"
+      },
+      "film": "Obsession",
+      "role": "Leading",
+      "profilePath": "/qlNBUGON8FebgzcqVhhRSVFYSa5.jpg",
+      "tmdbId": 2638587
+    },
+    {
+      "name": "Juliette Binoche",
+      "awards": {
+        "spirit": "X",
+        "bifa": "X"
+      },
+      "film": "Queen at Sea",
+      "role": "Leading",
+      "profilePath": "/htdZZIroEyJaeHQAUTqokNfkPgl.jpg"
+    },
+    {
+      "name": "Anna Calder-Marshall",
+      "awards": {
+        "spirit": "X",
+        "bifa": "X"
+      },
+      "film": "Queen at Sea",
+      "role": "Supporting",
+      "profilePath": "/3SirMyLWytJDRRpgEZh8A5QRGOX.jpg"
+    },
+    {
+      "name": "Sandra Hüller",
+      "awards": {
+        "gotham": "X"
+      },
+      "film": "Fatherland",
+      "role": "Supporting",
+      "profilePath": "/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg",
+      "tmdbId": 7152
+    },
+    {
+      "name": "Sandra Hüller",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Project Hail Mary",
+      "profilePath": "/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg",
+      "tmdbId": 7152
     },
     {
       "name": "Gillian Anderson",
@@ -442,6 +926,25 @@
       "tmdbId": 2598
     },
     {
+      "name": "Sophie Okonedo",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Mouse",
+      "role": "Supporting",
+      "profilePath": "/tG5XragN8l5Npg6viwEmvVKwt2r.jpg",
+      "tmdbId": 2598
+    },
+    {
+      "name": "Penélope Cruz",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "La Bola Negra",
+      "profilePath": "/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
+      "tmdbId": 955
+    },
+    {
       "name": "Esmé Creed-Miles",
       "awards": {
         "gotham": "X"
@@ -452,43 +955,191 @@
       "tmdbId": 79510
     },
     {
-      "name": "Sandra Hüller",
+      "name": "Emily Blunt",
       "awards": {
-        "gotham": "X"
+        "astra": "X"
       },
-      "film": "Fatherland",
-      "role": "Supporting",
-      "profilePath": "/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg",
-      "tmdbId": 7152
+      "film": "Disclosure Day",
+      "profilePath": "/5nCSG5TL1bP1geD8aaBfaLnLLCD.jpg",
+      "tmdbId": 5081
     },
     {
-      "name": "Kate O'Flynn",
+      "name": "Virginie Efira",
       "awards": {
-        "gotham": "X"
-      },
-      "film": "Tender Loving Care",
-      "role": "Supporting",
-      "profilePath": "/xgQteVK9coyTuXc40WJIyx3TxfU.jpg",
-      "tmdbId": 65446
-    },
-    {
-      "name": "Tao Okamoto",
-      "awards": {
-        "gotham": "X"
+        "astra": "X"
       },
       "film": "All of a Sudden",
-      "role": "Supporting",
-      "profilePath": "/ztnb6OVslOSaTILOvGVpUOCY88W.jpg",
-      "tmdbId": 1156024
+      "profilePath": "/sJFBDkZ2AMAkQBsSZricrUnZv50.jpg",
+      "tmdbId": 118178
     },
     {
-      "name": "Juliette Binoche",
-      "film": "Queen at Sea",
+      "name": "Ruth Madeley",
       "awards": {
-        "bifa": "X"
+        "astra": "X"
       },
+      "film": "Being Heumann",
+      "profilePath": "/nTO7qTvUkgZ9s2Imejbi2DsrqEF.jpg",
+      "tmdbId": 1491590
+    },
+    {
+      "name": "Renate Reinsve",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Fjord",
+      "profilePath": "/q0ljTd4fyFSJKxPgmcrKtdg3HKo.jpg",
+      "tmdbId": 1576786
+    },
+    {
+      "name": "Olivia Colman",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Wicker",
+      "profilePath": "/lawJUdbLb1YW0niaYjiVGR9IBG8.jpg",
+      "tmdbId": 39187
+    },
+    {
+      "name": "Olivia Colman",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Elsinore",
+      "profilePath": "/lawJUdbLb1YW0niaYjiVGR9IBG8.jpg",
+      "tmdbId": 39187
+    },
+    {
+      "name": "Rachel McAdams",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Send Help",
+      "profilePath": "/2DPh6KoNg0p57vvGc6N468zr3ct.jpg",
+      "tmdbId": 53714
+    },
+    {
+      "name": "Keke Palmer",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "I Love Boosters",
+      "profilePath": "/x3eFVQVw4vOCJByLlkBnMMwEnG7.jpg",
+      "tmdbId": 74688
+    },
+    {
+      "name": "Olivia Wilde",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Invite",
+      "profilePath": "/jYopRE6nhYGqpb64fVUKrbJVMy1.jpg"
+    },
+    {
+      "name": "Zendaya",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Drama",
+      "profilePath": "/1qup8tSt95HLbcy2c2xrx4iJNxv.jpg",
+      "tmdbId": 505710
+    },
+    {
+      "name": "Gemma Chan",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "Josephine",
+      "profilePath": "/stTKj4iNauhqlVmZ6XAsFsvcMCY.jpg",
+      "tmdbId": 97576
+    },
+    {
+      "name": "Anne Hathaway",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Odyssey",
+      "profilePath": "/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg",
+      "tmdbId": 1813
+    },
+    {
+      "name": "Samantha Morton",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Odyssey",
+      "profilePath": "/kHSfnDFbfeKah823y0Gr14lbt31.jpg",
+      "tmdbId": 2206
+    },
+    {
+      "name": "Elizabeth Debicki",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "The Further Mis-Adventures of Cliff Booth",
+      "profilePath": "/sJxj44aKdY0pjSIgnxBgMWLrQmw.jpg"
+    },
+    {
+      "name": "AnnaSophia Robb",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "I Play Rocky",
+      "profilePath": "/okjWYbypCkPWvTxdKrv0Kyh3atX.jpg",
+      "tmdbId": 1285
+    },
+    {
+      "name": "Amanda Seyfried",
+      "awards": {
+        "astra": "X"
+      },
+      "film": "You Can See Everything",
+      "profilePath": "/gtBUIpZ3dvLpOMIVORxE6sHSyZj.jpg"
+    },
+    {
+      "name": "Moon Choi",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Bedford Park",
+      "role": "Leading"
+    },
+    {
+      "name": "Rosalind Eleazar",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Misty Green",
       "role": "Leading",
-      "profilePath": "/htdZZIroEyJaeHQAUTqokNfkPgl.jpg"
+      "profilePath": "/9Tb1rLSnyCfnZXYixfjWJuQJig9.jpg"
+    },
+    {
+      "name": "Adriana Paz",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "The Huntress",
+      "role": "Leading",
+      "profilePath": "/aUBNKmudV1CCMUHskWemg58vc3n.jpg",
+      "tmdbId": 983710
+    },
+    {
+      "name": "Hiam Abbass",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Atonement",
+      "role": "Supporting",
+      "profilePath": "/2cz9mO3qhUQeGdVHzWkS2Pwx94l.jpg"
+    },
+    {
+      "name": "Danielle Brooks",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "If I Go Will They Miss Me",
+      "role": "Supporting",
+      "profilePath": "/hwrMFbcALcqrV7S2pRP9C5BXrU0.jpg",
+      "tmdbId": 1075037
     },
     {
       "name": "Erin Doherty",
@@ -508,15 +1159,6 @@
       },
       "role": "Leading",
       "profilePath": "/ev60YsyEBHWyrO38iRU68Vz9U3l.jpg"
-    },
-    {
-      "name": "Anna Calder-Marshall",
-      "film": "Queen at Sea",
-      "awards": {
-        "bifa": "X"
-      },
-      "role": "Supporting",
-      "profilePath": "/3SirMyLWytJDRRpgEZh8A5QRGOX.jpg"
     },
     {
       "name": "Claire Foy",
