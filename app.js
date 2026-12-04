@@ -2021,10 +2021,89 @@ async function renderOverlayHistory(kind, entry, requestId) {
 }
 
 // ============ PERSON DETAIL OVERLAY ============
+// One row can hold a duo ("Phil Lord and Christopher Miller", "Joel & Ethan Coen",
+// "Jean-Pierre and Luc Dardenne"): each member is looked up on TMDB on their own
+function splitPersonNames(name) {
+    const parts = (name || '').split(/\s+(?:and|&)\s+/i).map(s => s.trim()).filter(Boolean);
+    if (parts.length < 2) return [name];
+    const surname = parts[parts.length - 1].split(/\s+/).pop();
+    return parts.map(p => /\s/.test(p) ? p : `${p} ${surname}`);
+}
+
+// Credits of the film the row is nominated for: the surest way to tell two namesakes apart
+async function nominatedFilmCredits(entry) {
+    if (!entry.film) return null;
+    try {
+        const row = ((data && data['best-film']) || []).find(f => f && nameKey(f.name) === nameKey(entry.film));
+        let id = row && row.tmdbId;
+        if (!id) {
+            const seasonYear = parseInt(currentYear) || 0;
+            const search = await CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/search/movie?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.film)}`);
+            const hit = (search.results || []).find(m => Math.abs(parseInt((m.release_date || '0').substring(0, 4)) - seasonYear) <= 1);
+            id = hit && hit.id;
+        }
+        return id ? await CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/movie/${id}/credits?api_key=${CONFIG.TMDB_API_KEY}`) : null;
+    } catch (err) {
+        return null;
+    }
+}
+
+// TMDB id for one name: from the nominated film's credits when it is there, else from the search
+// (someone from the right department first). `taken` keeps two members off the same profile.
+async function findTmdbPersonId(name, filmCredits, isDirector, taken) {
+    if (filmCredits) {
+        const pool = (isDirector ? (filmCredits.crew || []).filter(c => c.job === 'Director') : (filmCredits.cast || []))
+            .filter(p => !taken.has(p.id));
+        const exact = pool.find(p => nameKey(p.name) === nameKey(name));
+        if (exact) return exact.id;
+        // "Chris Miller" credited as "Christopher Miller": the surname alone, only when it is unambiguous
+        const surname = nameKey(name.split(/\s+/).pop());
+        const bySurname = pool.filter(p => nameKey((p.name || '').split(/\s+/).pop()) === surname);
+        if (bySurname.length === 1) return bySurname[0].id;
+    }
+    const search = await CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/search/person?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(name)}`);
+    const results = (search.results || []).filter(r => !taken.has(r.id));
+    const dept = isDirector ? 'Directing' : 'Acting';
+    const best = results.find(r => r.known_for_department === dept) || results[0];
+    return best ? best.id : null;
+}
+
+function fetchTmdbPerson(id) {
+    return CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/person/${id}?api_key=${CONFIG.TMDB_API_KEY}&append_to_response=combined_credits`);
+}
+
 async function showPersonDetails(entry, categoryId) {
     const requestId = openOverlay(`Loading ${entry.name}…`);
+    const names = splitPersonNames(entry.name);
+    const isDirector = categoryId === 'best-director';
 
     try {
+        if (names.length > 1) {
+            // A cached tmdbId on a duo row belongs to one member only: look every member up
+            const credits = await nominatedFilmCredits(entry);
+            const taken = new Set();
+            const people = [];
+            for (const name of names) {
+                let person = null;
+                try {
+                    const id = await findTmdbPersonId(name, credits, isDirector, taken);
+                    if (id) {
+                        taken.add(id);
+                        person = await fetchTmdbPerson(id);
+                    }
+                } catch (err) {
+                    console.warn('Person lookup failed:', name, err);
+                }
+                people.push(person || { name });   // still shown, by name, when TMDB lacks them
+            }
+            if (!people.some(p => p.id)) throw new Error('People not found on TMDB');
+
+            if (requestId !== overlayRequestId) return;
+            renderDuoDetails(people, entry, categoryId);
+            renderOverlayHistory('person', entry, requestId);
+            return;
+        }
+
         let personId = entry.tmdbId;
 
         // If no TMDB ID, search for the person
@@ -2041,8 +2120,7 @@ async function showPersonDetails(entry, categoryId) {
         }
 
         // Fetch person details with combined credits
-        const detailsUrl = `${CONFIG.TMDB_BASE_URL}/person/${personId}?api_key=${CONFIG.TMDB_API_KEY}&append_to_response=combined_credits`;
-        const data = await CacheManager.fetch(detailsUrl);
+        const data = await fetchTmdbPerson(personId);
 
         if (requestId !== overlayRequestId) return;
         renderPersonDetails(data, entry, categoryId);
@@ -2054,28 +2132,25 @@ async function showPersonDetails(entry, categoryId) {
     }
 }
 
-function renderPersonDetails(person, entry, categoryId) {
-    const isDirector = categoryId
-        ? categoryId === 'best-director'
-        : person.known_for_department === 'Directing';
-
-    // Films only (no TV), with a poster, once each: directed films for directors, roles for
-    // actors (not appearances as themselves in specials and documentaries)
+// Films only (no TV), with a poster, once each: directed films for directors, roles for
+// actors (not appearances as themselves in specials and documentaries)
+function personFilmography(person, isDirector) {
     const credits = person.combined_credits || {};
     const pool = isDirector ? (credits.crew || []).filter(c => c.job === 'Director') : (credits.cast || []);
     const isSelf = c => /^(self|himself|herself|themselves)\b/i.test((c.character || '').trim());
     const seen = new Set();
-    const films = pool.filter(c => {
+    return pool.filter(c => {
         const isMovie = c.media_type === 'movie' || (c.title && !c.name);
         if (!isMovie || !c.poster_path || isSelf(c) || seen.has(c.id)) return false;
         seen.add(c.id);
         return true;
     });
+}
 
-    // The film of this season's nomination, highlighted and used as the hero still
-    const key = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+// The film of this season's nomination (highlighted), the twelve most recent films, the hero still
+function filmographyView(films, entry) {
     const nominated = entry.film
-        ? films.find(c => key(c.title) === key(entry.film) || key(c.original_title) === key(entry.film))
+        ? films.find(c => nameKey(c.title) === nameKey(entry.film) || nameKey(c.original_title) === nameKey(entry.film))
         : null;
 
     const byDate = [...films].sort((a, b) =>
@@ -2089,29 +2164,8 @@ function renderPersonDetails(person, entry, categoryId) {
     const heroFilm = (nominated && nominated.backdrop_path)
         ? nominated
         : [...films].filter(c => c.backdrop_path).sort((a, b) => (b.popularity || 0) - (a.popularity || 0))[0];
-    const heroUrl = heroFilm ? tmdbImg('w1280', heroFilm.backdrop_path) : '';
 
-    // Age today, or at death
-    const born = person.birthday ? new Date(person.birthday) : null;
-    const died = person.deathday ? new Date(person.deathday) : null;
-    const age = born ? Math.floor(((died || new Date()) - born) / (365.25 * 24 * 60 * 60 * 1000)) : null;
-
-    const category = CONFIG.CATEGORIES.find(c => c.id === categoryId);
-    const kicker = [category ? category.title : '', entry.role || ''].filter(Boolean).join(' · ');
-
-    const facts = fdFacts([
-        ['Born', fdDate(person.birthday)],
-        ['Died', fdDate(person.deathday)],
-        ['Birthplace', person.place_of_birth],
-        ['Known for', person.known_for_department]
-    ]);
-
-    const bio = (person.biography || '').trim();
-    const bioHtml = bio
-        ? bio.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('')
-        : '';
-
-    const filmCards = shown.map(c => {
+    const cards = shown.map(c => {
         const title = c.title || c.name;
         const year = (c.release_date || '').substring(0, 4);
         const isNominated = c === nominated;
@@ -2126,6 +2180,65 @@ function renderPersonDetails(person, entry, categoryId) {
             </div>
         `;
     }).join('');
+
+    return { heroFilm, cards };
+}
+
+// Age today, or at death
+function personAge(person) {
+    const born = person.birthday ? new Date(person.birthday) : null;
+    const died = person.deathday ? new Date(person.deathday) : null;
+    return born ? Math.floor(((died || new Date()) - born) / (365.25 * 24 * 60 * 60 * 1000)) : null;
+}
+
+function personBioHtml(person) {
+    const bio = (person.biography || '').trim();
+    return bio ? bio.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('') : '';
+}
+
+function personKicker(entry, categoryId) {
+    const category = CONFIG.CATEGORIES.find(c => c.id === categoryId);
+    return [category ? category.title : '', entry.role || ''].filter(Boolean).join(' · ');
+}
+
+// "Read more" only under the biographies that are actually cut
+function wireReadMore(content) {
+    content.querySelectorAll('.fd-bio').forEach(bioEl => {
+        const more = bioEl.nextElementSibling;
+        if (!more || !more.classList.contains('fd-more')) return;
+        requestAnimationFrame(() => {
+            if (bioEl.scrollHeight <= bioEl.clientHeight + 4) {
+                bioEl.classList.remove('clamped');
+                more.remove();
+                return;
+            }
+            more.hidden = false;
+        });
+        more.addEventListener('click', () => {
+            const clamped = bioEl.classList.toggle('clamped');
+            more.textContent = clamped ? 'Read more' : 'Show less';
+        });
+    });
+}
+
+function renderPersonDetails(person, entry, categoryId) {
+    const isDirector = categoryId
+        ? categoryId === 'best-director'
+        : person.known_for_department === 'Directing';
+
+    const { heroFilm, cards: filmCards } = filmographyView(personFilmography(person, isDirector), entry);
+    const heroUrl = heroFilm ? tmdbImg('w1280', heroFilm.backdrop_path) : '';
+    const age = personAge(person);
+    const kicker = personKicker(entry, categoryId);
+
+    const facts = fdFacts([
+        ['Born', fdDate(person.birthday)],
+        ['Died', fdDate(person.deathday)],
+        ['Birthplace', person.place_of_birth],
+        ['Known for', person.known_for_department]
+    ]);
+
+    const bioHtml = personBioHtml(person);
 
     setOverlayAmbient([tmdbImg('w342', person.profile_path), heroFilm ? tmdbImg('w780', heroFilm.backdrop_path) : '']);
 
@@ -2166,23 +2279,91 @@ function renderPersonDetails(person, entry, categoryId) {
         </div>
     `);
 
-    // "Read more" only when the biography is actually cut
-    const bioEl = content.querySelector('.fd-bio');
-    const more = content.querySelector('.fd-more');
-    if (bioEl && more) {
-        requestAnimationFrame(() => {
-            if (bioEl.scrollHeight <= bioEl.clientHeight + 4) {
-                bioEl.classList.remove('clamped');
-                more.remove();
-                return;
-            }
-            more.hidden = false;
-        });
-        more.addEventListener('click', () => {
-            const clamped = bioEl.classList.toggle('clamped');
-            more.textContent = clamped ? 'Read more' : 'Show less';
-        });
-    }
+    wireReadMore(content);
+}
+
+// A duo on one row: both portraits side by side, one card per member, their films together
+function renderDuoDetails(people, entry, categoryId) {
+    const isDirector = categoryId === 'best-director';
+
+    const seen = new Set();
+    const films = [];
+    people.forEach(p => personFilmography(p, isDirector).forEach(c => {
+        if (seen.has(c.id)) return;
+        seen.add(c.id);
+        films.push(c);
+    }));
+    const { heroFilm, cards: filmCards } = filmographyView(films, entry);
+    const heroUrl = heroFilm ? tmdbImg('w1280', heroFilm.backdrop_path) : '';
+    const kicker = personKicker(entry, categoryId);
+    const title = people.map(p => p.name).join(' & ');
+
+    const portraits = people.map(p => {
+        const initials = (p.name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        return `<div class="fd-duo-cell">${p.profile_path
+            ? `<img src="${tmdbImg('w342', p.profile_path)}" alt="${escapeHtml(p.name)}">`
+            : `<span class="fd-initials">${escapeHtml(initials)}</span>`}</div>`;
+    }).join('');
+
+    const countries = [...new Set(people.map(p => p.place_of_birth ? p.place_of_birth.split(',').pop().trim() : '').filter(Boolean))];
+
+    const members = people.map(p => {
+        const age = personAge(p);
+        const meta = [age ? `${age} anni` : '', p.place_of_birth || ''].filter(Boolean).join(' · ');
+        const bioHtml = personBioHtml(p);
+        return `
+            <article class="fd-panel fd-member">
+                <div class="fd-member-head">
+                    ${fdAvatar(p.profile_path, p.name)}
+                    <div class="fd-member-id">
+                        <div class="fd-member-name">${escapeHtml(p.name)}</div>
+                        ${meta ? `<div class="fd-member-meta">${escapeHtml(meta)}</div>` : ''}
+                    </div>
+                </div>
+                ${bioHtml
+                    ? `<div class="fd-bio clamped">${bioHtml}</div>
+                       <button type="button" class="fd-more" hidden>Read more</button>`
+                    : `<p class="fd-member-meta">${p.id ? 'No biography on TMDB.' : 'Not found on TMDB.'}</p>`}
+            </article>
+        `;
+    }).join('');
+
+    setOverlayAmbient([...people.map(p => tmdbImg('w342', p.profile_path)), heroFilm ? tmdbImg('w780', heroFilm.backdrop_path) : '']);
+
+    const content = mountOverlay(`
+        ${fdHero(heroUrl)}
+
+        <div class="fd-top">
+            <div class="fd-poster fd-poster-duo">${portraits}</div>
+            <div class="fd-heading">
+                ${kicker ? `<div class="fd-kicker">${escapeHtml(kicker)}</div>` : ''}
+                <h1 class="fd-title">${escapeHtml(title)}</h1>
+                ${entry.film ? `<div class="fd-subtitle">for <em>${escapeHtml(entry.film)}</em></div>` : ''}
+                <div class="fd-chips">
+                    ${fdChips([people.length === 2 ? 'Duo' : `${people.length} people`, ...countries])}
+                </div>
+            </div>
+        </div>
+
+        <div class="fd-body">
+            ${renderAwardsSection(entry)}
+
+            <div id="fd-history"></div>
+
+            <section>
+                <h3 class="fd-section-title">${isDirector ? 'The directors' : 'The nominees'}</h3>
+                <div class="fd-members">${members}</div>
+            </section>
+
+            ${filmCards ? `
+            <section>
+                <h3 class="fd-section-title">${isDirector ? 'Filmography as Directors' : 'Notable Filmography'}</h3>
+                <div class="fd-films">${filmCards}</div>
+            </section>` : ''}
+        </div>
+    `);
+
+    wireReadMore(content);
 }
 
 // ============ STATISTICS PAGE ============
