@@ -247,6 +247,10 @@ KNOWN_GENDER = {
     'Juliette Binoche': 1, 'Erin Doherty': 1, 'Leisa Gwenllian': 1, 'Jonathan Jules': 2,
     'Tut Nyuot': 2, 'Anna Calder-Marshall': 1, 'Sekou Diaby': 2, 'Claire Foy': 1,
     'Billie Piper': 1, 'Bill Pullman': 2,
+    # 2027 Spirit — Lead / Supporting Performance (Moon Choi has no gender on TMDB)
+    'Moon Choi': 1, 'Inde Navarrette': 1, 'Rosalind Eleazar': 1, 'Adriana Paz': 1,
+    'Hiam Abbass': 1, 'Danielle Brooks': 1, 'Willem Dafoe': 2, 'Will Poulter': 2,
+    'Reed Birney': 2, 'John Cho': 2,
 }
 
 # Performers whose gender could not be determined during this run (they end up in best-actor).

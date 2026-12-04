@@ -59,7 +59,8 @@ def scrape_afi(year):
         # Stop at next year section (another h2, or div containing h2)
         if current.name == 'h2':
             break
-        if current.name == 'div' and current.find('h2'):
+        # (newer pages wrap sections in <section>: the next year's one holds an h2 too)
+        if current.name in ('div', 'section') and current.find('h2'):
             break
         
         # Check for section headers (h3 or div containing h3)
@@ -67,7 +68,7 @@ def scrape_afi(year):
         containing_div = None
         if current.name == 'h3':
             h3 = current
-        elif current.name == 'div' or current.name == 'link':
+        elif current.name in ('div', 'link', 'section'):
             h3 = current.find('h3')
             if not h3:
                 h3 = current.find('h4')
@@ -82,7 +83,7 @@ def scrape_afi(year):
                 found_films = True
                 found_special = False
                 # Check if UL is inside this same div
-                if current.name == 'div' or current.name == 'link':
+                if current.name in ('div', 'link', 'section'):
                     ul = current.find('ul')
                     if ul:
                         # Helper to extract films recursively (for 2001 nested format)
@@ -124,13 +125,14 @@ def scrape_afi(year):
                 found_special = True
                 found_films = False
                 # Check if UL is inside this same div
-                if current.name == 'div' or current.name == 'link':
+                if current.name in ('div', 'link', 'section'):
                     ul = current.find('ul')
                     if ul:
                         for li in ul.find_all('li', recursive=False):
+                            # Films without a Wikipedia article have no link: read the text
                             link = li.find('a')
-                            if link:
-                                film_name = link.get_text().strip()
+                            film_name = link.get_text().strip() if link else li.get_text().split('\n')[0].strip()
+                            if film_name:
                                 if len(film_name) >= 2:
                                     entry = {
                                         'name': film_name,
