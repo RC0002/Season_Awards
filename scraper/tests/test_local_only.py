@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
---local-only (used by the scheduled CI scrape) must never touch Firebase: not the season
+--local-only (the desktop app's "save locally" mode) must never touch Firebase: not the season
 upload and not analysis.json. firebase_upload needs the service account just to be imported,
 so the pipeline must also run with that module unavailable.
 """
@@ -26,7 +26,7 @@ def pipeline(monkeypatch):
 
     def fake_upload(years, force=False):
         calls['uploads'] += 1
-        return 0, 0
+        return 0, 0, []
     monkeypatch.setattr(scrape_and_upload, 'upload_with_change_detection', fake_upload)
     yield scrape_and_upload, calls
     sys.modules.pop('scrape_and_upload', None)

@@ -800,41 +800,50 @@ def get_firebase_hash(year_key):
 
 def upload_with_change_detection(years, force=False):
     """Upload only years that have changed (force=True uploads them even if unchanged)"""
+    # Imported here, not at module level (--local-only runs without credentials); importing it
+    # also initialises the Firebase app that get_firebase_hash reads from.
+    from firebase_upload import upload_year_data, load_json_file
     print(f"\n{'='*60}")
     print(f"  📤 UPLOADING WITH CHANGE DETECTION")
     print(f"{'='*60}")
     
     uploaded = 0
     skipped = 0
-    
+    failed = []   # seasons that should have gone online and did not
+
     for year in sorted(years):
         year_key = f"{year-1}_{year}"
         filepath = f'data/data_{year_key}.json'
-        
+
         if not os.path.exists(filepath):
             print(f"  {year_key}: ❌ File not found, skipping")
+            failed.append(year_key)
+            emit_event('upload_year', {'year_key': year_key, 'status': 'missing'})
             continue
-        
+
         # Get hashes
         local_hash = get_file_hash(filepath)
         firebase_hash = get_firebase_hash(year_key)
-        
+
         if not force and local_hash == firebase_hash and firebase_hash is not None:
             print(f"  {year_key}: ⏭️ No changes, skipping")
             skipped += 1
+            emit_event('upload_year', {'year_key': year_key, 'status': 'unchanged'})
         else:
-            from firebase_upload import upload_year_data, load_json_file
             data = load_json_file(filepath)
             total = sum(len(entries) for entries in data.values())
-            
+
             if upload_year_data(year_key, data):
                 print(f"  {year_key}: ✓ Uploaded ({total} entries)")
                 uploaded += 1
+                emit_event('upload_year', {'year_key': year_key, 'status': 'uploaded', 'entries': total})
             else:
                 print(f"  {year_key}: ❌ Upload failed")
-    
-    print(f"\n  Summary: Uploaded {uploaded}, Skipped {skipped}")
-    return uploaded, skipped
+                failed.append(year_key)
+                emit_event('upload_year', {'year_key': year_key, 'status': 'failed'})
+
+    print(f"\n  Summary: Uploaded {uploaded}, Skipped {skipped}" + (f", FAILED {len(failed)}" if failed else ""))
+    return uploaded, skipped, failed
 
 
 def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=False, local_only=False):
@@ -892,27 +901,44 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     fetch_all_tmdb_images()
     
     # Step 4: Upload ONCE to Firebase (after all local updates are done)
-    # Step 4: Upload ONCE to Firebase (after all local updates are done)
+    key = lambda y: f"{y-1}_{y}"
+    failed = []
     if not (no_upload or local_only):
         emit_event('upload_start')
         print(f"\n{'='*60}")
         print(f"  📤 UPLOAD TO FIREBASE")
         print(f"{'='*60}")
-        
+
         to_upload = [y for y in years if force_upload or y not in blocked]
         if blocked and not force_upload:
-            print(f"  ⏸️ Not uploading (quality issues): {', '.join(f'{y-1}_{y}' for y in blocked)}")
+            print(f"  ⏸️ Not uploading (quality issues): {', '.join(key(y) for y in blocked)}")
+            emit_event('upload_blocked', {'years': [key(y) for y in blocked]})
         # Only the scraped seasons are uploaded (never the whole history)
-        uploaded, skipped = upload_with_change_detection(to_upload, force=force_upload)
+        uploaded, skipped, failed = upload_with_change_detection(to_upload, force=force_upload)
     else:
+        reason = '--local-only' if local_only else '--no-upload'
         print(f"\n{'='*60}")
-        print(f"  🚫 UPLOAD SKIPPED ({'--local-only' if local_only else '--no-upload'})")
+        print(f"  🚫 UPLOAD SKIPPED ({reason})")
         print(f"{'='*60}")
+        emit_event('upload_skipped', {'reason': reason})
+
+    # Repeat the seasons that did not go online at the very end: the reason scrolled by long ago
+    not_uploaded = ([] if force_upload else [key(y) for y in blocked]) + failed
+    if (no_upload or local_only):
+        not_uploaded = []
+    if not_uploaded:
+        print("\n" + "!"*60)
+        for k in not_uploaded:
+            print(f"   ⚠️  {k} NOT UPLOADED: the site still shows the old data")
+        print("   Reason: the DATA QUALITY problems listed above (e.g. unknown gender) or a failed upload.")
+        print("   Fix them, then: py scraper/scrape_and_upload.py --upload-only")
+        print("!"*60)
 
     print("\n" + "="*60)
-    print("   ✅ PIPELINE COMPLETE")
+    print("   ⚠️ PIPELINE COMPLETE, SOME SEASONS NOT UPLOADED" if not_uploaded else "   ✅ PIPELINE COMPLETE")
     print("="*60)
-    emit_event('pipeline_finish')
+    emit_event('pipeline_finish', {'not_uploaded': not_uploaded,
+                                   'mode': 'local-only' if local_only else ('no-upload' if no_upload else 'full')})
 
 
 # =============================================================================
@@ -1327,9 +1353,14 @@ Season Logic:
         parser.error('--upload-only and --local-only exclude each other')
 
     if args.upload_only:
-        upload_with_change_detection(years, force=args.force)
+        emit_event('start_pipeline', {'years': years, 'mode': 'upload-only'})
+        emit_event('upload_start')
+        uploaded, skipped, failed = upload_with_change_detection(years, force=args.force)
         # Also regenerate analysis.json for these years to update stats
+        emit_event('award_start', {'award': 'gen_analysis'})
         generate_analysis_json(years_to_update=years)
+        emit_event('award_finish', {'award': 'gen_analysis', 'success': True, 'stats': {}})
+        emit_event('pipeline_finish', {'not_uploaded': failed, 'mode': 'upload-only'})
     else:
         run_full_pipeline(
             years=years,

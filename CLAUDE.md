@@ -12,7 +12,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - **Scraper:** Python 3 (`scraper/`), uses `requests` + `beautifulsoup4` for Wikipedia parsing, `tmdbv3api` for enrichment.
 - **Data:** JSON files in `data/` (one per season: `data_YYYY_YYYY.json`, plus `analysis.json`).
 - **Backend:** Firebase Realtime Database (public read, anonymous writes denied). Web config in `firebase-config.js` (gitignored, generated from the `FIREBASE_CONFIG` secret on deploy).
-- **Desktop Launcher:** C# WPF app (`ScraperWPF.cs`) that wraps the Python scraper with a GUI progress bar.
+- **Desktop Launcher:** C# WPF app (`ScraperWPF.cs`, opened by `Scraper App.bat`, which rebuilds it when the .cs changed). Three modes (scrape + upload, `--local-only`, `--upload-only`); it reads the scraper's `EMIT:{json}` events (`award_*`, `quality_issues`, `tmdb_*`, `upload_year`, `upload_blocked`, `upload_skipped`, `pipeline_finish` with `not_uploaded`) and ends with a banner + Windows notification saying whether the season went online. Logs go to `logs/`. C# 5 only (no `$""`, no `?.`). `ScraperWPF.exe --preview out.png <idle|running|blocked|success|local|crash>` renders a state to PNG for checking the UI. `scraper_app.py` is the old customtkinter launcher
 
 ## Project Structure
 ```
