@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T10:16:12.393103",
+  "generated": "2026-12-07T17:17:06.506830",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -13724,27 +13724,27 @@
       },
       "gg": {
         "best-film": {
-          "nominations": 0,
+          "nominations": 12,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 12
         },
         "best-director": {
-          "nominations": 0,
+          "nominations": 6,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 6
         },
         "best-actor": {
-          "nominations": 0,
+          "nominations": 18,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 18
         },
         "best-actress": {
-          "nominations": 0,
+          "nominations": 18,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 18
         }
       },
@@ -13802,27 +13802,27 @@
       },
       "critics": {
         "best-film": {
-          "nominations": 0,
+          "nominations": 10,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 10
         },
         "best-director": {
-          "nominations": 0,
+          "nominations": 6,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 6
         },
         "best-actor": {
-          "nominations": 0,
+          "nominations": 12,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 12
         },
         "best-actress": {
-          "nominations": 0,
+          "nominations": 12,
           "winners": 0,
-          "status": "pending",
+          "status": "ok",
           "expected": 12
         }
       },
@@ -13958,27 +13958,27 @@
       },
       "lafca": {
         "best-film": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 1,
+          "status": "ok",
           "expected": 2
         },
         "best-director": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 1,
+          "status": "ok",
           "expected": 2
         },
         "best-actor": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 4
         },
         "best-actress": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 7,
+          "winners": 3,
+          "status": "ok",
           "expected": 4
         }
       },
@@ -14115,25 +14115,25 @@
       "bifa": {
         "best-film": {
           "nominations": 5,
-          "winners": 0,
+          "winners": 1,
           "status": "ok",
           "expected": 5
         },
         "best-director": {
           "nominations": 5,
-          "winners": 0,
+          "winners": 1,
           "status": "ok",
           "expected": 5
         },
         "best-actor": {
           "nominations": 6,
-          "winners": 0,
+          "winners": 1,
           "status": "ok",
           "expected": 6
         },
         "best-actress": {
           "nominations": 6,
-          "winners": 0,
+          "winners": 1,
           "status": "ok",
           "expected": 6
         }
