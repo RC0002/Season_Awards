@@ -231,12 +231,24 @@ const CacheManager = {
 setTimeout(() => CacheManager.cleanup(), 5000); // Run cleanup 5s after load
 
 // ============ INITIALIZATION ============
-// A TMDB image that fails to load (network hiccup, removed file) is dropped instead of showing a
-// broken-image icon; its frame gets .img-missing. The home marquees handle their own images.
+// TMDB often resets connections: a failed image is retried a few times before giving up. Only then
+// is it dropped (no broken-image icon) and its frame gets .img-missing. The home marquees handle
+// their own images.
+const IMG_RETRY_DELAYS = [800, 2500, 6000];
 document.addEventListener('error', (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement) || !img.src.includes('image.tmdb.org')) return;
     if (img.closest('.poster-marquee')) return;
+    const tries = parseInt(img.dataset.retries) || 0;
+    if (tries < IMG_RETRY_DELAYS.length) {
+        e.stopPropagation();   // the image's own error handlers (overlay: remove it) wait for the last try
+        img.dataset.retries = tries + 1;
+        img.style.visibility = 'hidden';
+        img.addEventListener('load', () => { img.style.visibility = ''; }, { once: true });
+        const src = img.src;
+        setTimeout(() => { if (img.isConnected && img.src === src) img.src = src; }, IMG_RETRY_DELAYS[tries]);
+        return;
+    }
     const frame = img.closest('.mobile-poster-wrapper, .pred-winner-poster-wrapper, .pred-list-poster-mobile');
     if (frame) frame.classList.add('img-missing');
     img.style.visibility = 'hidden';   // keeps the layout, drops the broken-image icon
@@ -1296,6 +1308,21 @@ async function fetchMissingImages() {
                         }
                     } catch (err) {
                         console.warn('Image fetch failed for:', entry.name);
+                    }
+                }
+
+                // The first search result can be a namesake without a photo (Moon Choi): look for
+                // the same name in the credits of the nominated film
+                if (cat.isPerson && !entry.profilePath && splitPersonNames(entry.name).length === 1) {
+                    const credits = await nominatedFilmCredits(entry);
+                    const pool = !credits ? [] : cat.id === 'best-director'
+                        ? (credits.crew || []).filter(c => c.job === 'Director')
+                        : (credits.cast || []);
+                    const match = pool.find(p => nameKey(p.name) === nameKey(entry.name));
+                    if (match && match.profile_path) {
+                        entry.profilePath = match.profile_path;
+                        entry.tmdbId = match.id;
+                        needsSave = true;
                     }
                 }
             }

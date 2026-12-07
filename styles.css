@@ -31,7 +31,7 @@ body {
 /* ============ DARK SCROLLBAR ============ */
 * {
     scrollbar-width: thin;
-    scrollbar-color: #444 #1c1c1e;
+    scrollbar-color: #d4a84b transparent;   /* gold slider, no track (as in the overlay) */
 }
 
 *::-webkit-scrollbar {
@@ -40,16 +40,16 @@ body {
 }
 
 *::-webkit-scrollbar-track {
-    background: #1c1c1e;
+    background: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
-    background: #444;
+    background: #d4a84b;
     border-radius: 4px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: #f3d68f;
 }
 
 /* ============ TOP MENU - BLACK ============ */
@@ -2303,25 +2303,26 @@ body.light-mode tr:hover td {
     background: rgba(212, 168, 75, 0.1);
 }
 
-/* Light mode: white scrollbars */
+/* Light mode: darker gold slider (the page scrollbar reads its colours from <html>) */
+html:has(body.light-mode),
 body.light-mode,
 body.light-mode * {
-    scrollbar-color: #cfcfcf #ffffff;
+    scrollbar-color: #c99a3a transparent;
 }
 
 body.light-mode::-webkit-scrollbar-track,
 body.light-mode *::-webkit-scrollbar-track {
-    background: #ffffff;
+    background: transparent;
 }
 
 body.light-mode::-webkit-scrollbar-thumb,
 body.light-mode *::-webkit-scrollbar-thumb {
-    background: #cfcfcf;
+    background: #c99a3a;
 }
 
 body.light-mode::-webkit-scrollbar-thumb:hover,
 body.light-mode *::-webkit-scrollbar-thumb:hover {
-    background: #b5b5b5;
+    background: #a57a1f;
 }
 
 /* ============ NO SELECTION / HIGHLIGHT ============ */
