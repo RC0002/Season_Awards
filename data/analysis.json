@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T17:17:06.506830",
+  "generated": "2026-12-29T19:11:33.168345",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -14140,27 +14140,27 @@
       },
       "cannes": {
         "best-film": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 1
         },
         "best-director": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 2,
+          "status": "error",
           "expected": 1
         },
         "best-actor": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 2,
+          "status": "error",
           "expected": 1
         },
         "best-actress": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 2,
+          "status": "error",
           "expected": 1
         }
       },
@@ -14192,27 +14192,27 @@
       },
       "nyfcc": {
         "best-film": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 1
         },
         "best-director": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 1,
+          "winners": 1,
+          "status": "ok",
           "expected": 1
         },
         "best-actor": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 2,
+          "status": "ok",
           "expected": 2
         },
         "best-actress": {
-          "nominations": 0,
-          "winners": 0,
-          "status": "pending",
+          "nominations": 2,
+          "winners": 2,
+          "status": "ok",
           "expected": 2
         }
       }
