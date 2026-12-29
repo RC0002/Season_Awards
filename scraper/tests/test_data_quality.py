@@ -109,6 +109,17 @@ def test_accent_variants_of_a_name_are_merged():
     assert [e['name'] for e in data['best-actress']] == ['Penélope Cruz']
 
 
+def test_duo_in_either_order_is_one_row():
+    # 2026/27: Golden Globes and Astra wrote "Ambrossi and Calvo", Critics Choice and Cannes "Calvo and Ambrossi"
+    data = season(**{'best-director': [
+        {'name': 'Javier Ambrossi and Javier Calvo', 'film': 'La bola negra', 'awards': {'gg': 'X', 'astra': 'X'}},
+        {'name': 'Javier Calvo and Javier Ambrossi', 'film': 'La bola negra', 'awards': {'critics': 'X', 'cannes': 'Y'}},
+    ]})
+    data, _ = consolidate(data)
+    assert len(data['best-director']) == 1
+    assert data['best-director'][0]['awards'] == {'gg': 'X', 'astra': 'X', 'critics': 'X', 'cannes': 'Y'}
+
+
 SEASON_FILES = sorted(glob.glob(os.path.join(DATA_DIR, 'data_*_*.json')))
 
 

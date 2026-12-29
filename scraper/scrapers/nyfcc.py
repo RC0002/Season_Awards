@@ -25,6 +25,12 @@ def scrape_nyfcc(year):
     
     soup = fetch_page(url)
     if not soup:
+        # From 2026 Wikipedia titles the page by edition: "92nd New York Film Critics Circle Awards"
+        # (the circle's first awards were for 1935 films)
+        url = f"https://en.wikipedia.org/wiki/{ordinal(nyfcc_year - 1934)}_New_York_Film_Critics_Circle_Awards"
+        print(f"  NYFCC ({nyfcc_year}): trying {url}")
+        soup = fetch_page(url)
+    if not soup:
         return {}
     
     results = {

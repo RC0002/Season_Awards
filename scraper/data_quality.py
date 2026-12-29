@@ -89,7 +89,8 @@ def norm_name(name):
     # Shared surname written once: "joel and ethan coen" -> "joel coen and ethan coen"
     if len(parts) == 2 and len(parts[0]) == 1 and len(parts[1]) >= 2:
         parts[0].append(parts[1][-1])
-    n = ' and '.join(' '.join(p) for p in parts)
+    # A duo is the same in either order: "Javier Calvo and Javier Ambrossi" = "Javier Ambrossi and Javier Calvo"
+    n = ' and '.join(sorted(' '.join(p) for p in parts))
     n = n.replace('-', ' ')
     return ' '.join(n.split())
 

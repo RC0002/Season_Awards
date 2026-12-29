@@ -3,7 +3,25 @@
 CANNES Film Festival Awards Scraper
 """
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results
+import re
+
+from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results, own_text
+
+
+def _winner_names(item, category):
+    """
+    The people before "for <film>" in the item's own text. A directing duo stays one row
+    ("Javier Calvo and Javier Ambrossi", as the other awards list it); co-winning actors
+    ("Virginie Efira and Tao Okamoto") get one row each. Empty when the item has no "for".
+    """
+    text = re.sub(r'\[[^\]]*\]', '', own_text(item))
+    text = re.sub(r'^[^:]{0,40}:\s*', '', text)   # "Best Actress: "
+    if ' for ' not in text:
+        return []
+    people = text.split(' for ', 1)[0].strip(' ,')
+    if category == 'best-director':
+        return [people] if len(people) >= 2 else []
+    return [p.strip() for p in re.split(r',\s*(?:and\s+)?|\s+and\s+', people) if len(p.strip()) >= 2]
 
 def scrape_cannes(year):
     """
@@ -52,7 +70,13 @@ def scrape_cannes(year):
     
     # Find 'In Competition' subsection (h3)
     in_competition_h3 = None
-    current = official_awards_h2.parent.next_sibling
+    for heading in official_awards_h2.find_all_next(['h2', 'h3']):
+        if heading.name == 'h2':
+            break
+        if 'in competition' in heading.get_text().lower():
+            in_competition_h3 = heading
+            break
+    current = None if in_competition_h3 else official_awards_h2.parent.next_sibling
     
     while current:
         if not hasattr(current, 'name'):
@@ -210,9 +234,9 @@ def scrape_cannes(year):
                                 person_name = link_text
                                 break
                             
-                            if person_name:
+                            for name in (_winner_names(nested_li, category) or ([person_name] if person_name else [])):
                                 entry = {
-                                    'name': person_name,
+                                    'name': name,
                                     'awards': {'cannes': 'Y'}
                                 }
                                 if film_name:
@@ -261,7 +285,7 @@ def scrape_cannes(year):
                                 persons_found.append(link_text)
                         
                         # Add all found persons as separate entries
-                        for person_name in persons_found:
+                        for person_name in (_winner_names(li, category) or persons_found):
                             entry = {
                                 'name': person_name,
                                 'awards': {'cannes': 'Y'}

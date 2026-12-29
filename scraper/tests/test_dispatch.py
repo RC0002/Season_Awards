@@ -44,4 +44,6 @@ def test_nyfcc_fetches_the_film_year_page(monkeypatch):
 
     master_scraper.scrape_single_award('nyfcc', 2026)
 
-    assert urls == ['https://en.wikipedia.org/wiki/2025_New_York_Film_Critics_Circle_Awards']
+    # then, when the year page is missing, the edition title used from 2026 on (91st = 2025)
+    assert urls == ['https://en.wikipedia.org/wiki/2025_New_York_Film_Critics_Circle_Awards',
+                    'https://en.wikipedia.org/wiki/91st_New_York_Film_Critics_Circle_Awards']
