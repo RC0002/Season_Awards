@@ -363,6 +363,7 @@ HISTORICAL_EXPECTED_OVERRIDES = {
         # Cannes multi-winner scenarios (shared awards)
         # Note: System year = season end year. Cannes 2024 = season 24/25 = year 2025
         'best-actress': {
+            (2027, 2027): 2,   # Cannes 2026: Virginie Efira & Tao Okamoto (All of a Sudden)
             (2025, 2025): 4,   # Cannes 2024: 4 actresses for Emilia Pérez
             (2016, 2016): 2,   # Cannes 2015: 2 co-winners
             (2013, 2013): 2,   # Cannes 2012: Cristina Flutur & Cosmina Stratan (Beyond the Hills)
@@ -374,6 +375,7 @@ HISTORICAL_EXPECTED_OVERRIDES = {
         # Cannes 2002: 2 directors (Im Kwon-taek + Paul Thomas Anderson shared)
         # Cannes 2001: 2 directors (Joel + Ethan Coen)
         'best-director': {
+            (2027, 2027): 2,  # Cannes 2026: Ambrossi & Calvo (one duo row) tied with Pawlikowski
             (2017, 2017): 2,
             (2003, 2003): 2,  # Cannes 2002: 2 co-winners
             (2002, 2002): 2,  # Cannes 2001: 2 co-winners (Coen brothers)
@@ -383,6 +385,7 @@ HISTORICAL_EXPECTED_OVERRIDES = {
         # Cannes 2003: 2 actors (Muzaffer Özdemir + Emin Toprak for Uzak)
         # Cannes 2002: scraper finds 2 (possible false positive)
         'best-actor': {
+            (2027, 2027): 2,   # Cannes 2026: Emmanuel Macchia & Valentin Campagne (Coward)
             (2011, 2011): 2,   # Cannes 2010: 2 co-winners (Bardem + Germano)
             (2007, 2007): 5,   # Cannes 2006: 5 actors from Days of Glory
             (2004, 2004): 2,   # Cannes 2003: 2 co-winners (Özdemir + Toprak)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T19:11:33.168345",
+  "generated": "2026-12-29T19:08:01.130691",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -14148,20 +14148,20 @@
         "best-director": {
           "nominations": 2,
           "winners": 2,
-          "status": "error",
-          "expected": 1
+          "status": "ok",
+          "expected": 2
         },
         "best-actor": {
           "nominations": 2,
           "winners": 2,
-          "status": "error",
-          "expected": 1
+          "status": "ok",
+          "expected": 2
         },
         "best-actress": {
           "nominations": 2,
           "winners": 2,
-          "status": "error",
-          "expected": 1
+          "status": "ok",
+          "expected": 2
         }
       },
       "annie": {
