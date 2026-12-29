@@ -389,7 +389,8 @@
       "awards": {
         "bafta": "Y",
         "oscar": "Y",
-        "critics": "X"
+        "critics": "X",
+        "dga": "X"
       },
       "profilePath": "/60UYC6apdoC8VBh62WCkZ2LPGPk.jpg",
       "tmdbId": 3556
@@ -533,15 +534,6 @@
       },
       "film": "About Schmidt",
       "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg"
-    },
-    {
-      "name": "Sam Mendes",
-      "film": "Road to Perdition",
-      "awards": {
-        "dga": "X"
-      },
-      "profilePath": "/5z89X9rB76JDblqMQ52fviwXxAN.jpg",
-      "tmdbId": 39
     },
     {
       "name": "Ken Loach",

@@ -5,7 +5,7 @@
         "name": "Steven Soderbergh",
         "film": "Traffic",
         "awards": {
-          "dga": "Y"
+          "dga": "X"
         }
       },
       {
@@ -19,7 +19,7 @@
         "name": "Ang Lee",
         "film": "Crouching Tiger, Hidden Dragon",
         "awards": {
-          "dga": "X"
+          "dga": "Y"
         }
       },
       {
@@ -30,8 +30,8 @@
         }
       },
       {
-        "name": "Stephen Daldry",
-        "film": "Billy Elliot",
+        "name": "Cameron Crowe",
+        "film": "Almost Famous",
         "awards": {
           "dga": "X"
         }
@@ -108,8 +108,8 @@
         }
       },
       {
-        "name": "Sam Mendes",
-        "film": "Road to Perdition",
+        "name": "Roman Polanski",
+        "film": "The Pianist",
         "awards": {
           "dga": "X"
         }
