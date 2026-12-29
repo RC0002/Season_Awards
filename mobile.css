@@ -203,6 +203,16 @@
         height: 24px;
     }
 
+    .year-picker-btn {
+        font-size: 12px;
+        padding: 4px 10px 4px 11px;
+        gap: 6px;
+    }
+
+    .year-picker-panel {
+        width: min(296px, calc(100vw - 24px));
+    }
+
     .poster-marquee img {
         height: 26vh;
     }

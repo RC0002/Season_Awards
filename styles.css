@@ -158,6 +158,193 @@ body {
     color: var(--gold);
 }
 
+/* Custom season picker (replaces the native dropdown; the <select> stays hidden) */
+.year-picker {
+    position: relative;
+}
+
+.year-picker .year-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.year-picker-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 168, 75, 0.35);
+    background: linear-gradient(180deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.03));
+    color: var(--gold);
+    font-family: var(--font-ui, inherit);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.year-picker-btn:hover,
+.year-picker.is-open .year-picker-btn {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(212, 168, 75, 0.2), rgba(212, 168, 75, 0.06));
+    box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.12);
+}
+
+.year-picker-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.year-picker-caret {
+    transition: transform 0.25s ease;
+}
+
+.year-picker.is-open .year-picker-caret {
+    transform: rotate(180deg);
+}
+
+.year-picker-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 2000;
+    width: 296px;
+    max-height: min(70vh, 440px);
+    overflow-y: auto;
+    padding: 14px;
+    border-radius: 18px;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 45%),
+        rgba(16, 16, 20, 0.86);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.18s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+}
+
+.year-picker.is-open .year-picker-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.18s ease, transform 0.22s ease, visibility 0s;
+}
+
+.year-picker-group + .year-picker-group {
+    margin-top: 12px;
+}
+
+.year-picker-decade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 2px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(212, 168, 75, 0.75);
+}
+
+.year-picker-decade::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 168, 75, 0.35), transparent);
+}
+
+.year-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.year-picker-opt {
+    padding: 8px 0;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.035);
+    color: rgba(255, 255, 255, 0.78);
+    font-family: var(--font-ui, inherit);
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.year-picker-opt:hover,
+.year-picker-opt:focus-visible {
+    outline: none;
+    background: rgba(212, 168, 75, 0.14);
+    border-color: rgba(212, 168, 75, 0.45);
+    color: #f3d68f;
+}
+
+.year-picker-opt.is-active {
+    background: linear-gradient(160deg, #f3d68f, #d4a84b 55%, #b8922f);
+    border-color: transparent;
+    color: #17140c;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(212, 168, 75, 0.35);
+}
+
+body.light-mode .year-picker-btn {
+    color: #8c6a17;
+    border-color: rgba(184, 146, 47, 0.45);
+    background: linear-gradient(180deg, rgba(212, 168, 75, 0.14), rgba(212, 168, 75, 0.04));
+}
+
+body.light-mode .year-picker-panel {
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.75)),
+        rgba(250, 248, 243, 0.9);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 24px 60px rgba(60, 45, 10, 0.18);
+}
+
+body.light-mode .year-picker-decade {
+    color: #a57a1f;
+}
+
+body.light-mode .year-picker-opt {
+    background: rgba(0, 0, 0, 0.035);
+    color: #333;
+}
+
+body.light-mode .year-picker-opt:hover,
+body.light-mode .year-picker-opt:focus-visible {
+    background: rgba(201, 154, 58, 0.14);
+    border-color: rgba(184, 146, 47, 0.5);
+    color: #8c6a17;
+}
+
+body.light-mode .year-picker-opt.is-active {
+    background: linear-gradient(160deg, #f3d68f, #d4a84b 55%, #b8922f);
+    border-color: transparent;
+    color: #1a1608;
+}
+
+.year-picker-opt.is-active:focus-visible {
+    outline: 2px solid rgba(243, 214, 143, 0.6);
+    outline-offset: 2px;
+}
+
 /* Light Mode Overrides */
 body.light-mode {
     --bg: #ffffff;

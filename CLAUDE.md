@@ -69,6 +69,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - Pure vanilla JS — no frameworks, no build tools
 - SPA routing handled in `app.js`: page and season live in the hash (`#/actress/2024-2025`, `#/predictions/2025-2026`); `syncUrl()` writes it, `applyRoute()` reads it on load and on back/forward. Page switches go through `openHomePage` / `openCategoryPage` / `openStatisticsPage` / `openPredictionsPage` / `openTimelinePage` (each hides the other pages; a new page must be added to all of them, to `ROUTE_PAGES`, `routeFromState` and `applyRoute`)
 - Premium "Netflix-style" UI with poster marquees
+- Season picker (`buildYearPicker`): custom panel over the hidden native `#year-select`, which stays the source of truth; after setting `select.value` in code call `syncYearPicker()`
 - Timeline page (`#/timeline`, `seasonChampions`): per season the film / director / actor / actress with the most wins (every 'Y', Oscar included; ties go to the Oscar winner, then most nominations). Duo rows ("Phil Lord and Christopher Miller") show one photo per member, looked up on TMDB by `duoProfilePaths`
 - Predictions: score = Σ historical P(Oscar win | precursor win / nomination) per category, excluding the predicted season
 - The race chart (`renderRaceTimeline`) re-runs the prediction after each precursor in `PRECURSOR_CALENDAR` order (a typical calendar, not real dates); its three series colours are validated all-pairs

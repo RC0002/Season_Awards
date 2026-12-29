@@ -581,6 +581,7 @@ async function applyRoute(route) {
             currentYear = route.season;
             const select = document.getElementById('year-select');
             if (select) select.value = currentYear;
+            syncYearPicker();
             await loadData();
         }
         if (route.page === 'statistics') await openStatisticsPage();
@@ -606,9 +607,11 @@ function setupYearSelector() {
         if (option.value === currentYear) option.selected = true;
         select.appendChild(option);
     }
+    buildYearPicker(select);
 
     select.addEventListener('change', async function () {
         currentYear = this.value;
+        syncYearPicker();
         currentCategoryIndex = 0;
         // Update year display in title
         const yearDisplay = document.getElementById('year-display');
@@ -624,6 +627,125 @@ function setupYearSelector() {
             showStatisticsPage();
         }
         syncUrl();
+    });
+}
+
+// Custom season picker. The native <select> stays (hidden) as the source of
+// truth: code that sets select.value keeps working, and a pick dispatches its
+// 'change' event.
+const shortSeason = v => {
+    const [a, b] = String(v).split('_');
+    return `${a}/${String(b).slice(-2)}`;
+};
+
+function buildYearPicker(select) {
+    const wrap = document.createElement('div');
+    wrap.className = 'year-picker';
+    wrap.innerHTML = `
+        <button type="button" class="year-picker-btn" aria-haspopup="listbox" aria-expanded="false" title="Choose season">
+            <span class="year-picker-label"></span>
+            <svg class="year-picker-caret" width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="year-picker-panel" role="listbox" aria-label="Season"></div>`;
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.classList.add('year-native');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+
+    const btn = wrap.querySelector('.year-picker-btn');
+    const panel = wrap.querySelector('.year-picker-panel');
+
+    // Group seasons by the decade they start in (most recent first)
+    const groups = new Map();
+    [...select.options].forEach(o => {
+        const decade = Math.floor(parseInt(o.value, 10) / 10) * 10;
+        if (!groups.has(decade)) groups.set(decade, []);
+        groups.get(decade).push(o.value);
+    });
+    panel.innerHTML = [...groups].map(([decade, values]) => `
+        <div class="year-picker-group">
+            <div class="year-picker-decade">${decade}s</div>
+            <div class="year-picker-grid">${values.map(v =>
+                `<button type="button" role="option" class="year-picker-opt" data-value="${escapeHtml(v)}">${escapeHtml(shortSeason(v))}</button>`
+            ).join('')}</div>
+        </div>`).join('');
+    const opts = [...panel.querySelectorAll('.year-picker-opt')];
+
+    const isOpen = () => wrap.classList.contains('is-open');
+    const close = (focusBtn) => {
+        if (!isOpen()) return;
+        wrap.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        if (focusBtn) btn.focus();
+    };
+    const open = () => {
+        syncYearPicker();
+        // Keep the panel on screen (narrow phones: the button sits mid-nav)
+        const margin = 12;
+        const wrapRight = wrap.getBoundingClientRect().right;
+        const left = wrapRight - panel.offsetWidth;
+        let shift = 0;
+        if (left < margin) shift = left - margin;
+        else if (wrapRight > window.innerWidth - margin) shift = wrapRight - (window.innerWidth - margin);
+        panel.style.right = `${shift}px`;
+        wrap.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        const active = panel.querySelector('.year-picker-opt.is-active') || opts[0];
+        if (active) {
+            panel.scrollTop = Math.max(0, active.offsetTop - panel.clientHeight / 2);
+            active.focus({ preventScroll: true });
+        }
+    };
+    const pick = (value) => {
+        close(true);
+        if (value === select.value) return;
+        select.value = value;
+        select.dispatchEvent(new Event('change'));
+    };
+
+    btn.addEventListener('click', () => (isOpen() ? close(false) : open()));
+    btn.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
+    });
+    panel.addEventListener('click', e => {
+        const opt = e.target.closest('.year-picker-opt');
+        if (opt) pick(opt.dataset.value);
+    });
+    panel.addEventListener('keydown', e => {
+        const i = opts.indexOf(document.activeElement);
+        const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key];
+        if (step && i >= 0) {
+            e.preventDefault();
+            const next = opts[Math.min(opts.length - 1, Math.max(0, i + step))];
+            next.focus();
+        } else if (e.key === 'Home' || e.key === 'End') {
+            e.preventDefault();
+            opts[e.key === 'Home' ? 0 : opts.length - 1].focus();
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            close(true);
+        } else if (e.key === 'Tab') {
+            close(false);
+        }
+    });
+    document.addEventListener('pointerdown', e => {
+        if (isOpen() && !wrap.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize', () => close(false));
+
+    syncYearPicker();
+}
+
+function syncYearPicker() {
+    const select = document.getElementById('year-select');
+    const wrap = select && select.closest('.year-picker');
+    if (!wrap) return;
+    wrap.querySelector('.year-picker-label').textContent = shortSeason(select.value);
+    wrap.querySelectorAll('.year-picker-opt').forEach(o => {
+        const on = o.dataset.value === select.value;
+        o.classList.toggle('is-active', on);
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
     });
 }
 
@@ -999,6 +1121,7 @@ function updateYearDisplay() {
     if (yearEl) {
         yearEl.textContent = currentYear.replace('_', '/');
     }
+    syncYearPicker();
 }
 
 // ============ DATA MANAGEMENT (FIREBASE + LOCALSTORAGE) ============
