@@ -3,6 +3,21 @@
 SAG Awards Scraper (legacy table format)
 """
 
+import re
+
+from . import person_and_film
+
+
+def _actor_and_film(node):
+    """
+    (actor, film) read from the text ("Name – Film as Character"), or None when the item is
+    not in that form. "Name / Character – Film" keeps only the name.
+    """
+    parsed = person_and_film(node)
+    if not parsed:
+        return None
+    name = re.split(r'\s+/\s+', parsed[0], maxsplit=1)[0]
+    return name, parsed[1]
 
 
 def scrape_sag_old_format(tables_or_soup, award_key):
@@ -96,13 +111,16 @@ def scrape_sag_old_format(tables_or_soup, award_key):
                                         }
                                         results[key].append(entry)
                             else:
-                                # For actors, get name from first <a> tag
+                                # For actors, read the text; the links are a fallback
                                 first_link = b.find('a')
-                                if first_link:
-                                    name = first_link.get_text().strip()
-                                    # Get film name first for deduplication
-                                    all_links = b.find_all('a')
-                                    film_name = all_links[1].get_text().strip() if len(all_links) >= 2 else ''
+                                parsed = _actor_and_film(p)
+                                if parsed or first_link:
+                                    if parsed:
+                                        name, film_name = parsed
+                                    else:
+                                        name = first_link.get_text().strip()
+                                        all_links = b.find_all('a')
+                                        film_name = all_links[1].get_text().strip() if len(all_links) >= 2 else ''
                                     entry_key = (name, film_name)
                                     
                                     if len(name) >= 2 and entry_key not in seen_entries.get(key, set()):
@@ -139,36 +157,22 @@ def scrape_sag_old_format(tables_or_soup, award_key):
                                     }
                                     results[key].append(entry)
                         else:
-                            # For actors, get from first <a> tag or text before dash if no link
+                            # For actors, read the text; the links are a fallback for items without a dash
                             first_link = li.find('a')
-                            if first_link:
+                            parsed = _actor_and_film(li)
+                            if parsed:
+                                name, film_name = parsed
+                            elif first_link:
                                 name = first_link.get_text().strip()
-                            else:
-                                # Fallback: extract name from text before "–" or "-"
-                                li_text = li.get_text().strip()
-                                if '–' in li_text:
-                                    name = li_text.split('–')[0].strip()
-                                elif ' - ' in li_text:  # spaced hyphen only: "Lee Byung-hun" must stay whole
-                                    name = li_text.split(' - ')[0].strip()
-                                else:
-                                    continue
-                                if len(name) < 2:
-                                    continue
-                            # Get film name - first try <i> tag (common in SAG pages), then 2nd <a> link
-                            film_name = ''
-                            i_tag = li.find('i')
-                            if i_tag:
-                                # Film name is in italic - extract first <a> inside <i> or text
-                                i_link = i_tag.find('a')
-                                if i_link:
-                                    film_name = i_link.get_text().strip()
-                                else:
-                                    film_name = i_tag.get_text().strip()
-                            else:
-                                # Fallback: use 2nd <a> link if no <i> tag
+                                # Film name: first <i> tag (common in SAG pages), then 2nd <a> link
+                                i_tag = li.find('i')
                                 all_links = li.find_all('a')
-                                if len(all_links) >= 2:
-                                    film_name = all_links[1].get_text().strip()
+                                if i_tag:
+                                    film_name = (i_tag.find('a') or i_tag).get_text().strip()
+                                else:
+                                    film_name = all_links[1].get_text().strip() if len(all_links) >= 2 else ''
+                            else:
+                                continue
                             entry_key = (name, film_name)
                             
                             if len(name) < 2 or entry_key in seen_entries.get(key, set()):
