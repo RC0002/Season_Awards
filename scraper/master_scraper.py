@@ -33,7 +33,7 @@ from scrapers.nyfcc import scrape_nyfcc
 from scrapers.spirit import scrape_spirit
 from scrapers.bifa import scrape_bifa
 from scrapers.annie import scrape_annie
-from data_quality import consolidate
+from data_quality import consolidate, lost_results
 
 
 def parse_nominees_from_cell(cell, category_type, award_name):
@@ -488,6 +488,32 @@ def get_tmdb_image(name, search_type='movie', years=()):
     return None, None
 
 
+def keep_previous_results(all_results, previous):
+    """
+    Put back, into the scraped {award: {category: rows}}, the results an earlier run collected and
+    this one did not find: the season is rebuilt from scratch at every run, so a page that does not
+    respond (or comes back empty) would otherwise erase them.
+
+    Only categories with no rows at all are filled; where the scrape found something, it wins.
+    Returns {award: number of rows kept}.
+    """
+    scraped = {}
+    for results in all_results.values():
+        for cat_id, entries in results.items():
+            scraped.setdefault(cat_id, []).extend(entries)
+
+    kept = {}
+    for (award, cat_id), rows in lost_results(previous, scraped).items():
+        # Copy the row with this award only: the others come from their own pages
+        rows = [{**{k: e[k] for k in ('name', 'film', 'role', 'genre') if k in e},
+                 'awards': {award: e['awards'][award]}} for e in rows]
+        all_results[award] = {**(all_results.get(award) or {}), cat_id: rows}
+        kept[award] = kept.get(award, 0) + len(rows)
+    for award, n in kept.items():
+        print(f"  ♻️ {award.upper()}: nothing found for {n} result(s) collected earlier — kept from the previous data")
+    return kept
+
+
 def merge_results(all_results):
     """Merge results from multiple awards into unified data"""
     merged = {
@@ -664,11 +690,13 @@ def scrape_year(year, awards=None):
             all_results[award_key] = result
         time.sleep(0.5)  # Be nice to Wikipedia
 
-    # Merge all results
+    # Merge all results (an award whose page failed keeps what is already on disk)
+    previous = load_year_data(year)
+    keep_previous_results(all_results, previous)
     merged = merge_results(all_results)
     
     # Enrich with TMDB
-    merged = enrich_with_tmdb(merged, year, load_year_data(year))
+    merged = enrich_with_tmdb(merged, year, previous)
 
     # Print summary
     print(f"\n  Summary for {year-1}/{year}:")

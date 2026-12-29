@@ -30,7 +30,7 @@ from threading import Lock
 sys.stdout.reconfigure(encoding='utf-8')
 
 # Import functions from existing modules
-from master_scraper import save_year_data, CEREMONY_MAP
+from master_scraper import save_year_data, load_year_data, CEREMONY_MAP
 from scrapers import current_season_year
 # firebase_upload is imported lazily, where an upload happens: importing it needs the service
 # account, and --local-only (CI) runs without one.
@@ -748,11 +748,14 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
                 report.logs[award_key].print_report()
     
     # ==== MERGE RESULTS ====
-    from master_scraper import merge_results, enrich_with_tmdb, load_year_data
+    from master_scraper import merge_results, enrich_with_tmdb, keep_previous_results
     
     print(f"\n{'─'*60}")
     print(f"  🔄 Merging results from {len(all_results)} awards...")
     
+    # An award whose page failed or came back empty keeps the results already on disk
+    previous = load_year_data(year)
+    kept = keep_previous_results(all_results, previous)
     merged = merge_results(all_results)
     
     # Print merge summary
@@ -761,10 +764,14 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
     
     # ==== ENRICH WITH TMDB ====
     print(f"\n  🎞️ Fetching TMDB images...")
-    merged = enrich_with_tmdb(merged, year, load_year_data(year))
+    merged = enrich_with_tmdb(merged, year, previous)
     
     # ==== PRINT FINAL REPORT ====
     report.print_final_report()
+    if kept:
+        print(f"\n  ♻️ KEPT FROM THE PREVIOUS DATA (not found in this run):")
+        for award_key, n in kept.items():
+            print(f"     • {award_key.upper()}: {n} result(s)")
     
     return merged
 
@@ -871,14 +878,20 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     print(f"  🕐 Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
     # Step 1: Scrape each year, then check data quality before anything is uploaded
-    from data_quality import find_issues
+    from data_quality import find_issues, find_missing_awards
     from scrapers import UNKNOWN_GENDER
     blocked = []
     for year in years:
         UNKNOWN_GENDER.clear()
+        previous = load_year_data(year)
         data = scrape_year_enhanced(year, parallel=parallel)
-        save_year_data(year, data)
-        issues = find_issues(data)
+        missing = find_missing_awards(previous, data)
+        if missing:
+            # Saving would erase the results and also the baseline that lets the next run notice
+            print(f"\n  ⚠️  data_{year-1}_{year}.json NOT overwritten: results already collected are missing")
+        else:
+            save_year_data(year, data)
+        issues = missing + find_issues(data)
         # Gender-neutral categories: an unresolved gender may have put an actress in best-actor
         issues += [f'best-actor: gender of {name!r} unknown (TMDB unreachable?) — '
                    f'add it to KNOWN_GENDER in scraper/scrapers/__init__.py'

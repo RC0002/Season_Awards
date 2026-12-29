@@ -232,6 +232,36 @@ def consolidate(data):
     return data, notes
 
 
+def lost_results(previous, data):
+    """
+    Results in `previous` that disappeared from `data`: {(award, category): [previous rows]}.
+
+    A category counts as lost when the award had rows there and now has none (a page that did not
+    respond, or a section the parser no longer recognizes). A performer now listed for the same
+    award in the other acting category was moved (gender correction), not lost.
+    """
+    now = defaultdict(set)   # (award, category) -> people / films listed now
+    for cat in CATEGORIES:
+        for e in data.get(cat) or []:
+            for award in e.get('awards', {}):
+                now[award, cat].add(norm_name(e['name']))
+
+    lost = defaultdict(list)
+    for cat in CATEGORIES:
+        other = {'best-actor': 'best-actress', 'best-actress': 'best-actor'}.get(cat)
+        for e in (previous or {}).get(cat) or []:
+            for award in e.get('awards', {}):
+                if not now.get((award, cat)) and norm_name(e['name']) not in now.get((award, other), ()):
+                    lost[award, cat].append(e)
+    return dict(lost)
+
+
+def find_missing_awards(previous, data):
+    """Awards (or whole categories of an award) that were in the previous season data and are gone."""
+    return [f'{cat}: {award} had {len(rows)} result(s) in the previous data, now none'
+            for (award, cat), rows in sorted(lost_results(previous, data).items())]
+
+
 def find_issues(data):
     """Problems that should block an automatic upload. Returns a list of strings (empty = OK)."""
     issues = []
