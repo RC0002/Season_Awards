@@ -388,7 +388,7 @@
       "awards": {
         "gg": "X",
         "oscar": "Y",
-        "dga": "Y",
+        "dga": "X",
         "critics": "Y",
         "bafta": "X"
       },
@@ -402,7 +402,7 @@
       "awards": {
         "bafta": "Y",
         "oscar": "X",
-        "dga": "X",
+        "dga": "Y",
         "lafca": "X",
         "spirit": "Y",
         "gg": "Y"
@@ -435,7 +435,6 @@
       "awards": {
         "bafta": "X",
         "oscar": "X",
-        "dga": "X",
         "bifa": "Y"
       },
       "profilePath": "/jJSZVEOIyZnT70lUILjS9YVv0pb.jpg",
@@ -530,6 +529,13 @@
       "film": "Before Night Falls",
       "profilePath": "/pg4vhqMaVNlXtor4kHGPc8P68Zb.jpg",
       "tmdbId": 7482
+    },
+    {
+      "name": "Cameron Crowe",
+      "film": "Almost Famous",
+      "awards": {
+        "dga": "X"
+      }
     }
   ],
   "best-actor": [
