@@ -6,8 +6,8 @@
         "critics": "X",
         "afi": "Y",
         "nbr": "Y",
-        "nyfcc": "Y",
         "lafca": "X",
+        "nyfcc": "Y",
         "astra": "X"
       },
       "posterPath": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
@@ -200,20 +200,20 @@
       "posterPath": "/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg"
     },
     {
-      "name": "I See Buildings Fall like Lightning",
-      "awards": {
-        "bifa": "Y"
-      },
-      "posterPath": "/qoHvMUCuSwdtSZZQpLrZebjVXHg.jpg",
-      "tmdbId": 1455247
-    },
-    {
       "name": "Woman Unknown",
       "awards": {
         "venice": "Y"
       },
       "posterPath": "/ly8Zf4McOMane0caBwnmuft6TTM.jpg",
       "tmdbId": 1511780
+    },
+    {
+      "name": "I See Buildings Fall like Lightning",
+      "awards": {
+        "bifa": "Y"
+      },
+      "posterPath": "/qoHvMUCuSwdtSZZQpLrZebjVXHg.jpg",
+      "tmdbId": 1455247
     },
     {
       "name": "The Debut",
@@ -349,6 +349,15 @@
       "tmdbId": 1827119
     },
     {
+      "name": "Ilya Khrzhanovsky",
+      "film": "DAU",
+      "awards": {
+        "venice": "Y"
+      },
+      "profilePath": "/93NDSHiogQ03SN6Z57e73Q8qCiy.jpg",
+      "tmdbId": 107821
+    },
+    {
       "name": "Paweł Pawlikowski",
       "awards": {
         "cannes": "Y"
@@ -383,15 +392,6 @@
       },
       "profilePath": "/3t7kB3miBr9bvGIs1948MLDpUQM.jpg",
       "tmdbId": 229604
-    },
-    {
-      "name": "Ilya Khrzhanovsky",
-      "film": "DAU",
-      "awards": {
-        "venice": "Y"
-      },
-      "profilePath": "/93NDSHiogQ03SN6Z57e73Q8qCiy.jpg",
-      "tmdbId": 107821
     },
     {
       "name": "Olivia Wilde",
@@ -550,9 +550,9 @@
         "gg": "X",
         "critics": "X",
         "nbr": "Y",
+        "venice": "Y",
         "gotham": "Y",
-        "astra": "X",
-        "venice": "Y"
+        "astra": "X"
       },
       "profilePath": "/7GoOdGNc4ra1L0F5nJTkmIB37iu.jpg",
       "tmdbId": 6949
@@ -878,6 +878,7 @@
     },
     {
       "name": "Jaafar Jackson",
+      "role": "Leading",
       "awards": {
         "astra": "X"
       },
@@ -887,6 +888,7 @@
     },
     {
       "name": "Brad Pitt",
+      "role": "Leading",
       "awards": {
         "astra": "X"
       },
@@ -895,6 +897,7 @@
     },
     {
       "name": "Colman Domingo",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -903,6 +906,7 @@
     },
     {
       "name": "Steve Buscemi",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -912,6 +916,7 @@
     },
     {
       "name": "James Ortiz",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -920,6 +925,7 @@
     },
     {
       "name": "Alexander Skarsgård",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -1020,8 +1026,8 @@
       "awards": {
         "gg": "X",
         "critics": "X",
-        "nyfcc": "Y",
         "lafca": "Y",
+        "nyfcc": "Y",
         "gotham": "X"
       },
       "profilePath": "/ev2tT7ZbReE06rZy7SX0Mv8evZ7.jpg",
@@ -1033,8 +1039,8 @@
       "role": "Supporting",
       "awards": {
         "critics": "X",
-        "nyfcc": "Y",
         "lafca": "Y",
+        "nyfcc": "Y",
         "spirit": "X"
       },
       "profilePath": "/tG5XragN8l5Npg6viwEmvVKwt2r.jpg",
@@ -1253,6 +1259,7 @@
     },
     {
       "name": "Sandra Hüller",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -1272,6 +1279,7 @@
     },
     {
       "name": "Olivia Colman",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -1291,6 +1299,7 @@
     },
     {
       "name": "Penélope Cruz",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -1330,6 +1339,7 @@
     },
     {
       "name": "Ruth Madeley",
+      "role": "Leading",
       "awards": {
         "astra": "X"
       },
@@ -1339,6 +1349,7 @@
     },
     {
       "name": "Rachel McAdams",
+      "role": "Leading",
       "awards": {
         "astra": "X"
       },
@@ -1348,6 +1359,7 @@
     },
     {
       "name": "Keke Palmer",
+      "role": "Leading",
       "awards": {
         "astra": "X"
       },
@@ -1357,6 +1369,7 @@
     },
     {
       "name": "Gemma Chan",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -1366,6 +1379,7 @@
     },
     {
       "name": "Elizabeth Debicki",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
@@ -1374,6 +1388,7 @@
     },
     {
       "name": "AnnaSophia Robb",
+      "role": "Supporting",
       "awards": {
         "astra": "X"
       },
