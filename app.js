@@ -14,6 +14,7 @@ let db = null;
 let firebaseReady = false;
 let isStatsPageActive = false;
 let isPredictionsPageActive = false;
+let isTimelinePageActive = false;
 
 try {
     if (typeof firebase !== 'undefined' && typeof firebaseConfig !== 'undefined') {
@@ -466,6 +467,17 @@ function setupNavigation() {
     });
     navLinks.appendChild(statsLink);
 
+    // Timeline: the most awarded of every season
+    const timelineLink = document.createElement('a');
+    timelineLink.href = '#';
+    timelineLink.className = 'nav-link nav-link-timeline';
+    timelineLink.textContent = 'Timeline';
+    timelineLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openTimelinePage();
+    });
+    navLinks.appendChild(timelineLink);
+
     // Add Predictions link
     const predictionsLink = document.createElement('a');
     predictionsLink.href = '#';
@@ -481,13 +493,14 @@ function setupNavigation() {
 // ============ PAGES & URL ROUTING ============
 // The page and the season live in the hash (#/actress/2024-2025): a refresh stays on the same
 // page, a link can be shared, and the browser's back / forward buttons work.
-const ROUTE_PAGES = ['home', 'statistics', 'predictions'];
+const ROUTE_PAGES = ['home', 'statistics', 'predictions', 'timeline'];
 let routeTimer = null;
 let applyingRoute = false;
 
 function openHomePage() {
     if (isStatsPageActive) hideStatisticsPage();
     if (isPredictionsPageActive) hidePredictionsPage();
+    if (isTimelinePageActive) hideTimelinePage();
     if (isHomePage) return;
     isHomePage = true;
     const overlay = document.getElementById('home-overlay');
@@ -500,18 +513,21 @@ function openHomePage() {
 function openCategoryPage(index) {
     if (isStatsPageActive) hideStatisticsPage();
     if (isPredictionsPageActive) hidePredictionsPage();
+    if (isTimelinePageActive) hideTimelinePage();
     leaveHomePage();
     goToCategory(index);
 }
 
 function openStatisticsPage() {
     if (isPredictionsPageActive) hidePredictionsPage();
+    if (isTimelinePageActive) hideTimelinePage();
     document.querySelector('.main-content').style.display = 'none';
     return showStatisticsPage();
 }
 
 function openPredictionsPage() {
     if (isStatsPageActive) hideStatisticsPage();
+    if (isTimelinePageActive) hideTimelinePage();
     document.querySelector('.main-content').style.display = 'none';
     return showPredictionsPage();
 }
@@ -530,6 +546,7 @@ function routeFromState() {
     let page = 'home';
     if (isStatsPageActive) page = 'statistics';
     else if (isPredictionsPageActive) page = 'predictions';
+    else if (isTimelinePageActive) page = 'timeline';
     else if (!isHomePage) page = categorySlug(currentCategoryIndex);
     return `#/${page}/${currentYear.replace('_', '-')}`;
 }
@@ -568,6 +585,7 @@ async function applyRoute(route) {
         }
         if (route.page === 'statistics') await openStatisticsPage();
         else if (route.page === 'predictions') await openPredictionsPage();
+        else if (route.page === 'timeline') await openTimelinePage();
         else if (route.page === 'home') openHomePage();
         else openCategoryPage(route.categoryIndex);
         updateYearDisplay();
@@ -1271,6 +1289,18 @@ async function fetchMissingImages() {
         const entries = data[cat.id] || [];
 
         for (const entry of entries) {
+            // A duo row ("Phil Lord and Christopher Miller") gets one photo per member
+            if (cat.isPerson && entry.name && splitPersonNames(entry.name).length > 1) {
+                if (!Array.isArray(entry.profilePaths)) {
+                    const paths = await duoProfilePaths(entry, cat.id);
+                    if (paths.some(Boolean)) {
+                        entry.profilePaths = paths;
+                        needsSave = true;
+                    }
+                }
+                continue;
+            }
+
             const needsImage = cat.isPerson
                 ? !entry.profilePath
                 : !entry.posterPath;
@@ -1547,8 +1577,19 @@ function createTableRow(entry, categoryId, index, isPerson) {
     const nameCell = document.createElement('td');
     nameCell.className = isPerson ? 'name-cell person-cell' : 'name-cell';
 
+    // TMDB paths only: they go into src attributes
+    const duoPaths = isPerson && Array.isArray(entry.profilePaths)
+        ? entry.profilePaths.filter(p => typeof p === 'string' && /^\/[\w.-]+$/.test(p))
+        : [];
+    const isDuoPhoto = duoPaths.length > 1;
+
     let imageHTML = '';
-    if (isPerson && entry.profilePath) {
+    if (isDuoPhoto) {
+        imageHTML = `<span class="person-photo-duo">${duoPaths.map(p =>
+            `<img src="${CONFIG.TMDB_IMAGE_BASE}w185${p}" alt="">`).join('')}</span>`;
+    } else if (isPerson && duoPaths.length === 1 && !entry.profilePath) {
+        imageHTML = `<img class="person-photo-bg" src="${CONFIG.TMDB_IMAGE_BASE}w185${duoPaths[0]}" alt="">`;
+    } else if (isPerson && entry.profilePath) {
         imageHTML = `<img class="person-photo-bg" src="${CONFIG.TMDB_IMAGE_BASE}w185${entry.profilePath}" alt="">`;
     } else if (!isPerson && entry.posterPath) {
         imageHTML = `<img class="poster-bg" src="${CONFIG.TMDB_IMAGE_BASE}w185${entry.posterPath}" alt="">`;
@@ -1578,19 +1619,23 @@ function createTableRow(entry, categoryId, index, isPerson) {
     }
 
     // Mobile Poster Injection
-    const mobilePosterUrl = isPerson && entry.profilePath
-        ? `${CONFIG.TMDB_IMAGE_BASE}w185${entry.profilePath}`
+    const personPhoto = entry.profilePath || duoPaths[0];
+    const mobilePosterUrl = isPerson && personPhoto
+        ? `${CONFIG.TMDB_IMAGE_BASE}w185${personPhoto}`
         : (!isPerson && entry.posterPath ? `${CONFIG.TMDB_IMAGE_BASE}w185${entry.posterPath}` : '');
 
-    const mobilePosterHtml = mobilePosterUrl
-        ? `<div class="mobile-poster-wrapper"><img src="${mobilePosterUrl}" class="mobile-poster-img" loading="lazy"></div>`
-        : `<div class="mobile-poster-wrapper img-missing"></div>`;
+    const mobilePosterHtml = isDuoPhoto
+        ? `<div class="mobile-poster-wrapper duo">${duoPaths.map(p =>
+            `<img src="${CONFIG.TMDB_IMAGE_BASE}w185${p}" class="mobile-poster-img" loading="lazy">`).join('')}</div>`
+        : mobilePosterUrl
+            ? `<div class="mobile-poster-wrapper"><img src="${mobilePosterUrl}" class="mobile-poster-img" loading="lazy"></div>`
+            : `<div class="mobile-poster-wrapper img-missing"></div>`;
 
     nameCell.innerHTML = `
-        <div class="name-cell-content">
+        <div class="name-cell-content${isDuoPhoto ? ' has-duo' : ''}">
             ${mobilePosterHtml} 
             <div class="name-text-wrapper">
-                <span class="entry-name">${escapeHtml(entry.name)}</span>
+                <span class="entry-name"${isDuoPhoto ? ` title="${escapeHtml(entry.name)}"` : ''}>${escapeHtml(entry.name)}</span>
                 ${filmSubtitle}
                 ${mobileBadges}
             </div>
@@ -2058,13 +2103,13 @@ function splitPersonNames(name) {
 }
 
 // Credits of the film the row is nominated for: the surest way to tell two namesakes apart
-async function nominatedFilmCredits(entry) {
+async function nominatedFilmCredits(entry, season = currentYear, seasonData = data) {
     if (!entry.film) return null;
     try {
-        const row = ((data && data['best-film']) || []).find(f => f && nameKey(f.name) === nameKey(entry.film));
+        const row = ((seasonData && seasonData['best-film']) || []).find(f => f && nameKey(f.name) === nameKey(entry.film));
         let id = row && row.tmdbId;
         if (!id) {
-            const seasonYear = parseInt(currentYear) || 0;
+            const seasonYear = parseInt(season) || 0;
             const search = await CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/search/movie?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.film)}`);
             const hit = (search.results || []).find(m => Math.abs(parseInt((m.release_date || '0').substring(0, 4)) - seasonYear) <= 1);
             id = hit && hit.id;
@@ -2077,22 +2122,44 @@ async function nominatedFilmCredits(entry) {
 
 // TMDB id for one name: from the nominated film's credits when it is there, else from the search
 // (someone from the right department first). `taken` keeps two members off the same profile.
-async function findTmdbPersonId(name, filmCredits, isDirector, taken) {
+async function findTmdbPerson(name, filmCredits, isDirector, taken) {
     if (filmCredits) {
         const pool = (isDirector ? (filmCredits.crew || []).filter(c => c.job === 'Director') : (filmCredits.cast || []))
             .filter(p => !taken.has(p.id));
         const exact = pool.find(p => nameKey(p.name) === nameKey(name));
-        if (exact) return exact.id;
+        if (exact) return exact;
         // "Chris Miller" credited as "Christopher Miller": the surname alone, only when it is unambiguous
         const surname = nameKey(name.split(/\s+/).pop());
         const bySurname = pool.filter(p => nameKey((p.name || '').split(/\s+/).pop()) === surname);
-        if (bySurname.length === 1) return bySurname[0].id;
+        if (bySurname.length === 1) return bySurname[0];
     }
     const search = await CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/search/person?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(name)}`);
     const results = (search.results || []).filter(r => !taken.has(r.id));
     const dept = isDirector ? 'Directing' : 'Acting';
-    const best = results.find(r => r.known_for_department === dept) || results[0];
-    return best ? best.id : null;
+    return results.find(r => r.known_for_department === dept) || results[0] || null;
+}
+
+async function findTmdbPersonId(name, filmCredits, isDirector, taken) {
+    const person = await findTmdbPerson(name, filmCredits, isDirector, taken);
+    return person ? person.id : null;
+}
+
+// One photo per member of a duo row, in the row's order (null where TMDB has none)
+async function duoProfilePaths(entry, categoryId, season = currentYear, seasonData = data) {
+    const credits = await nominatedFilmCredits(entry, season, seasonData);
+    const taken = new Set();
+    const paths = [];
+    for (const name of splitPersonNames(entry.name)) {
+        let person = null;
+        try {
+            person = await findTmdbPerson(name, credits, categoryId === 'best-director', taken);
+        } catch (err) {
+            console.warn('Photo lookup failed for:', name);
+        }
+        if (person) taken.add(person.id);
+        paths.push(person && person.profile_path ? person.profile_path : null);
+    }
+    return paths;
 }
 
 function fetchTmdbPerson(id) {
@@ -2391,6 +2458,202 @@ function renderDuoDetails(people, entry, categoryId) {
     `);
 
     wireReadMore(content);
+}
+
+// ============ TIMELINE PAGE ============
+// Season by season, newest first: the film, director, actor and actress with the most wins
+// (a win counts every award with 'Y', the Oscar included). Ties on wins go to the Oscar winner,
+// then to the most nominations; the others with the same wins are listed under the card.
+const TIMELINE_CATEGORIES = ['best-film', 'best-director', 'best-actor', 'best-actress'];
+
+function seasonChampions(allYearsData) {
+    return Object.keys(allYearsData)
+        .filter(isKnownSeason)
+        .sort()
+        .reverse()
+        .map(season => {
+            const seasonData = allYearsData[season] || {};
+            const picks = {};
+            TIMELINE_CATEGORIES.forEach(catId => {
+                const rows = (seasonData[catId] || [])
+                    .filter(e => e && e.name)
+                    .map(e => {
+                        const values = Object.values(e.awards || {});
+                        return {
+                            entry: e,
+                            wins: values.filter(v => v === 'Y').length,
+                            noms: values.filter(v => v === 'Y' || v === 'X').length,   // a win is also a nomination
+                            oscar: (e.awards || {}).oscar === 'Y'
+                        };
+                    })
+                    .filter(r => r.wins > 0)
+                    .sort((a, b) => b.wins - a.wins || b.oscar - a.oscar || b.noms - a.noms);
+                if (rows.length) {
+                    picks[catId] = { ...rows[0], tied: rows.slice(1).filter(r => r.wins === rows[0].wins).map(r => r.entry.name) };
+                }
+            });
+            return { season, seasonData, picks };
+        })
+        .filter(s => Object.keys(s.picks).length > 0);
+}
+
+function openTimelinePage() {
+    if (isStatsPageActive) hideStatisticsPage();
+    if (isPredictionsPageActive) hidePredictionsPage();
+    document.querySelector('.main-content').style.display = 'none';
+    return showTimelinePage();
+}
+
+async function showTimelinePage() {
+    isTimelinePageActive = true;
+    syncUrl();
+
+    const mainContent = document.querySelector('.main-content');
+    const swipeIndicators = document.getElementById('swipe-indicators');
+
+    let container = document.getElementById('timeline-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'timeline-container';
+        container.className = 'stats-container timeline-page';
+        mainContent.parentNode.insertBefore(container, mainContent.nextSibling);
+    }
+
+    mainContent.style.display = 'none';
+    swipeIndicators.style.display = 'none';
+    container.style.display = 'block';
+    container.innerHTML = `
+        <div class="spinner-overlay">
+            <div class="spinner"></div>
+        </div>
+    `;
+
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    document.querySelector('.nav-link-timeline')?.classList.add('active');
+
+    try {
+        const allYearsData = await loadAllYearsData();
+        if (!isTimelinePageActive) return;
+        renderTimelinePage(seasonChampions(allYearsData), container);
+    } catch (err) {
+        console.error('Error loading timeline:', err);
+        container.innerHTML = `
+            <div class="stats-loading">
+                <span style="color: #ff6b6b;">Error loading the timeline.</span>
+            </div>
+        `;
+    }
+}
+
+function hideTimelinePage() {
+    isTimelinePageActive = false;
+    const container = document.getElementById('timeline-container');
+    if (container) container.style.display = 'none';
+    document.querySelector('.main-content').style.display = 'flex';
+    document.getElementById('swipe-indicators').style.display = 'flex';
+    updateNavigation();
+    document.querySelector('.nav-link-timeline')?.classList.remove('active');
+}
+
+// TMDB paths only: they go into src attributes
+function isTmdbPath(p) {
+    return typeof p === 'string' && /^\/[\w.-]+$/.test(p);
+}
+
+function timelineInitials(name) {
+    return escapeHtml((name || '').split(/\s+/).filter(w => /^\p{L}/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase());
+}
+
+function renderTimelinePage(seasons, container) {
+    const catLabel = id => (CONFIG.CATEGORIES.find(c => c.id === id) || {}).title.replace(/^Best\s+/, '');
+    const duoQueue = [];
+
+    const card = (season, seasonData, catId, pick) => {
+        if (!pick) {
+            return `<div class="tl-card tl-card-empty"><span class="tl-cat">${escapeHtml(catLabel(catId))}</span><span class="tl-none">No winner yet</span></div>`;
+        }
+        const e = pick.entry;
+        const isPerson = catId !== 'best-film';
+        const duo = isPerson && splitPersonNames(e.name).length > 1;
+        const duoPaths = Array.isArray(e.profilePaths) ? e.profilePaths.filter(isTmdbPath) : [];
+        const single = isPerson ? (isTmdbPath(e.profilePath) ? e.profilePath : '') : (isTmdbPath(e.posterPath) ? e.posterPath : '');
+
+        let media;
+        if (duoPaths.length > 1) {
+            media = `<div class="tl-media duo">${duoPaths.map(p => `<img src="${CONFIG.TMDB_IMAGE_BASE}w185${p}" alt="" loading="lazy">`).join('')}</div>`;
+        } else if (duo) {
+            // Photos of both members are looked up after the page is drawn
+            const id = `tl-duo-${duoQueue.length}`;
+            duoQueue.push({ id, entry: e, catId, season, seasonData });
+            media = `<div class="tl-media duo" id="${id}"><span class="tl-initials">${timelineInitials(e.name)}</span></div>`;
+        } else if (single) {
+            media = `<div class="tl-media"><img src="${CONFIG.TMDB_IMAGE_BASE}w185${single}" alt="" loading="lazy"></div>`;
+        } else {
+            media = `<div class="tl-media"><span class="tl-initials">${timelineInitials(e.name)}</span></div>`;
+        }
+
+        const tied = pick.tied.length
+            ? `<span class="tl-tied" title="Same number of wins: ${escapeHtml(pick.tied.join(', '))}">Tied: ${escapeHtml(pick.tied.slice(0, 2).join(', '))}${pick.tied.length > 2 ? ` +${pick.tied.length - 2}` : ''}</span>`
+            : '';
+
+        return `
+            <article class="tl-card${pick.oscar ? ' is-oscar' : ''}">
+                ${media}
+                <div class="tl-info">
+                    <span class="tl-cat">${escapeHtml(catLabel(catId))}${pick.oscar ? '<span class="tl-oscar">Oscar</span>' : ''}</span>
+                    <span class="tl-name" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</span>
+                    ${isPerson && e.film ? `<span class="tl-film">${escapeHtml(e.film)}</span>` : ''}
+                    <span class="tl-count"><b>${pick.wins}</b> ${pick.wins === 1 ? 'win' : 'wins'} · ${pick.noms} ${pick.noms === 1 ? 'nom.' : 'noms.'}</span>
+                    ${tied}
+                </div>
+            </article>
+        `;
+    };
+
+    const ongoing = getSeasonEndYear();
+    const rows = seasons.map(({ season, seasonData, picks }) => {
+        const [start, end] = season.split('_');
+        const isOngoing = Number(end) === ongoing;
+        return `
+            <section class="tl-season${isOngoing ? ' is-ongoing' : ''}">
+                <div class="tl-year">
+                    <span class="tl-dot"></span>
+                    <span class="tl-year-main">${start}</span>
+                    <span class="tl-year-sub">/${end.slice(-2)}</span>
+                    ${isOngoing ? '<span class="tl-live">In progress</span>' : ''}
+                </div>
+                <div class="tl-cards">
+                    ${TIMELINE_CATEGORIES.map(catId => card(season, seasonData, catId, picks[catId])).join('')}
+                </div>
+            </section>
+        `;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="stats-header">
+            <h1 class="stats-title">Season by Season</h1>
+            <p class="stats-subtitle">The most awarded film, director, actor and actress of every season</p>
+        </div>
+        <div class="tl-list">${rows || '<p class="pred-empty">No seasons loaded.</p>'}</div>
+    `;
+
+    fillTimelineDuos(duoQueue);
+}
+
+async function fillTimelineDuos(queue) {
+    for (const item of queue) {
+        if (!isTimelinePageActive) return;
+        let paths = [];
+        try {
+            paths = (await duoProfilePaths(item.entry, item.catId, item.season, item.seasonData)).filter(isTmdbPath);
+        } catch (err) {
+            continue;
+        }
+        const el = document.getElementById(item.id);
+        if (!el || paths.length === 0) continue;
+        el.classList.toggle('duo', paths.length > 1);
+        el.innerHTML = paths.map(p => `<img src="${CONFIG.TMDB_IMAGE_BASE}w185${p}" alt="" loading="lazy">`).join('');
+    }
 }
 
 // ============ STATISTICS PAGE ============

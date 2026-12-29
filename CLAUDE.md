@@ -55,7 +55,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - `scraper/data_quality.py` is the safety net: `consolidate()` (called by `merge_results`) cleans titles and merges rows split by title variants / missing film (never two different films, never conflicting outcomes); `find_issues()` runs before upload and blocks seasons with problems
 - Parsers: read list items with `own_text(li)` (winner `<li>` often nests the other nominees) and split "Name – Film" only on en/em dash or a spaced hyphen (bare hyphens are part of names/titles: "Lee Byung-hun", "Spider-Man")
 - Person lines are read from text ("Name – *Film* as Character" via `scrapers.person_and_film`), not from the first/second link: unlinked names and duos ("Joel Coen and Ethan Coen") broke the link-based reading
-- `data_quality.norm_name` treats "&"/"and", "Joel & Ethan Coen"/"Joel Coen and Ethan Coen", "Joon-ho"/"Joon Ho" and "Jr."/", Jr." as the same person, so such variants are merged instead of splitting a person's awards across rows
+- `data_quality.norm_name` treats "&"/"and", "Joel & Ethan Coen"/"Joel Coen and Ethan Coen", "Joon-ho"/"Joon Ho", "Jr."/", Jr." and a duo in either order ("Calvo and Ambrossi"/"Ambrossi and Calvo") as the same person, so such variants are merged instead of splitting a person's awards across rows
 - Venice is the only award scraped from Italian Wikipedia: winners and films take the English article title, read from the Italian article page's language links (not the API, which throttles); redirects and different-word-count names are rejected
 - `--force` re-uploads only the requested seasons (it no longer uploads the whole history)
 - Each award's scraper lives only in `scraper/scrapers/<award>.py` (no duplicates in master_scraper.py)
@@ -66,8 +66,9 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 
 ### Frontend
 - Pure vanilla JS — no frameworks, no build tools
-- SPA routing handled in `app.js`: page and season live in the hash (`#/actress/2024-2025`, `#/predictions/2025-2026`); `syncUrl()` writes it, `applyRoute()` reads it on load and on back/forward. Page switches go through `openHomePage` / `openCategoryPage` / `openStatisticsPage` / `openPredictionsPage`
+- SPA routing handled in `app.js`: page and season live in the hash (`#/actress/2024-2025`, `#/predictions/2025-2026`); `syncUrl()` writes it, `applyRoute()` reads it on load and on back/forward. Page switches go through `openHomePage` / `openCategoryPage` / `openStatisticsPage` / `openPredictionsPage` / `openTimelinePage` (each hides the other pages; a new page must be added to all of them, to `ROUTE_PAGES`, `routeFromState` and `applyRoute`)
 - Premium "Netflix-style" UI with poster marquees
+- Timeline page (`#/timeline`, `seasonChampions`): per season the film / director / actor / actress with the most wins (every 'Y', Oscar included; ties go to the Oscar winner, then most nominations). Duo rows ("Phil Lord and Christopher Miller") show one photo per member, looked up on TMDB by `duoProfilePaths`
 - Predictions: score = Σ historical P(Oscar win | precursor win / nomination) per category, excluding the predicted season
 - The race chart (`renderRaceTimeline`) re-runs the prediction after each precursor in `PRECURSOR_CALENDAR` order (a typical calendar, not real dates); its three series colours are validated all-pairs
 - The track record chart (`backtestPredictions`) re-predicts every past season the same way; acting hits are per Leading/Supporting race, or top-2 in the category when both winners carry the same role label

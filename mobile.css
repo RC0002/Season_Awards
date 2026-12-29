@@ -148,8 +148,24 @@
 
     /* Hide right-side poster/photo background on mobile (since we have the left one now) */
     .poster-bg,
-    .person-photo-bg {
+    .person-photo-bg,
+    .person-photo-duo {
         display: none !important;
+    }
+
+    .has-duo .name-text-wrapper {
+        padding-right: 0;
+    }
+
+    /* Duo row: the poster frame split between the two photos */
+    .mobile-poster-wrapper.duo {
+        display: flex !important;
+        gap: 1px;
+    }
+
+    .mobile-poster-wrapper.duo .mobile-poster-img {
+        width: 50%;
+        min-width: 0;
     }
 
     /* Swipe indicators on mobile */
