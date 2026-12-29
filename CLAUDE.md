@@ -38,7 +38,7 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 │   ├── scrapers/               # Per-award scraper modules; __init__.py = CEREMONY_MAP, URL_TEMPLATES, season logic
 │   ├── tests/                  # pytest suite (offline, fixtures in tests/fixtures)
 ├── ScraperWPF.cs           # C# WPF desktop launcher (build with build_wpf.bat; .exe is gitignored)
-├── .github/workflows/      # deploy.yml (GitHub Pages on push to main). Scraping is run by hand, never from CI
+├── .github/workflows/      # tests.yml (pytest, on pull requests), deploy.yml (GitHub Pages on push to main, only if tests.yml passes). Scraping is run by hand, never from CI
 ```
 
 ## Key Conventions
