@@ -105,6 +105,7 @@ def scrape_astra_logic(soup):
                 
                 if not cat_found:
                     continue
+                role = 'Supporting' if 'supporting' in cat_header else 'Leading'
                 
                 # 2. Extract Nominees using UL/LI if available
                 nominees_raw = []
@@ -217,7 +218,7 @@ def scrape_astra_logic(soup):
                             seen_key = 'actress'
 
                         if person_name:
-                             entry = {'name': person_name, 'awards': {'astra': award_val}}
+                             entry = {'name': person_name, 'role': role, 'awards': {'astra': award_val}}
                              if film_name: entry['film'] = film_name
                              results[target_cat].append(entry)
 

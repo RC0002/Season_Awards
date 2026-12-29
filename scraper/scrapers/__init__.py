@@ -5,6 +5,7 @@ Shared utilities and configuration for award scrapers.
 This package is the single source of truth for CEREMONY_MAP and URL_TEMPLATES.
 """
 
+import json
 import os
 import re
 import time
@@ -114,27 +115,110 @@ def ordinal(n):
 HTTP_HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
 
 
-def fetch_page(url, retries=2, timeout=30):
-    """Fetch and parse a webpage (retries on network errors, returns None on failure)"""
+# Pages that could not be read during this run although they may exist: {url: reason}.
+# A page that is simply not there yet (404, or a redirect to the generic article) is not listed.
+FETCH_FAILURES = {}
+
+_RETRY_STATUS = {429, 500, 502, 503, 504}
+_MAX_RETRY_WAIT = 30
+
+
+def _retry_wait(response, attempt):
+    """Seconds before the next attempt: Retry-After when the server sends one, else a backoff."""
+    try:
+        wait = int(response.headers.get('Retry-After', ''))
+    except (AttributeError, TypeError, ValueError):
+        wait = 2 * (attempt + 1)
+    return min(max(wait, 1), _MAX_RETRY_WAIT)
+
+
+def _get_page(url, retries, timeout):
+    """(soup, None), (None, None) when the page does not exist, or (None, reason) when it could not be read"""
+    reason = None
     for attempt in range(retries + 1):
+        response = None
         try:
             response = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
+            if response.status_code == 200:
+                soup = BeautifulSoup(response.text, 'html.parser')
+                # Every article has this element: without it this is an error page or a cut-off reply
+                if soup.find(class_='mw-parser-output'):
+                    return soup, None
+                reason = 'not a Wikipedia article (error page?)'
+            elif response.status_code in (404, 410):
+                print(f"    Error: HTTP {response.status_code}")
+                return None, None
+            else:
+                reason = f'HTTP {response.status_code}'
+                if response.status_code not in _RETRY_STATUS:
+                    print(f"    Error: {reason}")
+                    return None, reason
         except requests.RequestException as e:
-            print(f"    Error: {e}")
-            if attempt < retries:
-                time.sleep(2 * (attempt + 1))
-                continue
+            reason = f'{type(e).__name__}'
+        print(f"    Error: {reason} (attempt {attempt + 1} of {retries + 1})")
+        if attempt < retries:
+            time.sleep(_retry_wait(response, attempt))
+    return None, reason
+
+
+def fetch_page(url, retries=3, timeout=20):
+    """
+    Fetch and parse a Wikipedia page. Network errors, throttling (429) and server errors are
+    retried; a page that does not exist is looked for under its alternative titles.
+    Returns None when nothing was found; FETCH_FAILURES tells "unreachable" from "not published".
+    """
+    for candidate in [url, *alternative_urls(url)]:
+        if candidate != url:
+            print(f"    Trying {candidate}")
+        soup, reason = _get_page(candidate, retries, timeout)
+        if reason:
+            FETCH_FAILURES[url] = reason
             return None
-        if response.status_code != 200:
-            print(f"    Error: HTTP {response.status_code}")
-            return None
-        soup = BeautifulSoup(response.text, 'html.parser')
-        target = edition_redirect_target(url, soup)
+        if not soup:
+            continue
+        target = edition_redirect_target(candidate, soup)
         if target:
             print(f"    Page not published yet: redirects to '{target}'")
-            return None
+            continue
+        FETCH_FAILURES.pop(url, None)
         return soup
+    FETCH_FAILURES.pop(url, None)
     return None
+
+
+# Titles Wikipedia could move a ceremony page to, tried only when the usual one does not exist.
+# (pattern of the usual title, first-edition offset or None, alternative titles). The offset turns
+# the film year into the edition number: LAFCA 2025 is the 51st, so 1974.
+# NYFCC did exactly this in 2026 and has its own fallback in nyfcc.py.
+_ALTERNATIVE_TITLES = [
+    (r'(?P<year>\d{4})_Los_Angeles_Film_Critics_Association_Awards', 1974,
+     ['{ord}_Los_Angeles_Film_Critics_Association_Awards']),
+    (r'National_Board_of_Review_Awards_(?P<year>\d{4})', 1928,
+     ['{year}_National_Board_of_Review_Awards', '{ord}_National_Board_of_Review_Awards']),
+    (r'Gotham_Independent_Film_Awards_(?P<year>\d{4})', 1990,
+     ['{year}_Gotham_Film_Awards', '{ord}_Gotham_Film_Awards']),
+    (r'British_Independent_Film_Awards_(?P<year>\d{4})', 1997,
+     ['{year}_British_Independent_Film_Awards', '{ord}_British_Independent_Film_Awards']),
+    (r'Art_Directors_Guild_Awards_(?P<year>\d{4})', 1995,
+     ['{year}_Art_Directors_Guild_Awards', '{ord}_Art_Directors_Guild_Awards']),
+    (r'(?P<year>\d{4})_Cannes_Film_Festival', 1947, ['{ord}_Cannes_Film_Festival']),
+    (r'(?P<ord>\d+\w\w)_Actor_Awards', None, ['{ord}_Screen_Actors_Guild_Awards']),
+    (r'(?P<ord>\d+\w\w)_Astra_Film_Awards', None, ['{ord}_Astra_Awards']),
+    (r"(?P<ord>\d+\w\w)_Critics%27_Choice_Awards", None, ['{ord}_Critics%27_Choice_Movie_Awards']),
+]
+
+
+def alternative_urls(url):
+    """Other addresses the same edition could be published at"""
+    base, _, title = url.rpartition('/wiki/')
+    for pattern, offset, titles in _ALTERNATIVE_TITLES:
+        m = re.fullmatch(pattern, title)
+        if m:
+            parts = m.groupdict()
+            if offset:
+                parts['ord'] = ordinal(int(parts['year']) - offset)
+            return [f'{base}/wiki/{t.format(**parts)}' for t in titles]
+    return []
 
 
 # Edition markers in a Wikipedia title: ordinals ("54th") and years ("2026")
@@ -207,6 +291,14 @@ def person_and_film(li):
     return (name, film) if film else None
 
 
+def write_json(path, data):
+    """Write a JSON file in one step: an interrupted run never leaves a half-written season file."""
+    tmp = f'{path}.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
 def init_results():
     """Initialize empty results dictionary"""
     return {
@@ -261,12 +353,22 @@ UNKNOWN_GENDER = set()
 _GENDER_ATTEMPTS = 4
 
 
+def _same_person(a, b):
+    """Same name, or one full name inside the other as whole words ("Lee Byung-hun" / "Lee Byung-hun Jr.").
+    Bare substrings are not enough: "Chang Chen" is not "Chang Cheng"."""
+    a, b = a.lower().split(), b.lower().split()
+    short, long = sorted((a, b), key=len)
+    if a == b:
+        return True
+    return len(short) >= 2 and any(long[i:i + len(short)] == short for i in range(len(long) - len(short) + 1))
+
+
 def get_person_gender(name):
     """Get gender of a person. Checks hardcoded map first, then TMDB API.
     Returns: 1 = Female, 2 = Male, 0 = Unknown (recorded in UNKNOWN_GENDER)"""
     # Check hardcoded map first
     for known_name, gender in KNOWN_GENDER.items():
-        if known_name.lower() == name.lower() or known_name.lower() in name.lower() or name.lower() in known_name.lower():
+        if _same_person(known_name, name):
             return gender
 
     # Fallback to TMDB, retrying with backoff (TMDB often resets connections under load)

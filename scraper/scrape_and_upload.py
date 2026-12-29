@@ -31,7 +31,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 # Import functions from existing modules
 from master_scraper import save_year_data, load_year_data, CEREMONY_MAP
-from scrapers import current_season_year
+from scrapers import current_season_year, write_json
 # firebase_upload is imported lazily, where an upload happens: importing it needs the service
 # account, and --local-only (CI) runs without one.
 
@@ -618,6 +618,24 @@ class ScrapeReport:
 # ENHANCED SCRAPING FUNCTIONS
 # =============================================================================
 
+# Words of the page title each award is read from, to match FETCH_FAILURES with its award
+_PAGE_WORDS = {
+    'oscar': 'Academy_Awards', 'gg': 'Golden_Globe', 'bafta': 'British_Academy_Film', 'sag': 'Actor',
+    'critics': 'Critics%27_Choice', 'nbr': 'National_Board_of_Review', 'venice': 'Venezia',
+    'pga': 'Producers_Guild', 'dga': 'Directors_Guild_of_America', 'lafca': 'Los_Angeles_Film_Critics',
+    'wga': 'Writers_Guild', 'adg': 'Art_Directors_Guild', 'gotham': 'Gotham', 'astra': 'Astra',
+    'spirit': 'Independent_Spirit', 'bifa': 'British_Independent_Film', 'annie': 'Annie',
+    'nyfcc': 'New_York_Film_Critics', 'cannes': 'Cannes', 'afi': 'American_Film_Institute',
+}
+
+
+def unread_page(award_key):
+    """Why the page of an award could not be read in this run, or None"""
+    from scrapers import FETCH_FAILURES
+    word = _PAGE_WORDS[award_key]
+    return next((reason for url, reason in list(FETCH_FAILURES.items()) if word in url), None)
+
+
 def scrape_award_with_logging(award_key, year, report):
     """
     Scrape a single award with detailed logging.
@@ -664,6 +682,17 @@ def scrape_award_with_logging(award_key, year, report):
         from master_scraper import scrape_single_award
 
         result = scrape_single_award(award_key, year)
+
+        # Nothing found because Wikipedia did not answer is not "not announced yet"
+        if not any((result or {}).values()):
+            reason = unread_page(award_key)
+            if reason:
+                log.error(f"Page not read: {reason}")
+                log.finish(False)
+                report.add_log(award_key, log)
+                emit_event('award_finish', {'award': award_key, 'success': False,
+                                            'error': f'Wikipedia did not answer ({reason})'})
+                return None
 
         # ==== ANALYZE RESULTS ====
         if result:
@@ -712,6 +741,10 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
     if awards is None:
         awards = ['oscar', 'gg', 'bafta', 'sag', 'critics', 'afi', 'nbr', 'venice', 'cannes', 'annie', 'dga', 'pga', 'lafca', 'nyfcc', 'wga', 'adg', 'gotham', 'astra', 'spirit', 'bifa']
     
+    from scrapers import FETCH_FAILURES
+    from season_checks import overdue_awards
+    FETCH_FAILURES.clear()
+
     report = ScrapeReport(year)
     all_results = {}
     
@@ -775,6 +808,17 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
         print(f"\n  ♻️ KEPT FROM THE PREVIOUS DATA (not found in this run):")
         for award_key, n in kept.items():
             print(f"     • {award_key.upper()}: {n} result(s)")
+    if FETCH_FAILURES:
+        print(f"\n  📵 PAGES NOT READ (Wikipedia did not answer, run again later):")
+        for url, reason in FETCH_FAILURES.items():
+            print(f"     • {url}: {reason}")
+    overdue = overdue_awards(merged, year)
+    if overdue:
+        print(f"\n  ⏰ LATE (check the page on Wikipedia by hand):")
+        for award_key, reason in overdue.items():
+            print(f"     • {award_key.upper()}: {reason}")
+            if not unread_page(award_key):   # already reported as unreachable
+                emit_event('award_finish', {'award': award_key, 'success': False, 'error': reason})
     
     return merged
 
@@ -1024,8 +1068,7 @@ def fetch_all_tmdb_images():
         
         if year_updated > 0:
             # Save updated data back to file
-            with open(filepath, 'w', encoding='utf-8') as f:
-                json.dump(data, f, indent=2, ensure_ascii=False)
+            write_json(filepath, data)
             print(f"  ✓ {year_key}: updated {year_updated} images")
             total_updated += year_updated
             emit_event('tmdb_progress', {'year_key': year_key, 'updated': year_updated})
@@ -1274,8 +1317,7 @@ def generate_analysis_json(years_to_update=None, upload=True):
     
     # Save analysis.json locally
     output_path = os.path.join(data_dir, 'analysis.json')
-    with open(output_path, 'w', encoding='utf-8') as f:
-        json.dump(analysis, f, indent=2, ensure_ascii=False)
+    write_json(output_path, analysis)
     
     if not upload:
         print(f"\n  📊 Generated analysis.json (local only, not uploaded)")

@@ -256,15 +256,67 @@ def lost_results(previous, data):
     return dict(lost)
 
 
+def _award_groups(data):
+    """
+    {(award, group): (names listed, names that won)}. The two acting categories are one group:
+    a gender correction moves a performer between them without losing anything.
+    """
+    groups = defaultdict(lambda: (set(), set()))
+    for cat in CATEGORIES:
+        group = 'acting' if cat in ('best-actor', 'best-actress') else cat
+        for e in (data or {}).get(cat) or []:
+            for award, outcome in e.get('awards', {}).items():
+                listed, won = groups[award, group]
+                listed.add(norm_name(e['name']))
+                if outcome == 'Y':
+                    won.add(norm_name(e['name']))
+    return groups
+
+
+def find_partial_losses(previous, data):
+    """
+    Awards still there but read only in part: every winner became a nominee, or more than a fifth
+    of the names are gone. A name corrected on Wikipedia keeps the count, so it is not reported.
+    """
+    now = _award_groups(data)
+    issues = []
+    for (award, group), (listed, won) in sorted(_award_groups(previous).items()):
+        listed_now, won_now = now.get((award, group), (set(), set()))
+        if not listed_now:
+            continue   # gone altogether: lost_results reports it
+        if won and not won_now:
+            issues.append(f'{group}: {award} had {len(won)} winner(s) in the previous data, now none')
+        if len(listed_now) < len(listed) * 0.8:
+            issues.append(f'{group}: {award} had {len(listed)} name(s) in the previous data, now {len(listed_now)}')
+    return issues
+
+
 def find_missing_awards(previous, data):
-    """Awards (or whole categories of an award) that were in the previous season data and are gone."""
+    """Awards, categories or large parts of them that were in the previous season data and are gone."""
     return [f'{cat}: {award} had {len(rows)} result(s) in the previous data, now none'
-            for (award, cat), rows in sorted(lost_results(previous, data).items())]
+            for (award, cat), rows in sorted(lost_results(previous, data).items())]\
+        + find_partial_losses(previous, data)
+
+
+# Most winners each award can have in a category, ties included (acting: leading + supporting).
+# Taken from every season since 2000. Awards made of winners only (AFI, NBR, Cannes, Venice,
+# NYFCC, LAFCA) are left out: a longer list there is not a misread page.
+_ONE_RACE = {'best-film': 2, 'best-director': 2, 'best-actor': 3, 'best-actress': 3}
+MAX_WINNERS = {(award, cat): most
+               for award in ('oscar', 'bafta', 'spirit', 'gotham', 'bifa', 'sag', 'dga', 'pga')
+               for cat, most in _ONE_RACE.items()}
+MAX_WINNERS.update({('gg', 'best-film'): 3, ('gg', 'best-director'): 2,
+                    ('gg', 'best-actor'): 4, ('gg', 'best-actress'): 4,
+                    ('critics', 'best-director'): 2, ('critics', 'best-actor'): 4, ('critics', 'best-actress'): 4})
 
 
 def find_issues(data):
     """Problems that should block an automatic upload. Returns a list of strings (empty = OK)."""
     issues = []
+    for (award, cat), most in MAX_WINNERS.items():
+        n = sum(1 for e in data.get(cat) or [] if e.get('awards', {}).get(award) == 'Y')
+        if n > most:
+            issues.append(f'{cat}: {award} has {n} winners, at most {most} expected (nominees read as winners?)')
     for cat in CATEGORIES:
         keys = Counter()
         for e in data.get(cat, []):

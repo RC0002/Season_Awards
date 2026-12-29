@@ -15,7 +15,7 @@ import requests
 sys.stdout.reconfigure(encoding='utf-8')
 
 from scrapers import (CEREMONY_MAP, URL_TEMPLATES, TMDB_API_KEY, TMDB_BASE_URL,
-                      fetch_page, ordinal, current_season_year, person_and_film)
+                      fetch_page, ordinal, current_season_year, person_and_film, write_json)
 from scrapers.gg import scrape_gg_old_format
 from scrapers.sag import scrape_sag_old_format
 from scrapers.afi import scrape_afi
@@ -523,7 +523,10 @@ def merge_results(all_results):
         'best-actress': []
     }
     
-    for award_key, results in all_results.items():
+    # Fixed order: pages finish in a different order at every parallel run, and the first award
+    # that lists a person decides their role (Leading / Supporting). The Oscar comes first.
+    rank = {award: i for i, award in enumerate(ALL_AWARDS)}
+    for award_key, results in sorted(all_results.items(), key=lambda kv: rank.get(kv[0], len(rank))):
         for cat_id, entries in results.items():
             if cat_id not in merged:
                 continue
@@ -709,8 +712,7 @@ def scrape_year(year, awards=None):
 def save_year_data(year, data):
     """Save data to JSON file with both years in name (e.g., data_2024_2025.json)"""
     filename = f'data/data_{year-1}_{year}.json'
-    with open(filename, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    write_json(filename, data)
     print(f"\n  Saved to: {filename}")
 
 

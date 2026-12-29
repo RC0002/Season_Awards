@@ -54,6 +54,10 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - `CEREMONY_MAP` is generated from per-award offsets; never hand-edit year tables
 - `scraper/data_quality.py` is the safety net: `consolidate()` (called by `merge_results`) cleans titles and merges rows split by title variants / missing film (never two different films, never conflicting outcomes); `find_issues()` runs before upload and blocks seasons with problems
 - An award page that fails or comes back empty never erases results: `keep_previous_results()` puts back, per award and category, what the season file already had. To really remove an award's results, delete them from the season file by hand. `find_missing_awards()` is the check behind it: if something still disappeared, the season file is not overwritten and the upload is blocked
+- `find_partial_losses()` also blocks an award read only in part (no winner left, or over a fifth of the names gone); `MAX_WINNERS` blocks nominees read as winners
+- `fetch_page` retries 429/5xx/network errors, tries `alternative_urls()` when a title does not exist, and lists unreachable pages in `FETCH_FAILURES` ("did not answer" is not "not announced yet")
+- `season_checks.py` (`AWARD_DUE`) warns about awards usually out by now but missing or without a winner; it never blocks
+- `merge_results` merges in `ALL_AWARDS` order, not in the order pages answer: the first award listing a person decides the role
 - Parsers: read list items with `own_text(li)` (winner `<li>` often nests the other nominees) and split "Name – Film" only on en/em dash or a spaced hyphen (bare hyphens are part of names/titles: "Lee Byung-hun", "Spider-Man")
 - Person lines are read from text ("Name – *Film* as Character" via `scrapers.person_and_film`), not from the first/second link: unlinked names and duos ("Joel Coen and Ethan Coen") broke the link-based reading
 - `data_quality.norm_name` treats "&"/"and", "Joel & Ethan Coen"/"Joel Coen and Ethan Coen", "Joon-ho"/"Joon Ho", "Jr."/", Jr." and a duo in either order ("Calvo and Ambrossi"/"Ambrossi and Calvo") as the same person, so such variants are merged instead of splitting a person's awards across rows
@@ -71,7 +75,8 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 - Premium "Netflix-style" UI with poster marquees
 - Season picker (`buildYearPicker`): custom panel over the hidden native `#year-select`, which stays the source of truth; after setting `select.value` in code call `syncYearPicker()`
 - Timeline page (`#/timeline`, `seasonChampions`): per season the film / director / actor / actress with the most wins (every 'Y', Oscar included; ties go to the Oscar winner, then most nominations). Duo rows ("Phil Lord and Christopher Miller") show one photo per member, looked up on TMDB by `duoProfilePaths`
-- Predictions: score = Σ historical P(Oscar win | precursor win / nomination) per category, excluding the predicted season
+- Predictions (`calculateOscarPredictions`): score = Σ historical P(Oscar win | precursor win / nomination) per category, excluding the predicted season; chance ∝ score ^ sharpness, with the sharpness fitted (`fitSharpness`) on past seasons cut down to what is known today. Once the Oscar nominees are out only they get a chance. Fuller models (per-award logistic weights) were tried on 26 seasons: no more winners guessed, no better chances
+- `oscarRaces()` is the one place that splits actor/actress into Leading and Supporting; older seasons whose nominees are not 5 + 5 are one pool with two winners
 - The race chart (`renderRaceTimeline`) re-runs the prediction after each precursor in `PRECURSOR_CALENDAR` order (a typical calendar, not real dates); its three series colours are validated all-pairs
 - The track record chart (`backtestPredictions`) re-predicts every past season the same way; acting hits are per Leading/Supporting race, or top-2 in the category when both winners carry the same role label
 - Escape Firebase/TMDB text with `escapeHtml()` before interpolating into innerHTML

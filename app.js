@@ -3243,60 +3243,132 @@ function hidePredictionsPage() {
     document.querySelector('.nav-link-predictions')?.classList.remove('active');
 }
 
-// Score = sum of P(Oscar win | precursor result) over the entry's precursors, using the
-// historical rates for that category. For a precursor whose winner is not announced yet,
+// Acting entries without a role label (Cannes and Venice winners) run in the leading race
+const ACTING_CATEGORIES = ['best-actor', 'best-actress'];
+const raceRoleOf = entry => entry.role || 'Leading';
+
+// The Oscar races of one category, as [{ role, entries, winners }]. Actor and actress are two
+// races, unless the season's role labels are unreliable (older seasons: the Oscar nominees are
+// not 5 + 5); then the category is one pool with two winners.
+function oscarRaces(entries, categoryId) {
+    if (!ACTING_CATEGORIES.includes(categoryId)) return [{ role: null, entries, winners: 1 }];
+    const split = ['Leading', 'Supporting'].map(role => ({
+        role, entries: entries.filter(e => raceRoleOf(e) === role), winners: 1
+    }));
+    const nominees = split.map(r => r.entries.filter(e => 'oscar' in (e.awards || {})).length);
+    if (nominees[0] + nominees[1] >= 8 && nominees[0] !== nominees[1]) {
+        return [{ role: null, entries, winners: 2 }];
+    }
+    return split.filter(r => r.entries.length > 0);
+}
+
+// What is known so far in a category: { award: 'won' (winner announced) | 'listed' (nominees only) },
+// plus whether the Oscar nominees are out.
+function categoryState(entries) {
+    const known = {};
+    let nominees = false;
+    entries.forEach(e => Object.entries(e.awards || {}).forEach(([k, v]) => {
+        if (k === 'oscar') nominees = true;
+        else if (!PRECURSOR_KEYS.includes(k)) return;
+        else if (v === 'Y') known[k] = 'won';
+        else known[k] = known[k] || 'listed';
+    }));
+    return { known, nominees };
+}
+
+// Sum over the precursors in `known` of P(Oscar win | result). While a winner is not announced,
 // every nominee gets P(Oscar win | nominated), so predictions work from the start of the season.
+function precursorScore(entry, rates, known) {
+    let score = 0;
+    Object.entries(entry.awards || {}).forEach(([award, status]) => {
+        const rate = rates[award];
+        if (!rate || !known[award]) return;
+        if (known[award] === 'listed') score += rate.any;
+        else score += status === 'Y' ? rate.win : rate.nom;
+    });
+    return score;
+}
+
+// Scores -> chances: chance is proportional to score ^ sharpness. The floor keeps a contender
+// without precursors from being ruled out.
+const SCORE_FLOOR = 0.03;
+function chancesFromScores(scores, sharpness) {
+    const powered = scores.map(s => Math.pow(s + SCORE_FLOOR, sharpness));
+    const total = powered.reduce((a, b) => a + b, 0);
+    return powered.map(p => (total > 0 ? p / total : 0));
+}
+
+// The sharpness that would have given the past Oscar winners the highest chances, with those
+// seasons cut down to what is known today (same awards announced, Oscar nominees out or not).
+// Sharp on Oscar night, cautious in December. The small penalty keeps it near a sane value.
+function fitSharpness(analysis, categoryId, state) {
+    if (!analysis.sharpness) analysis.sharpness = {};
+    const key = [categoryId, state.nominees, ...Object.keys(state.known).sort().map(k => k + state.known[k])].join('|');
+    if (key in analysis.sharpness) return analysis.sharpness[key];
+
+    const rates = analysis.rates[categoryId] || {};
+    const races = [];
+    ((analysis.history || {})[categoryId] || []).forEach(race => {
+        const field = race.entries.filter(e => state.nominees
+            ? 'oscar' in e.awards
+            : e.awards.oscar === 'Y' || Object.keys(e.awards).some(k => state.known[k]));
+        const won = field.map((e, i) => (e.awards.oscar === 'Y' ? i : -1)).filter(i => i >= 0);
+        if (won.length) races.push({ scores: field.map(e => precursorScore(e, rates, state.known)), won });
+    });
+
+    let best = 1.5, bestLoss = Infinity;
+    for (let g = 0.5; g <= 5.001; g += 0.1) {
+        let loss = 0.5 * (g - 1.5) * (g - 1.5);
+        races.forEach(({ scores, won }) => {
+            const chances = chancesFromScores(scores, g);
+            won.forEach(i => { loss -= Math.log(Math.max(chances[i], 1e-9)); });
+        });
+        if (loss < bestLoss) { bestLoss = loss; best = g; }
+    }
+    analysis.sharpness[key] = best;
+    return best;
+}
+
+// Oscar chances for every contender. Once the Oscar nominees are out only they can win.
+// `chance` is 0-1, `probability` the rounded percentage; each race adds up to 100%.
 function calculateOscarPredictions(yearData, historyAnalysis) {
-    const categories = ['best-film', 'best-director', 'best-actor', 'best-actress'];
     const predictions = {};
 
-    categories.forEach(categoryId => {
+    ['best-film', 'best-director', ...ACTING_CATEGORIES].forEach(categoryId => {
         const rates = historyAnalysis?.rates?.[categoryId] || {};
-        const entries = yearData[categoryId] || [];
+        const entries = (yearData[categoryId] || []).filter(e => e && e.awards);
+        const state = categoryState(entries);
+        const sharpness = historyAnalysis?.rates ? fitSharpness(historyAnalysis, categoryId, state) : 1;
 
-        // Precursors that already announced a winner in this category
-        const announced = new Set();
-        entries.forEach(e => Object.entries(e.awards || {}).forEach(([k, v]) => { if (v === 'Y') announced.add(k); }));
-
-        const scored = entries.map(entry => {
-            let score = 0;
-            const precursorWins = [];
-            const precursorNoms = [];
-
-            for (const [awardKey, status] of Object.entries(entry.awards || {})) {
-                if (!PRECURSOR_KEYS.includes(awardKey)) continue;
-                const rate = rates[awardKey];
-                if (status === 'Y') {
-                    score += rate ? rate.win : 0;
-                    precursorWins.push(awardKey);
-                } else {
-                    score += rate ? (announced.has(awardKey) ? rate.nom : rate.any) : 0;
-                    precursorNoms.push(awardKey);
-                }
-            }
-
-            return { ...entry, score, precursorWins, precursorNoms };
-        });
-
-        // Sort by score descending, then by number of wins and nominations (tie-breakers)
-        scored.sort((a, b) =>
-            (b.score - a.score) ||
+        predictions[categoryId] = oscarRaces(entries, categoryId).flatMap(race => {
+            const field = state.nominees ? race.entries.filter(e => 'oscar' in e.awards) : race.entries;
+            const scores = field.map(e => precursorScore(e, rates, state.known));
+            const chances = chancesFromScores(scores, sharpness);
+            return field.map((entry, i) => {
+                const results = Object.entries(entry.awards).filter(([k]) => PRECURSOR_KEYS.includes(k));
+                const chance = Math.min(chances[i] * race.winners, 0.99);
+                return {
+                    ...entry,
+                    role: race.role || entry.role,
+                    score: scores[i],
+                    chance,
+                    pooled: race.winners > 1,
+                    probability: Math.round(chance * 100),
+                    precursorWins: results.filter(([, v]) => v === 'Y').map(([k]) => k),
+                    precursorNoms: results.filter(([, v]) => v !== 'Y').map(([k]) => k)
+                };
+            });
+        }).sort((a, b) =>
+            (b.chance - a.chance) ||
             (b.precursorWins.length - a.precursorWins.length) ||
             (b.precursorNoms.length - a.precursorNoms.length));
-
-        // Normalize within each Oscar race (Leading/Supporting are separate races): sum = 100%
-        const totals = {};
-        scored.forEach(e => { totals[e.role || ''] = (totals[e.role || ''] || 0) + e.score; });
-        scored.forEach(e => {
-            const total = totals[e.role || ''];
-            e.probability = total > 0 ? Math.round((e.score / total) * 100) : 0;
-        });
-
-        predictions[categoryId] = scored;
     });
 
     return predictions;
 }
+
+// "<1%" rather than "0%": a contender on the list is never ruled out
+const chanceLabel = entry => (entry.probability > 0 ? `${entry.probability}%` : '&lt;1%');
 
 function renderPredictionsPage(predictions, container) {
     const categoryLabels = {
@@ -3330,7 +3402,9 @@ function renderPredictionsPage(predictions, container) {
             const leading = allEntries.filter(e => e.role === 'Leading');
             const supporting = allEntries.filter(e => e.role === 'Supporting');
 
-            if (leading.length > 0 || supporting.length > 0) {
+            if (allEntries.some(e => e.pooled)) {
+                groups.push({ title: `${categoryLabels[categoryId]} · Leading and Supporting`, entries: allEntries });
+            } else if (leading.length > 0 || supporting.length > 0) {
                 if (leading.length > 0) groups.push({ title: `${categoryLabels[categoryId]} · Leading`, entries: leading });
                 if (supporting.length > 0) groups.push({ title: `${categoryLabels[categoryId]} · Supporting`, entries: supporting });
             } else {
@@ -3369,7 +3443,7 @@ function renderPredictionsPage(predictions, container) {
                                      <div class="pred-winner-badge">PREDICTED WINNER</div>
                                      <div class="pred-winner-name">${escapeHtml(entry.name)}</div>
                                      ${metaText ? `<div class="pred-winner-meta">${escapeHtml(metaText)}</div>` : ''}
-                                     <div class="pred-winner-percent">${entry.probability}%</div>
+                                     <div class="pred-winner-percent">${chanceLabel(entry)}</div>
                                 </div>
                             </div>
                         </div>
@@ -3433,7 +3507,7 @@ function renderPredictionsPage(predictions, container) {
                             <div class="pred-list-info">
                                  <div class="pred-list-header">
                                     <span class="stats-list-name" style="padding: 0;">${escapeHtml(entry.name)}</span>
-                                    <span class="pred-list-percent">${entry.probability}%</span>
+                                    <span class="pred-list-percent">${chanceLabel(entry)}</span>
                                  </div>
                                  ${metaText ? `<span class="pred-meta">${escapeHtml(metaText)}</span>` : ''}
                                  <div class="pred-prob-bar"><div class="pred-prob-fill" style="width: ${entry.probability}%"></div></div>
@@ -3465,7 +3539,7 @@ function renderPredictionsPage(predictions, container) {
     const html = `
         <div class="stats-header">
             <h1 class="stats-title">Oscar Predictions ${yearDisplay}</h1>
-            <p class="stats-subtitle">Probabilities based on precursor wins and nominations, weighted by their historical track record</p>
+            <p class="stats-subtitle">Chances from precursor wins and nominations, set against how often the same results led to an Oscar in past seasons</p>
         </div>
         
         <div class="stats-content-wrapper">
@@ -3516,6 +3590,7 @@ function analyzeHistoricalPrecursors(allData, excludeSeason = null) {
     });
 
     const seasons = [];
+    const history = Object.fromEntries(categories.map(cat => [cat, []]));   // decided races, for fitSharpness
     Object.keys(allData).forEach(yearKey => {
         if (yearKey === excludeSeason) return;
         const yearData = allData[yearKey] || {};
@@ -3526,6 +3601,7 @@ function analyzeHistoricalPrecursors(allData, excludeSeason = null) {
             const oscarWinners = entries.filter(e => e.awards.oscar === 'Y');
             if (oscarWinners.length === 0) return; // Season not decided yet
             decided = true;
+            history[catId].push(...oscarRaces(entries, catId));
 
             PRECURSOR_KEYS.forEach(p => {
                 // Skip precursors that didn't cover this category this season
@@ -3603,7 +3679,7 @@ function analyzeHistoricalPrecursors(allData, excludeSeason = null) {
         .map(p => toItem(p, overall[p]))
         .sort((a, b) => b.percentage - a.percentage);
 
-    return { overall: overallList, byCategory, rates, seasons: seasons.sort() };
+    return { overall: overallList, byCategory, rates, history, seasons: seasons.sort() };
 }
 
 function renderPrecursorAnalysis(analysis, container) {
@@ -3812,8 +3888,8 @@ function attachChartTooltip(root, itemSelector, render) {
 // Backtest: every decided season is predicted again with weights learned from the OTHER
 // seasons, with all its precursors already announced (the picture on Oscar night).
 // A winner is a hit when it was the favourite of its own race. Acting categories have two
-// races (Leading / Supporting); where both winners carry the same role label (unreliable in
-// older seasons) the races can't be told apart, so a hit is a top-2 place in the category.
+// races (Leading / Supporting); where the season's role labels are unreliable (see oscarRaces)
+// the races can't be told apart, so a hit is a top-2 place in the category.
 function backtestPredictions(allData) {
     const seasons = [];
     Object.keys(allData).sort().forEach(season => {
@@ -3828,7 +3904,7 @@ function backtestPredictions(allData) {
             const list = predictions[cat] || [];
             const winners = list.filter(e => e.awards && e.awards.oscar === 'Y');
             if (winners.length === 0) return;
-            const rolesKnown = new Set(winners.map(w => w.role || '')).size === winners.length;
+            const rolesKnown = oscarRaces((yearData[cat] || []).filter(e => e && e.awards), cat).length === winners.length;
             const order = { Leading: 0, Supporting: 1 };
 
             row.cats[cat] = winners
@@ -3841,6 +3917,7 @@ function backtestPredictions(allData) {
                         rank,
                         hit: rolesKnown ? rank === 1 : rank <= winners.length,
                         probability: w.probability,
+                        rolesKnown,
                         favourite: race[0] ? race[0].name : '',
                         favouriteProbability: race[0] ? race[0].probability : 0
                     };
@@ -3874,6 +3951,20 @@ function renderTrackRecord(backtest, container) {
             <span class="tr-tile-value">${tallies[cat].pct}%</span>
             <span class="tr-tile-sub">${tallies[cat].hits} of ${tallies[cat].n} winners</span>
         </div>`).join('');
+
+    // Do the percentages mean what they say? Single races only (one favourite, one winner)
+    const favourites = backtest.flatMap(s => cats.flatMap(cat => (s.cats[cat] || [])
+        .filter(w => w.rolesKnown).map(w => ({ hit: w.hit, p: w.favouriteProbability }))));
+    const bands = [
+        { label: 'a strong favourite (70% or more)', test: p => p >= 70 },
+        { label: 'a narrow favourite (under 50%)', test: p => p < 50 }
+    ].map(b => {
+        const list = favourites.filter(f => b.test(f.p));
+        return { ...b, n: list.length, hits: list.filter(f => f.hit).length };
+    }).filter(b => b.n >= 5);
+    const calibration = bands.length === 0 ? '' : `
+            <p class="hx-note tr-calibration">${bands.map((b, i) =>
+                `${i ? b.label : b.label.charAt(0).toUpperCase() + b.label.slice(1)} won ${b.hits} times out of ${b.n}`).join('; ')}.</p>`;
 
     // One column per season; the year label every 5 seasons
     const columns = `repeat(${backtest.length}, minmax(16px, 1fr))`;
@@ -3910,7 +4001,7 @@ function renderTrackRecord(backtest, container) {
                     <span><i class="tr-dot miss"></i>Missed</span>
                 </div>
             </div>
-            <div class="tr-tiles">${tiles}</div>
+            <div class="tr-tiles">${tiles}</div>${calibration}
             <div class="hx-scroll">
                 <div class="tr-strip">
                     ${rows}
@@ -4092,6 +4183,8 @@ const PRECURSOR_CALENDAR = [
     'cannes', 'venice', 'gotham', 'nyfcc', 'nbr', 'afi', 'bifa', 'lafca', 'astra', 'gg',
     'critics', 'annie', 'dga', 'pga', 'adg', 'bafta', 'wga', 'spirit', 'sag'
 ];
+const OSCAR_NOMINEES_BEFORE = 'annie';   // the Oscar nominees come out in late January, before the guild awards
+const RACE_TODAY = 'today';
 const RACE_COLORED = 3;   // the validated palette holds three hues against each other on lines
 let raceResizeHandler = null;
 
@@ -4100,31 +4193,32 @@ function raceList(yearData) {
     Object.keys(HX_CATEGORY_LABELS).forEach(cat => {
         const entries = yearData[cat] || [];
         if (entries.length === 0) return;
-        const roles = [...new Set(entries.map(e => e.role).filter(Boolean))];
-        if ((cat === 'best-actor' || cat === 'best-actress') && roles.length > 0) {
-            ['Leading', 'Supporting'].forEach(role => {
-                if (entries.some(e => e.role === role)) {
-                    races.push({ key: `${cat}|${role}`, cat, role, label: `${HX_CATEGORY_LABELS[cat].replace('Best ', '')} · ${role}` });
-                }
-            });
-        } else {
-            races.push({ key: cat, cat, role: null, label: HX_CATEGORY_LABELS[cat].replace('Best ', '') });
-        }
+        const name = HX_CATEGORY_LABELS[cat].replace('Best ', '');
+        oscarRaces(entries.filter(e => e && e.awards), cat).forEach(({ role }) => {
+            races.push({ key: role ? `${cat}|${role}` : cat, cat, role, label: role ? `${name} · ${role}` : name });
+        });
     });
     return races;
 }
 
 // Probability of every contender of one race after each precursor
 function raceTimeline(yearData, analysis, race) {
-    const entries = (yearData[race.cat] || []).filter(e => e && e.awards && (!race.role || e.role === race.role));
-    const steps = PRECURSOR_CALENDAR.filter(k => PRECURSOR_KEYS.includes(k) && entries.some(e => k in e.awards));
+    const entries = (yearData[race.cat] || []).filter(e => e && e.awards && (!race.role || raceRoleOf(e) === race.role));
+    const nomineesFrom = PRECURSOR_CALENDAR.indexOf(OSCAR_NOMINEES_BEFORE);
+    // One step per precursor already awarded. During the season a last "today" step adds the
+    // nominations of those still to come.
+    const steps = PRECURSOR_CALENDAR.filter(k => PRECURSOR_KEYS.includes(k) && entries.some(e => e.awards[k] === 'Y'));
+    const decided = entries.some(e => e.awards.oscar === 'Y');
+    if (!decided && entries.some(e => Object.keys(e.awards).some(k => !steps.includes(k)))) steps.push(RACE_TODAY);
     const series = new Map(entries.map(e => [e.name, { name: e.name, values: [], oscar: e.awards.oscar || '' }]));
 
     steps.forEach((step, i) => {
         const announced = new Set(steps.slice(0, i + 1));
         const filtered = entries.map(e => ({
             ...e,
-            awards: Object.fromEntries(Object.entries(e.awards).filter(([k]) => announced.has(k)))
+            awards: Object.fromEntries(Object.entries(e.awards)
+                .filter(([k]) => step === RACE_TODAY || announced.has(k) || (k === 'oscar' && PRECURSOR_CALENDAR.indexOf(step) >= nomineesFrom))
+                .map(([k, v]) => [k, k === 'oscar' ? 'X' : v]))
         }));
         const predicted = calculateOscarPredictions({ [race.cat]: filtered }, analysis)[race.cat] || [];
         const byName = new Map(predicted.map(p => [p.name, p.probability]));
@@ -4143,14 +4237,14 @@ function renderRaceTimeline(yearData, analysis, container) {
     const races = raceList(yearData);
     if (races.length === 0) { container.innerHTML = ''; return; }
     let current = races[0].key;
-    const labelOf = key => (CONFIG.AWARDS.find(a => a.key === key) || {}).label || key.toUpperCase();
+    const labelOf = key => key === RACE_TODAY ? 'Today' : (CONFIG.AWARDS.find(a => a.key === key) || {}).label || key.toUpperCase();
 
     container.innerHTML = `
         <div class="hx-block race">
             <div class="hx-head">
                 <div class="hx-head-text">
                     <h3 class="hx-title" id="race-title"></h3>
-                    <p class="hx-note">Chance of winning the Oscar after each precursor, in their usual order in the calendar. The top three contenders in colour; hover the chart for every value.</p>
+                    <p class="hx-note">Chance of winning the Oscar after each precursor, in their usual order in the calendar; from the Annie Awards on, only the Oscar nominees are left. The top three contenders in colour; hover the chart for every value.</p>
                 </div>
             </div>
             <div class="hx-filter" role="group" aria-label="Race">
@@ -4182,7 +4276,9 @@ function renderRaceTimeline(yearData, analysis, container) {
         while (since > 0 && leader.values[since - 1] > 0 && series.every(s => s === leader || s.values[since - 1] <= leader.values[since - 1])) since--;
         const winner = series.find(s => s.oscar === 'Y');
         const raceName = `${HX_CATEGORY_LABELS[race.cat]}${race.role ? ` (${race.role.toLowerCase()})` : ''}`;
-        let headline = `${leader.name} has led ${raceName} since ${labelOf(steps[since])}`;
+        let headline = steps[since] === RACE_TODAY
+            ? `${leader.name} leads ${raceName} today`
+            : `${leader.name} has led ${raceName} since ${labelOf(steps[since])}`;
         if (winner) headline = winner === leader
             ? `${leader.name} led ${raceName} from ${labelOf(steps[since])} on, and won the Oscar`
             : `${leader.name} led ${raceName} at the end, but the Oscar went to ${winner.name}`;
@@ -4281,7 +4377,8 @@ function renderRaceTimeline(yearData, analysis, container) {
             .sort((a, b) => b.v - a.v)
             .map(({ s, idx, v }) => `<span><i class="race-key ${idx < RACE_COLORED ? `s${idx + 1}` : 'other'}"></i>${escapeHtml(s.name)}: ${v}%</span>`)
             .join('');
-        return `<strong>After ${escapeHtml(labelOf(timeline.steps[i]))}</strong>${rows || '<span>No contender yet</span>'}`;
+        const step = timeline.steps[i];
+        return `<strong>${step === RACE_TODAY ? 'Today, with the nominations still open' : `After ${escapeHtml(labelOf(step))}`}</strong>${rows || '<span>No contender yet</span>'}`;
     });
 
     if (raceResizeHandler) window.removeEventListener('resize', raceResizeHandler);
