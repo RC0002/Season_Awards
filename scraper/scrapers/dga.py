@@ -4,7 +4,7 @@ DGA Awards Scraper
 """
 
 import json
-from . import fetch_page, ordinal
+from . import fetch_page, ordinal, person_and_film
 
 
 def scrape_dga(year):
@@ -46,6 +46,20 @@ def scrape_dga(year):
     return results
 
 
+def _director_and_film(node):
+    """
+    (director, film) of a nominee, read from the text ("Name – Film"). The links are only a
+    fallback for items without a dash: they mislead on duos and on unlinked names.
+    """
+    parsed = person_and_film(node)
+    if parsed:
+        return parsed
+    links = [a.get_text().strip() for a in node.find_all('a')]
+    if not links or len(links[0]) < 2:
+        return None
+    return links[0], links[1] if len(links) >= 2 else ''
+
+
 def scrape_dga_wikipedia(ceremony_num):
     """
     Scrape DGA Feature Film nominees/winners from Wikipedia.
@@ -83,24 +97,17 @@ def scrape_dga_wikipedia(ceremony_num):
 
         # Parse all <li> items: winner is in bold, others are nominees
         for li in td.find_all('li', recursive=True):
-            first_link = li.find('a')
-            if not first_link:
+            parsed = _director_and_film(li)
+            if not parsed:
                 continue
-
-            name = first_link.get_text().strip()
-            if len(name) < 2:
-                continue
-
-            # Get film name from second <a> link (format: Director – Film)
-            all_links = li.find_all('a')
-            film = all_links[1].get_text().strip() if len(all_links) >= 2 else ''
+            name, film = parsed
 
             entry_key = (name, film)
             if entry_key in seen:
                 continue
             seen.add(entry_key)
 
-            is_winner = li.find('b') is not None or first_link.find_parent('b') is not None
+            is_winner = li.find('b') is not None or li.find_parent('b') is not None
 
             entry = {
                 'name': name,
@@ -115,15 +122,11 @@ def scrape_dga_wikipedia(ceremony_num):
         for bold in td.find_all('b', recursive=True):
             if bold.find_parent('li'):
                 continue
-            first_link = bold.find('a')
-            if not first_link:
+            # The bold may cover only the name: read the whole paragraph when there is one
+            parsed = _director_and_film(bold.find_parent('p') or bold)
+            if not parsed:
                 continue
-            name = first_link.get_text().strip()
-            if len(name) < 2:
-                continue
-
-            all_links = bold.find_all('a')
-            film = all_links[1].get_text().strip() if len(all_links) >= 2 else ''
+            name, film = parsed
 
             entry_key = (name, film)
             if entry_key in seen:
