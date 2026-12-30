@@ -1,5 +1,5 @@
 // ============ HOME PAGE MODULE ============
-// Handles home page functionality: marquee animations, scatter effect, GSAP title animation
+// Handles home page functionality: poster marquees and trending films
 
 // Marquee state
 let awardsPosition = 0;
@@ -13,8 +13,6 @@ async function initHomePage() {
     await populateAwardsMarquee();
     await populateTrendingMarquee();
     startMarqueeAnimations();
-    startMarqueeAnimations();
-    // animateTitleGSAP(); // Removed as per request
 }
 
 

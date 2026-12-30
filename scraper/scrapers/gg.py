@@ -3,7 +3,7 @@
 GG Awards Scraper
 """
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results, person_and_film
+from . import person_and_film
 
 def scrape_gg_old_format(tables_or_soup, award_key):
     """

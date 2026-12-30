@@ -447,15 +447,6 @@ body.light-mode .home-title {
     font-size: 14px;
 }
 
-/* Edit mode toggle */
-.edit-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
 /* Sync status */
 .sync-status {
     font-size: 11px;
@@ -577,19 +568,6 @@ body.light-mode .home-title {
     white-space: nowrap;
 }
 
-@keyframes blink {
-
-    0%,
-    50% {
-        opacity: 1;
-    }
-
-    51%,
-    100% {
-        opacity: 0;
-    }
-}
-
 /* Poster marquee - JS controlled for smooth scrolling */
 .poster-marquee {
     position: absolute;
@@ -641,16 +619,6 @@ body.light-mode .home-title {
 .home-overlay::after {
     right: 0;
     background: linear-gradient(to left, #000000 0%, transparent 100%);
-}
-
-@keyframes marquee-scroll {
-    0% {
-        transform: translateX(100vw);
-    }
-
-    100% {
-        transform: translateX(-100%);
-    }
 }
 
 .swipe-track {
@@ -946,70 +914,14 @@ tr:hover td {
     opacity: 0.85;
 }
 
-.input-field {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--line);
-    color: var(--text);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    transition: all 0.2s;
-}
-
-.input-field:focus {
-    outline: none;
-    border-color: var(--gold);
-}
-
-.input-field::placeholder {
-    color: var(--muted);
-}
-
-.input-field:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.btn {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-    color: #000;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(212, 168, 75, 0.3);
-}
-
-.btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-}
-
 /* ============ AWARD CELLS ============ */
-td.clickable {
-    cursor: pointer;
+td.award-cell {
+    cursor: default;
     transition: all 0.15s;
     position: relative;
 }
 
-td.clickable:hover {
-    background: rgba(212, 168, 75, 0.08) !important;
-}
-
-td.clickable.locked {
-    cursor: default;
-}
-
-td.clickable.locked:hover {
+td.award-cell:hover {
     background: inherit !important;
 }
 
@@ -1363,10 +1275,6 @@ body.light-mode .app-loader.boot {
         font-size: 14px;
     }
 
-    .edit-toggle {
-        font-size: 11px;
-    }
-
     /* Main content */
     .main-content {
         padding: 20px 0;
@@ -1485,16 +1393,6 @@ body.light-mode .app-loader.boot {
         height: 18px;
     }
 
-    .input-field {
-        padding: 12px 16px;
-        font-size: 14px;
-    }
-
-    .btn {
-        padding: 12px 24px;
-        font-size: 14px;
-    }
-
     /* Swipe indicators - larger for touch */
     .swipe-indicators {
         gap: 12px;
@@ -1532,10 +1430,6 @@ body.light-mode .app-loader.boot {
         padding: 8px 10px;
     }
 
-    .edit-toggle span:not(.toggle-switch) {
-        display: none;
-    }
-
     .category-card {
         flex: 0 0 96vw;
         width: 96vw;
@@ -1560,10 +1454,7 @@ body.light-mode .app-loader.boot {
 @media print {
 
     .top-nav,
-    .section-controls,
-    .btn-delete,
-    .swipe-indicators,
-    .swipe-hint {
+    .swipe-indicators {
         display: none !important;
     }
 
@@ -2712,7 +2603,6 @@ body.light-mode .nav-link-special,
 body.light-mode .nav-link-predictions,
 body.light-mode .nav-link.active,
 body.light-mode .page-title span,
-body.light-mode .entry-film,
 body.light-mode .stats-list-count,
 body.light-mode .stats-list-row.is-first .stats-list-name,
 body.light-mode .stats-list-row.is-first .stats-list-rank,

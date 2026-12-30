@@ -65,7 +65,6 @@ def scrape_afi(year):
         
         # Check for section headers (h3 or div containing h3)
         h3 = None
-        containing_div = None
         if current.name == 'h3':
             h3 = current
         elif current.name in ('div', 'link', 'section'):

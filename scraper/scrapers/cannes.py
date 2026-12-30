@@ -5,7 +5,7 @@ CANNES Film Festival Awards Scraper
 
 import re
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results, own_text
+from . import fetch_page, own_text
 
 
 def _winner_names(item, category):

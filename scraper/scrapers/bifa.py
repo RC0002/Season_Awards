@@ -1,4 +1,3 @@
-import sys
 import re
 from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, get_person_gender, own_text
 

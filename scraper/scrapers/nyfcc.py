@@ -4,7 +4,7 @@ NYFCC Awards Scraper
 New York Film Critics Circle Awards
 """
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, init_results
+from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal
 
 
 def scrape_nyfcc(year):

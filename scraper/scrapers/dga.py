@@ -10,7 +10,7 @@ from . import fetch_page, ordinal, person_and_film
 def scrape_dga(year):
     """
     Get DGA (Directors Guild of America) data for a specific year.
-    Reads from pre-scraped dga_awards.json file (scraped via Selenium from dga.org).
+    Reads dga_awards.json: past seasons, corrected by hand (never regenerated).
     """
     import os
     
@@ -25,7 +25,6 @@ def scrape_dga(year):
     
     if not os.path.exists(dga_file):
         print(f"  DGA: File not found: {dga_file}")
-        print(f"       Run 'python scraper/dga_scraper.py' first to scrape DGA data.")
         return results
     
     with open(dga_file, 'r', encoding='utf-8') as f:

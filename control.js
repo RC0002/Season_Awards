@@ -37,12 +37,6 @@ const AWARDS_NAMES = {
 };
 
 const CATEGORIES = ['best-film', 'best-director', 'best-actor', 'best-actress'];
-const CATEGORY_SHORT = {
-    'best-film': 'Film',
-    'best-director': 'Director',
-    'best-actor': 'Actor',
-    'best-actress': 'Actress'
-};
 
 async function loadAnalysis() {
     // Try local file first, then Firebase fallback

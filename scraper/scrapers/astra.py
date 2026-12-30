@@ -211,11 +211,9 @@ def scrape_astra_logic(soup):
                         
                          # Determine category mapping
                         target_cat = 'best-actor'
-                        seen_key = 'actor'
                         
                         if cat_found == 'best-actress' or cat_found == 'supporting-actress':
                             target_cat = 'best-actress'
-                            seen_key = 'actress'
 
                         if person_name:
                              entry = {'name': person_name, 'role': role, 'awards': {'astra': award_val}}

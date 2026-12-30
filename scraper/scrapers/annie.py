@@ -4,7 +4,7 @@ Annie Awards Scraper
 Scrapes Best Animated Feature category only
 """
 
-from . import fetch_page, ordinal, init_results
+from . import fetch_page, ordinal
 
 def scrape_annie(ceremony_number):
     """

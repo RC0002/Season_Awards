@@ -9,7 +9,7 @@ from urllib.parse import quote, unquote
 import requests
 from bs4 import BeautifulSoup
 
-from . import CEREMONY_MAP, URL_TEMPLATES, HTTP_HEADERS, fetch_page, ordinal, init_results
+from . import URL_TEMPLATES, HTTP_HEADERS, fetch_page
 
 IT_WIKI = 'https://it.wikipedia.org/wiki/'
 

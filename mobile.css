@@ -21,8 +21,7 @@
 
     /* Hide sync status on mobile */
     .sync-status,
-    .sync-dot,
-    .connection-status {
+    .sync-dot {
         display: none !important;
     }
 

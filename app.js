@@ -118,7 +118,6 @@ function escapeHtml(value) {
 let currentYear = null;
 let currentCategoryIndex = 0;
 let data = {};
-let editMode = false;
 let isDragging = false;
 let startX = 0;
 let startY = 0;
@@ -749,9 +748,6 @@ function syncYearPicker() {
     });
 }
 
-// Check if GSAP is loaded
-const hasGSAP = typeof gsap !== 'undefined';
-
 function setupThemeToggle() {
     const toggleBtn = document.getElementById('theme-toggle');
     const textSpan = toggleBtn.querySelector('.theme-toggle-text');
@@ -780,32 +776,6 @@ function setupThemeToggle() {
 
         // Update UI
         updateToggleLabel(isLight);
-
-        // GSAP transition if available
-        /* GSAP removed
-        if (hasGSAP) {
-            // ... removed ...
-        }
-        */
-    });
-}
-
-function setupEditToggle() {
-    const toggle = document.getElementById('edit-toggle');
-
-    toggle.addEventListener('click', () => {
-        editMode = !editMode;
-        toggle.classList.toggle('active', editMode);
-        updateEditState();
-    });
-}
-
-function updateEditState() {
-    document.querySelectorAll('.input-field, .btn').forEach(el => {
-        el.disabled = !editMode;
-    });
-    document.querySelectorAll('td.clickable').forEach(cell => {
-        cell.classList.toggle('locked', !editMode);
     });
 }
 
@@ -840,11 +810,6 @@ function createCategoryCards() {
     });
 
 }
-
-// Header input for adding entries to current category
-// Header input functions removed
-
-
 
 // Create swipe indicator dots
 function createSwipeIndicators() {
@@ -1271,59 +1236,6 @@ function checkWhatsNew() {
     setTimeout(close, 15000);
 }
 
-// Load pre-scraped awards data from JSON file for current year
-// year = second year of the season (e.g. 2026 for 2025/26); defaults to the selected season
-async function loadScrapedData(year = null) {
-    const targetYear = year || parseInt(currentYear.split('_')[1]);
-    const filename = `data/data_${targetYear - 1}_${targetYear}.json`;
-
-    try {
-        showLoading(true);
-        const response = await fetch(`${filename}?t=${new Date().getTime()}`);
-
-        if (!response.ok) {
-            console.warn(`⚠️ No scraped data for ${targetYear}`);
-            showLoading(false);
-            return false;
-        }
-
-        const scrapedData = await response.json();
-
-        // Merge scraped data into current data
-        for (const catId in scrapedData) {
-            if (!data[catId]) data[catId] = [];
-
-            // Add entries that don't already exist
-            const existingNames = new Set(data[catId].map(e => e.name));
-            for (const entry of scrapedData[catId]) {
-                if (!existingNames.has(entry.name)) {
-                    data[catId].push(entry);
-                } else {
-                    // Update existing entry with scraped awards
-                    const existing = data[catId].find(e => e.name === entry.name);
-                    if (existing && entry.awards) {
-                        if (!existing.awards) existing.awards = {};
-                        Object.assign(existing.awards, entry.awards);
-                    }
-                }
-            }
-        }
-
-        await saveData();
-        renderAllTables();
-        showLoading(false);
-        console.log(`📥 Loaded scraped data for ${targetYear - 1}/${targetYear}`);
-        return true;
-    } catch (err) {
-        console.error('❌ Failed to load scraped data:', err);
-        showLoading(false);
-        return false;
-    }
-}
-
-// Make loadScrapedData available globally for console use
-window.loadScrapedData = loadScrapedData;
-
 // Save to LocalStorage immediately, then sync to Firebase
 async function saveData() {
     const lsKey = `seasonAwards_${currentYear}`;
@@ -1483,166 +1395,11 @@ async function fetchMissingImages() {
     }
 
     if (needsSave) {
-        if (editMode) saveData();
         // Re-render to show new images
         CONFIG.CATEGORIES.forEach(cat => renderTable(cat.id));
         console.log('✅ Updated missing images from TMDB');
     }
 }
-
-// Reset movie posters for current year to force re-fetch with correct year
-async function resetMoviePosters() {
-    console.log('🔄 Resetting movie posters for', currentYear);
-
-    const filmEntries = data['best-film'] || [];
-    for (const entry of filmEntries) {
-        // Clear existing tmdbId and posterPath to force re-fetch
-        delete entry.tmdbId;
-        delete entry.posterPath;
-    }
-
-    await saveData();
-    console.log('✅ Cleared', filmEntries.length, 'movie IDs. Re-fetching...');
-
-    // Re-fetch with year filter
-    await fetchMissingImages();
-    renderAllTables();
-    console.log('✅ Done! Refresh to see changes.');
-}
-
-// Reset movie posters for ALL years
-async function resetAllMoviePosters() {
-    if (!firebaseReady || !db) {
-        console.error('❌ Firebase not ready');
-        return;
-    }
-
-    console.log('🔄 Resetting movie posters for ALL years...');
-
-    const snapshot = await db.ref('awards').once('value');
-    const allData = snapshot.val();
-
-    if (!allData) {
-        console.log('No data found');
-        return;
-    }
-
-    let totalCleared = 0;
-
-    for (const yearKey in allData) {
-        const yearData = allData[yearKey];
-        if (yearData['best-film']) {
-            for (const entry of yearData['best-film']) {
-                if (entry.tmdbId || entry.posterPath) {
-                    delete entry.tmdbId;
-                    delete entry.posterPath;
-                    totalCleared++;
-                }
-            }
-
-            // Save back to Firebase
-            await db.ref(`awards/${yearKey}/best-film`).set(yearData['best-film']);
-            console.log(`  ✓ ${yearKey}: cleared ${yearData['best-film'].length} films`);
-        }
-    }
-
-    console.log(`✅ Cleared ${totalCleared} movie IDs across all years.`);
-    console.log('🔄 Reloading current year data...');
-
-    // Reload current year
-    await loadData();
-    console.log('✅ Done! Posters will be re-fetched with correct year filter.');
-}
-
-// Make available globally
-window.resetMoviePosters = resetMoviePosters;
-window.resetAllMoviePosters = resetAllMoviePosters;
-
-// Fetch missing images for ALL years and save to Firebase
-async function fetchAllYearsImages() {
-    if (!firebaseReady || !db) {
-        console.error('❌ Firebase not ready');
-        return;
-    }
-
-    console.log('🔄 Fetching missing images for ALL years...');
-
-    const snapshot = await db.ref('awards').once('value');
-    const allData = snapshot.val();
-
-    if (!allData) {
-        console.log('No data found');
-        return;
-    }
-
-    let totalUpdated = 0;
-
-    for (const yearKey in allData) {
-        const yearData = allData[yearKey];
-        const seasonYear = parseInt(yearKey.split('_')[0]);
-        let yearUpdated = 0;
-
-        // Process all categories
-        for (const catId of ['best-film', 'best-actor', 'best-actress', 'best-director']) {
-            if (!yearData[catId]) continue;
-
-            const isPerson = catId !== 'best-film';
-            const entries = yearData[catId];
-
-            for (const entry of entries) {
-                const needsImage = isPerson ? !entry.profilePath : !entry.posterPath;
-
-                if (needsImage && entry.name) {
-                    const searchType = isPerson ? 'person' : 'movie';
-                    const endpoint = searchType === 'movie' ? '/search/movie' : '/search/person';
-
-                    let url = `${CONFIG.TMDB_BASE_URL}${endpoint}?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.name)}`;
-                    if (searchType === 'movie') {
-                        url += `&primary_release_year=${seasonYear}`;
-                    }
-
-                    try {
-                        const response = await fetch(url);
-                        const json = await response.json();
-
-                        if (json.results?.length > 0) {
-                            const match = json.results[0];
-                            if (isPerson && match.profile_path) {
-                                entry.profilePath = match.profile_path;
-                                entry.tmdbId = match.id;
-                                yearUpdated++;
-                            } else if (!isPerson && match.poster_path) {
-                                entry.posterPath = match.poster_path;
-                                entry.tmdbId = match.id;
-                                yearUpdated++;
-                            }
-                        }
-
-                        // Small delay to avoid rate limiting
-                        await new Promise(r => setTimeout(r, 100));
-                    } catch (err) {
-                        console.warn(`  Failed: ${entry.name}`);
-                    }
-                }
-            }
-
-            // Save category back to Firebase
-            if (yearUpdated > 0) {
-                await db.ref(`awards/${yearKey}/${catId}`).set(entries);
-            }
-        }
-
-        if (yearUpdated > 0) {
-            console.log(`  ✓ ${yearKey}: updated ${yearUpdated} images`);
-            totalUpdated += yearUpdated;
-        }
-    }
-
-    console.log(`✅ Done! Updated ${totalUpdated} images total.`);
-    await loadData();
-}
-
-window.fetchAllYearsImages = fetchAllYearsImages;
 
 function renderTable(categoryId) {
     const tbody = document.getElementById(`${categoryId}-tbody`);
@@ -1766,8 +1523,6 @@ function createTableRow(entry, categoryId, index, isPerson) {
         </div>
     `;
 
-    // Removed delete button listener logic since editing is removed
-
     // Add click listener for film details
     if (categoryId === 'best-film') {
         nameCell.style.cursor = 'pointer';
@@ -1818,7 +1573,7 @@ function createTableRow(entry, categoryId, index, isPerson) {
             // Award doesn't cover this category - show N/A strikethrough
             cell.className = 'na-cell';
         } else {
-            cell.className = 'clickable' + (editMode ? '' : ' locked');
+            cell.className = 'award-cell';
 
             // Use award.key for sparse object access
             const value = entry.awards?.[award.key] || '';
@@ -1830,10 +1585,6 @@ function createTableRow(entry, categoryId, index, isPerson) {
                 const awardClass = CONFIG.AWARD_CLASSES[award.key] || 'default-star';
                 cell.classList.add(awardClass);
             }
-
-            cell.addEventListener('click', () => {
-                if (editMode) toggleCell(categoryId, index, award.key, cell, award);
-            });
         }
 
         row.appendChild(cell);
@@ -1841,33 +1592,6 @@ function createTableRow(entry, categoryId, index, isPerson) {
 
     return row;
 }
-
-function toggleCell(categoryId, entryIndex, awardKey, cell, award) {
-    const entry = data[categoryId][entryIndex];
-    if (!entry.awards) entry.awards = {};
-
-    const current = entry.awards[awardKey] || '';
-    const next = current === '' ? 'X' : current === 'X' ? 'Y' : '';
-
-    if (next === '') {
-        delete entry.awards[awardKey];  // Remove empty keys to keep sparse
-    } else {
-        entry.awards[awardKey] = next;
-    }
-    saveData();
-
-    cell.classList.remove('winner', 'nominee', 'academy', 'gg', 'sag', 'critics', 'bafta', 'venice', 'default-star');
-
-    if (next === 'X') {
-        cell.classList.add('nominee');
-    } else if (next === 'Y') {
-        cell.classList.add('winner');
-        const awardClass = CONFIG.AWARD_CLASSES[awardKey] || 'default-star';
-        cell.classList.add(awardClass);
-    }
-}
-
-// Edit and Autocomplete functions removed
 
 window.addEventListener('resize', () => { setPositionByIndex(); });
 
