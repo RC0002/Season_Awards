@@ -447,7 +447,8 @@
         "critics": "X",
         "spirit": "X",
         "oscar": "Y",
-        "dga": "Y"
+        "dga": "Y",
+        "bafta": "X"
       },
       "film": "Birdman",
       "profilePath": "/Av0jewh8wltCl1CB8MfEIrvgfMZ.jpg",
@@ -525,15 +526,6 @@
       },
       "profilePath": "/14kRZ3XxNMyBv717YQSXr3wCucy.jpg",
       "tmdbId": 136495
-    },
-    {
-      "name": "Alejandro González Iñárritu",
-      "film": "Birdman",
-      "awards": {
-        "bafta": "X"
-      },
-      "profilePath": "/Av0jewh8wltCl1CB8MfEIrvgfMZ.jpg",
-      "tmdbId": 223
     },
     {
       "name": "James Marsh",

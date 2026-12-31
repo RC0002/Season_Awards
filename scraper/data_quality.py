@@ -16,6 +16,8 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 
+from scrapers import clean_person_name
+
 CATEGORIES = ['best-film', 'best-director', 'best-actor', 'best-actress']
 PERSON_CATEGORIES = CATEGORIES[1:]
 VALID_OUTCOMES = ('Y', 'X')
@@ -78,6 +80,18 @@ def same_title(a, b):
                 or re.search(r'\s&\s', clean_title(a if len(norm_title(a)) > len(norm_title(b)) else b)))
 
 
+# The same person credited in two ways (the DGA uses legal names): normalized spelling -> usual one
+_SAME_PERSON = {
+    'alejandro gonzalez inarritu': 'alejandro g inarritu',
+    'aunjanue ellis': 'aunjanue ellis taylor',
+    'chris e nolan': 'christopher nolan',
+    'daniel boyle': 'danny boyle',
+    'william condon': 'bill condon',
+    'yuh jung youn': 'youn yuh jung',
+    'zhang ziyi': 'ziyi zhang',
+}
+
+
 def norm_name(name):
     """Key for "same person": ignores case, accents, punctuation and the duo spelling.
     "Bong Joon-ho" = "Bong Joon Ho", "Leslie Odom, Jr." = "Leslie Odom Jr.",
@@ -91,8 +105,8 @@ def norm_name(name):
         parts[0].append(parts[1][-1])
     # A duo is the same in either order: "Javier Calvo and Javier Ambrossi" = "Javier Ambrossi and Javier Calvo"
     n = ' and '.join(sorted(' '.join(p) for p in parts))
-    n = n.replace('-', ' ')
-    return ' '.join(n.split())
+    n = ' '.join(n.replace('-', ' ').split())
+    return _SAME_PERSON.get(n, n)
 
 
 def _title_badness(title):
@@ -178,6 +192,7 @@ def consolidate(data):
         order = []
         for e in data.get(cat, []):
             e = dict(e)
+            e['name'] = clean_person_name(e['name']) or e['name']
             if e.get('film'):
                 film = clean_title(e['film'])
                 if film:

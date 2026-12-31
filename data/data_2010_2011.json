@@ -386,12 +386,12 @@
       "tmdbId": 37495
     },
     {
-      "name": "Kick",
+      "name": "Kick-Ass",
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/yQD2PRDmFnpwj96IRFMhgNqtmEV.jpg",
-      "tmdbId": 26869
+      "posterPath": "/iHMbrTHJwocsNvo5murCBw0CwTo.jpg",
+      "tmdbId": 23483
     },
     {
       "name": "Monsters",
@@ -504,7 +504,8 @@
       "awards": {
         "gg": "X",
         "bafta": "X",
-        "critics": "X"
+        "critics": "X",
+        "dga": "X"
       },
       "film": "Inception",
       "profilePath": "/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg",
@@ -541,14 +542,6 @@
       }
     },
     {
-      "name": "Chris E. Nolan",
-      "film": "Inception",
-      "awards": {
-        "dga": "X"
-      },
-      "profilePath": "/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg"
-    },
-    {
       "name": "Mike Leigh",
       "film": "Another Year",
       "awards": {
@@ -559,7 +552,7 @@
     },
     {
       "name": "Matthew Vaughn",
-      "film": "Kick",
+      "film": "Kick-Ass",
       "awards": {
         "bifa": "X"
       },

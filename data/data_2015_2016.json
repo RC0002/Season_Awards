@@ -438,19 +438,11 @@
       "awards": {
         "gg": "Y",
         "oscar": "Y",
-        "critics": "X"
-      },
-      "film": "The Revenant",
-      "profilePath": "/Av0jewh8wltCl1CB8MfEIrvgfMZ.jpg",
-      "tmdbId": 223
-    },
-    {
-      "name": "Alejandro González Iñárritu",
-      "film": "The Revenant",
-      "awards": {
+        "critics": "X",
         "bafta": "Y",
         "dga": "Y"
       },
+      "film": "The Revenant",
       "profilePath": "/Av0jewh8wltCl1CB8MfEIrvgfMZ.jpg",
       "tmdbId": 223
     },
@@ -980,7 +972,7 @@
     },
     {
       "name": "Tom Hiddleston",
-      "film": "High",
+      "film": "High-Rise",
       "awards": {
         "bifa": "X"
       },
@@ -989,7 +981,7 @@
     },
     {
       "name": "Luke Evans",
-      "film": "High",
+      "film": "High-Rise",
       "awards": {
         "bifa": "X"
       },
@@ -1445,16 +1437,17 @@
       "tmdbId": 1283
     },
     {
-      "name": "Anne",
-      "film": "Marie Duff",
+      "name": "Anne-Marie Duff",
+      "film": "Suffragette",
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/nbccV2pMoyLTCeg5DQip24Eq0Jp.jpg"
+      "profilePath": "/fR3z8QgUDPb6Br5fUmm0ASPTWWx.jpg",
+      "tmdbId": 37058
     },
     {
       "name": "Sienna Miller",
-      "film": "High",
+      "film": "High-Rise",
       "awards": {
         "bifa": "X"
       },

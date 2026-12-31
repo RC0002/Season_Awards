@@ -628,12 +628,13 @@
       "tmdbId": 1392433
     },
     {
-      "name": "Lin",
+      "name": "Lin-Manuel Miranda",
       "awards": {
         "astra": "X"
       },
-      "film": "Manuel Miranda",
-      "profilePath": "/aL87Za52elH81zMiXQn5C7AXAeg.jpg"
+      "film": "tick, tick... BOOM!",
+      "profilePath": "/r0wFwPa041pZ1QM66yJWuQXCkqx.jpg",
+      "tmdbId": 1179651
     },
     {
       "name": "Pablo Larraín",
@@ -1210,8 +1211,8 @@
       "tmdbId": 98103
     },
     {
-      "name": "Lucian River",
-      "film": "Chauhan",
+      "name": "Lucian River-Chauhan",
+      "film": "Encounter",
       "awards": {
         "bifa": "X"
       },
@@ -1480,22 +1481,13 @@
       "awards": {
         "gg": "X",
         "bafta": "X",
-        "oscar": "X"
-      },
-      "film": "King Richard",
-      "role": "Supporting",
-      "profilePath": "/e54DfgDyS67xdtomYODFule6Ofa.jpg",
-      "tmdbId": 53923
-    },
-    {
-      "name": "Aunjanue Ellis",
-      "film": "King Richard",
-      "role": "Supporting",
-      "awards": {
+        "oscar": "X",
         "critics": "X",
         "lafca": "X",
         "astra": "X"
       },
+      "film": "King Richard",
+      "role": "Supporting",
       "profilePath": "/e54DfgDyS67xdtomYODFule6Ofa.jpg",
       "tmdbId": 53923
     },

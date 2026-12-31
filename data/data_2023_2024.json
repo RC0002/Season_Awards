@@ -635,12 +635,13 @@
       "tmdbId": 53708
     },
     {
-      "name": "Raine Allen",
-      "film": "Miller",
+      "name": "Raine Allen-Miller",
+      "film": "Rye Lane",
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/66mOPPT5uByj4BneZZxxbzhOnoc.jpg"
+      "profilePath": "/66mOPPT5uByj4BneZZxxbzhOnoc.jpg",
+      "tmdbId": 3741441
     },
     {
       "name": "Sam H. Freeman and Ng Choon Ping",
@@ -1147,12 +1148,13 @@
       "profilePath": "/rGWHZ8Aku3ymyt4sTHUADYaf7oy.jpg"
     },
     {
-      "name": "Amir El",
-      "film": "Masry",
+      "name": "Amir El-Masry",
+      "film": "In Camera",
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/naHrnri1hs5mMcvydNIORuM2nQn.jpg"
+      "profilePath": "/naHrnri1hs5mMcvydNIORuM2nQn.jpg",
+      "tmdbId": 1739403
     },
     {
       "name": "Jamie Foxx",
@@ -1291,12 +1293,12 @@
       "tmdbId": 1064167
     },
     {
-      "name": "Mia McKenna",
-      "film": "Bruce",
+      "name": "Mia McKenna-Bruce",
+      "film": "How to Have Sex",
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/3CbwQW082wmd8C0IpmgDvxJUjog.jpg",
+      "profilePath": "/zVmrUsxaLDiWyIKtMxX5N12D6G8.jpg",
       "tmdbId": 113236
     },
     {

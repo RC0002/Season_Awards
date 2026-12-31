@@ -651,7 +651,8 @@
         "critics": "Y",
         "lafca": "Y",
         "spirit": "X",
-        "astra": "X"
+        "astra": "X",
+        "gotham": "X"
       },
       "profilePath": "/1lz1wLOuPFSRIratMz0SxD3tkJ.jpg",
       "tmdbId": 172069
@@ -1021,13 +1022,6 @@
       "tmdbId": 30082
     },
     {
-      "name": "Chadwick Boseman (posthumously)",
-      "awards": {
-        "gotham": "X"
-      },
-      "film": "Ma Rainey's Black Bottom"
-    },
-    {
       "name": "Jude Law",
       "awards": {
         "gotham": "X"
@@ -1055,13 +1049,13 @@
       "tmdbId": 88124
     },
     {
-      "name": "Kingsley Ben",
+      "name": "Kingsley Ben-Adir",
       "awards": {
         "astra": "X"
       },
-      "film": "Adir",
-      "profilePath": "/vQtBqpF2HDdzbfXHDzR4u37i1Ac.jpg",
-      "tmdbId": 2282
+      "film": "One Night in Miami...",
+      "profilePath": "/yCJNGOQKavWqOZSIEPKvQVlyAwA.jpg",
+      "tmdbId": 1417352
     },
     {
       "name": "Bo Burnham",
@@ -1091,12 +1085,13 @@
       "tmdbId": 1479869
     },
     {
-      "name": "Amir El",
-      "film": "Masry",
+      "name": "Amir El-Masry",
+      "film": "Limbo",
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/naHrnri1hs5mMcvydNIORuM2nQn.jpg"
+      "profilePath": "/naHrnri1hs5mMcvydNIORuM2nQn.jpg",
+      "tmdbId": 1739403
     },
     {
       "name": "Harris Dickinson",
@@ -1154,7 +1149,9 @@
         "critics": "X",
         "lafca": "Y",
         "spirit": "Y",
-        "astra": "Y"
+        "astra": "Y",
+        "oscar": "Y",
+        "gotham": "X"
       },
       "profilePath": "/rSoSAX85gvPNSWmWXcCaJ2eBPrp.jpg",
       "tmdbId": 1080935
@@ -1233,17 +1230,6 @@
       },
       "profilePath": "/54zMzFLxL5AKnDR9AlsZLl9VhaG.jpg",
       "tmdbId": 1658802
-    },
-    {
-      "name": "Yuh-jung Youn",
-      "film": "Minari",
-      "role": "Supporting",
-      "awards": {
-        "oscar": "Y",
-        "gotham": "X"
-      },
-      "profilePath": "/rSoSAX85gvPNSWmWXcCaJ2eBPrp.jpg",
-      "tmdbId": 1080935
     },
     {
       "name": "Wunmi Mosaku",

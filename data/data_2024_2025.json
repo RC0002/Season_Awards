@@ -1178,7 +1178,8 @@
         "critics": "X",
         "gotham": "X",
         "lafca": "Y",
-        "nyfcc": "Y"
+        "nyfcc": "Y",
+        "bifa": "Y"
       },
       "profilePath": "/bJ6p32cswcp0xvqiZC7S5tiwa2K.jpg",
       "tmdbId": 17352
@@ -1216,15 +1217,6 @@
       "film": "Emilia Pérez",
       "profilePath": "/aUBNKmudV1CCMUHskWemg58vc3n.jpg",
       "tmdbId": 983710
-    },
-    {
-      "name": "Marianne Jean",
-      "film": "Baptiste",
-      "awards": {
-        "bifa": "Y"
-      },
-      "profilePath": "/bJ6p32cswcp0xvqiZC7S5tiwa2K.jpg",
-      "tmdbId": 17352
     },
     {
       "name": "Danielle Deadwyler",
@@ -1381,7 +1373,8 @@
       "film": "Nickel Boys",
       "role": "Supporting",
       "awards": {
-        "critics": "X"
+        "critics": "X",
+        "astra": "X"
       },
       "profilePath": "/e54DfgDyS67xdtomYODFule6Ofa.jpg",
       "tmdbId": 53923
@@ -1394,15 +1387,6 @@
       "film": "Smile 2",
       "profilePath": "/knSGMaEaH6CZaYw7GQpvxyJcsz7.jpg",
       "tmdbId": 240724
-    },
-    {
-      "name": "Aunjanue Ellis",
-      "awards": {
-        "astra": "X"
-      },
-      "film": "Taylor",
-      "profilePath": "/e54DfgDyS67xdtomYODFule6Ofa.jpg",
-      "tmdbId": 53923
     },
     {
       "name": "Radhika Apte",

@@ -535,17 +535,11 @@
       "name": "Bill Condon",
       "film": "Dreamgirls",
       "awards": {
-        "critics": "X"
+        "critics": "X",
+        "dga": "X"
       },
       "profilePath": "/dk7EK0mbUxgoDr7ki9kgYHu4cZs.jpg",
       "tmdbId": 15557
-    },
-    {
-      "name": "William Condon",
-      "film": "Dreamgirls",
-      "awards": {
-        "dga": "X"
-      }
     },
     {
       "name": "Robert Altman",
@@ -584,13 +578,13 @@
       "tmdbId": 1884
     },
     {
-      "name": "Michael Caton",
-      "film": "Jones",
+      "name": "Michael Caton-Jones",
+      "film": "Shooting Dogs",
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/8V9uSF00fv8AHt51I0hwFDKAYDT.jpg",
-      "tmdbId": 75889
+      "profilePath": "/kans2pcNqq8WIS3Up2oKqIBssIi.jpg",
+      "tmdbId": 30365
     },
     {
       "name": "Shane Meadows",

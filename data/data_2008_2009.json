@@ -384,7 +384,8 @@
         "gg": "Y",
         "critics": "Y",
         "lafca": "Y",
-        "bifa": "Y"
+        "bifa": "Y",
+        "dga": "Y"
       },
       "profilePath": "/b5qQpFHmgNyvV1t81ou17Jt2fRj.jpg",
       "tmdbId": 2034
@@ -420,13 +421,6 @@
       "film": "Three Monkeys",
       "profilePath": "/32Xm1HyO2GuwoefCoTJchPsXV7L.jpg",
       "tmdbId": 56214
-    },
-    {
-      "name": "Daniel Boyle",
-      "film": "Slumdog Millionaire",
-      "awards": {
-        "dga": "Y"
-      }
     },
     {
       "name": "Tom McCarthy",

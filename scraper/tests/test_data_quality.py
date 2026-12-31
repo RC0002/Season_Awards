@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 from conftest import DATA_DIR
 from data_quality import clean_title, consolidate, find_issues, same_title
-from scrapers import own_text
+from scrapers import clean_person_name, own_text, person_and_film
 
 
 @pytest.mark.parametrize('raw,clean', [
@@ -160,3 +160,32 @@ def test_own_text_ignores_nested_nominee_list():
                        '<ul><li>Mary Bronstein – <i>If I Had Legs</i></li></ul></li></ul>',
                        'html.parser').li
     assert own_text(li) == 'Clint Bentley – Train Dreams'
+
+
+@pytest.mark.parametrize('raw,expected', [
+    ('Harry Dean Stanton as Lucky', 'Harry Dean Stanton'),
+    ('Chadwick Boseman (posthumously)', 'Chadwick Boseman'),
+    ('Chadwick Boseman (posthumous nominee)', 'Chadwick Boseman'),
+    ('Asa Butterfield', 'Asa Butterfield'),
+    ('Thomas Haden Church', 'Thomas Haden Church'),
+])
+def test_clean_person_name(raw, expected):
+    assert clean_person_name(raw) == expected
+
+
+@pytest.mark.parametrize('item', [
+    'Harry Dean Stanton as Lucky – <i>Lucky</i>',
+    'Harry Dean Stanton – <i>Lucky</i> as Lucky',
+    'Harry Dean Stanton (posthumously) – <i>Lucky</i> as Lucky',
+])
+def test_character_is_never_part_of_the_name(item):
+    li = BeautifulSoup(f'<li>{item}</li>', 'html.parser').li
+    assert person_and_film(li) == ('Harry Dean Stanton', 'Lucky')
+
+
+def test_legal_name_and_usual_name_are_one_person():
+    data = {'best-film': [], 'best-actor': [], 'best-actress': [], 'best-director': [
+        {'name': 'Danny Boyle', 'film': 'Slumdog Millionaire', 'awards': {'oscar': 'Y'}},
+        {'name': 'Daniel Boyle', 'film': 'Slumdog Millionaire', 'awards': {'dga': 'Y'}}]}
+    data, _ = consolidate(data)
+    assert [e['awards'] for e in data['best-director']] == [{'oscar': 'Y', 'dga': 'Y'}]

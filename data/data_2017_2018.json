@@ -926,11 +926,12 @@
       "tmdbId": 19292
     },
     {
-      "name": "Harry Dean Stanton as Lucky",
+      "name": "Harry Dean Stanton",
       "awards": {
         "gotham": "X"
       },
-      "film": "Lucky"
+      "film": "Lucky",
+      "profilePath": "/9zOTpVMwMHNjPFBNoPy9vOBT1NC.jpg"
     },
     {
       "name": "Harris Dickinson",

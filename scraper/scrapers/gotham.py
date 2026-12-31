@@ -5,7 +5,7 @@ GOTHAM Awards Scraper
 
 import re
 
-from . import CEREMONY_MAP, URL_TEMPLATES, fetch_page, get_person_gender
+from . import CEREMONY_MAP, URL_TEMPLATES, clean_person_name, fetch_page, get_person_gender
 
 # "Name – Film" separator: en/em dash, or a spaced hyphen (bare hyphens belong to names/titles)
 _SEPARATOR = re.compile(r'\s*[–—]\s*|\s+-\s+')
@@ -106,9 +106,9 @@ def scrape_gotham(year):
             if category_type == 'best-film':
                 cat, entry = 'best-film', {'name': name, 'awards': {'gotham': outcome}}
             else:
+                name = clean_person_name(name)   # sometimes "Name as Character – Film"
                 if category_type in ('lead', 'supporting'):
-                    # "Name – Film as Character" (sometimes "Name as Character – Film")
-                    name = re.split(r'\s+as\s+', name, maxsplit=1)[0].strip()
+                    # "Name – Film as Character"
                     if film:
                         film = re.split(r'\s+as\s+', film, maxsplit=1)[0].strip()
                     cat = 'best-actress' if get_person_gender(name) == 1 else 'best-actor'

@@ -261,6 +261,15 @@ def own_text(li):
 _NAME_FILM_SPLIT = re.compile(r'\s*[–—]\s*|\s+-\s+')
 
 
+def clean_person_name(name):
+    """Only the person: drops the character and the notes some pages put next to the name.
+    "Harry Dean Stanton as Lucky" -> "Harry Dean Stanton",
+    "Chadwick Boseman (posthumously)" -> "Chadwick Boseman"."""
+    name = re.sub(r'\s*\(\s*posthumous(?:ly)?\b[^)]*\)', '', name, flags=re.IGNORECASE)
+    name = re.split(r'\s+as\s+', name, maxsplit=1)[0]
+    return ' '.join(name.split()).strip(' ,')
+
+
 def person_and_film(li):
     """
     "Name – Film as Character" read from the item's own text, not from its links:
@@ -273,7 +282,7 @@ def person_and_film(li):
     parts = _NAME_FILM_SPLIT.split(text, maxsplit=1)
     if len(parts) != 2:
         return None
-    name = ' '.join(parts[0].split()).strip(' ,')
+    name = clean_person_name(parts[0])
     if len(name) < 2 or len(name.split()) > 9:
         return None
     film = None

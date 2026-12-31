@@ -9,6 +9,8 @@ from collections import Counter
 import pytest
 
 from conftest import DATA_DIR
+from data_quality import norm_name
+from scrapers import clean_person_name
 
 CATEGORIES = ['best-film', 'best-director', 'best-actor', 'best-actress']
 SEASON_FILES = sorted(glob.glob(os.path.join(DATA_DIR, 'data_*_*.json')))
@@ -54,6 +56,35 @@ def test_no_person_split_by_missing_film(season):
             if len(entries) > 1 and None in films and len(films - {None}) == 1:
                 split.append((cat, name))
     assert split == []
+
+
+def test_person_names_hold_only_the_person(season):
+    """No "Name as Character" and no "(posthumously)"."""
+    assert [e['name'] for cat in CATEGORIES[1:] for e in season.get(cat, [])
+            if clean_person_name(e['name']) != e['name']] == []
+
+
+def test_no_person_split_by_name_variant(season):
+    """Two spellings of one person for the same film split that person's awards."""
+    keys = Counter((cat, norm_name(e['name']), e.get('film', '')) for cat in CATEGORIES[1:] for e in season.get(cat, []))
+    assert [k for k, n in keys.items() if n > 1] == []
+
+
+def test_no_name_cut_at_a_hyphen(season):
+    """An old parser read "Marianne Jean-Baptiste – Hard Truths" as Marianne Jean in "Baptiste": the same
+    TMDB person then had two names in one category."""
+    names = {}
+    for cat in CATEGORIES[1:]:
+        for e in season.get(cat, []):
+            if e.get('tmdbId'):
+                names.setdefault((cat, e['tmdbId']), set()).add(e['name'])
+    assert [n for n in names.values() if len(n) > 1 and n != {'Robin Wright', 'Robin Wright Penn'}] == []
+
+
+def test_one_director_row_per_film(season):
+    """Co-directors share one row, so a second row for a film is the same person spelled differently."""
+    films = Counter(e['film'] for e in season.get('best-director', []) if e.get('film'))
+    assert [f for f, n in films.items() if n > 1] == []
 
 
 def test_oscar_winner_counts(season):

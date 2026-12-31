@@ -1171,7 +1171,8 @@
       "name": "Ziyi Zhang",
       "awards": {
         "gg": "X",
-        "bafta": "X"
+        "bafta": "X",
+        "sag": "X"
       },
       "film": "Memoirs of a Geisha",
       "role": "Leading",
@@ -1238,16 +1239,6 @@
       },
       "profilePath": "/mxENo8tEvN0998PrNidYkN4wGGO.jpg",
       "tmdbId": 4154
-    },
-    {
-      "name": "Zhang Ziyi",
-      "awards": {
-        "sag": "X"
-      },
-      "film": "Memoirs of a Geisha",
-      "role": "Leading",
-      "profilePath": "/sjtAc10h5LaIaKV6Y1LoZoeE7HT.jpg",
-      "tmdbId": 1339
     },
     {
       "name": "Joan Allen",
@@ -1333,7 +1324,7 @@
     },
     {
       "name": "Emily Watson",
-      "film": "Wah",
+      "film": "Wah-Wah",
       "awards": {
         "bifa": "X"
       },

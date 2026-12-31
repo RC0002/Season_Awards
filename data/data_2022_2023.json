@@ -561,7 +561,8 @@
       "film": "The Woman King",
       "awards": {
         "critics": "X",
-        "bafta": "X"
+        "bafta": "X",
+        "astra": "X"
       },
       "profilePath": "/vXEqrYSSqeAssUanykR3h98KfXz.jpg",
       "tmdbId": 71947
@@ -592,14 +593,6 @@
       },
       "profilePath": "/oWLUXWY0j8TYzwnf2wETYWO181S.jpg",
       "tmdbId": 86270
-    },
-    {
-      "name": "Gina Prince",
-      "awards": {
-        "astra": "X"
-      },
-      "film": "Bythewood",
-      "profilePath": "/vXEqrYSSqeAssUanykR3h98KfXz.jpg"
     },
     {
       "name": "Oliver Hermanus",
