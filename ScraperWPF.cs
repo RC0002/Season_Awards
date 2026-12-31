@@ -154,6 +154,8 @@ namespace SeasonAwardsScraper
             Child = label;
             MouseEnter += delegate { if (enabled) Background = hoverBg; };
             MouseLeave += delegate { Background = normalBg; };
+            // Without this the press reaches the title bar, whose DragMove() swallows the click on minimize and close
+            MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e) { e.Handled = true; };
             MouseLeftButtonUp += delegate { if (enabled && Click != null) Click(this, EventArgs.Empty); };
         }
 
