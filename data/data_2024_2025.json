@@ -201,8 +201,9 @@
         "afi": "Y"
       },
       "note": "AFI Special Award",
-      "posterPath": "/fsUnySgQ6IBuK6Qxbp4HLnG7xD7.jpg",
-      "tmdbId": 780411
+      "posterPath": "/tN9OcbkAOPwHSr1sgMornZtQZBx.jpg",
+      "tmdbId": 241259,
+      "tmdbType": "tv"
     },
     {
       "name": "Juror #2",
@@ -225,8 +226,8 @@
       "awards": {
         "venice": "Y"
       },
-      "posterPath": "/oESLBZVSmHQJHxCNKOtpH49MmKn.jpg",
-      "tmdbId": 160882
+      "posterPath": "/qMibLyArrlBJ87AoqQBeVaFeRXp.jpg",
+      "tmdbId": 1088514
     },
     {
       "name": "The Wild Robot",
@@ -386,8 +387,8 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/dQrNM5Vsr9CK8o6lmofav9Dueq9.jpg",
-      "tmdbId": 962194
+      "posterPath": "/oCf5O6uxooTvRwKVnLHwGqZUifq.jpg",
+      "tmdbId": 1120911
     },
     {
       "name": "Alien: Romulus",
@@ -508,7 +509,8 @@
         "cannes": "Y"
       },
       "film": "Grand Tour",
-      "profilePath": "/fnMMAUMerPEqZKQBscVtV2cUv6U.jpg"
+      "profilePath": "/sdmFJMH2RYHSkicWnAqr4OeGPCf.jpg",
+      "tmdbId": 150512
     },
     {
       "name": "Mohammad Rasoulof",
@@ -564,7 +566,8 @@
         "critics": "X",
         "dga": "X"
       },
-      "profilePath": "/st8iwTbaPHmX0lOiyGFC4sIcA8H.jpg"
+      "profilePath": "/st8iwTbaPHmX0lOiyGFC4sIcA8H.jpg",
+      "tmdbId": 221522
     },
     {
       "name": "Denis Villeneuve",
@@ -613,7 +616,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/ol6skeUdmRIB2eZDq3YJpJjY4P3.jpg"
+      "profilePath": "/ol6skeUdmRIB2eZDq3YJpJjY4P3.jpg",
+      "tmdbId": 71082
     },
     {
       "name": "Nora Fingscheidt",
@@ -687,7 +691,7 @@
         "lafca": "Y",
         "nyfcc": "Y"
       },
-      "profilePath": "/b5EC4nziLhBRX4GOcYx2BdS3FTt.jpg",
+      "profilePath": "/4TiNEWVb5R0E62H9ljkY9RU4PoK.jpg",
       "tmdbId": 18793
     },
     {
@@ -704,7 +708,7 @@
         "gotham": "X",
         "nyfcc": "Y"
       },
-      "profilePath": "/qBc7ahQrpVpcllaZ5hkivsOEb3C.jpg",
+      "profilePath": "/1dBItgLFBNGEXnI48VvnnN2vFaX.jpg",
       "tmdbId": 3490
     },
     {
@@ -793,7 +797,7 @@
         "gg": "X",
         "cannes": "Y"
       },
-      "profilePath": "/og4I51GsuwohdPgoELOHVMMqMre.jpg",
+      "profilePath": "/tieweg1VUZujs1du24GT9CMyAMw.jpg",
       "tmdbId": 88124
     },
     {
@@ -835,7 +839,8 @@
         "bifa": "Y"
       },
       "profilePath": "/mXehrpUeS4aXvDZPB0PyofqwSAi.jpg",
-      "tmdbId": 1285450
+      "tmdbId": 1285450,
+      "role": "Supporting"
     },
     {
       "name": "Ralph Fiennes",
@@ -971,7 +976,8 @@
       },
       "film": "Ghostlight",
       "profilePath": "/8iYC1mkinpTGXF39FiKRYLlkwtQ.jpg",
-      "tmdbId": 1313093
+      "tmdbId": 1313093,
+      "role": "Leading"
     },
     {
       "name": "Justice Smith",
@@ -981,7 +987,8 @@
       },
       "film": "I Saw the TV Glow",
       "profilePath": "/htJrcOzYkLVcnF4ExT4O1bDN5e5.jpg",
-      "tmdbId": 1029934
+      "tmdbId": 1029934,
+      "role": "Leading"
     },
     {
       "name": "Jack Haven",
@@ -991,7 +998,8 @@
       },
       "film": "I Saw the TV Glow",
       "profilePath": "/gnf88fDvg0FI9lbWvcNsdA9NBDH.jpg",
-      "tmdbId": 1637781
+      "tmdbId": 1637781,
+      "role": "Supporting"
     },
     {
       "name": "Gabriel LaBelle",
@@ -1010,15 +1018,8 @@
         "bifa": "X"
       },
       "profilePath": "/nXO8DE4biVXY4UDYP0NdIY1zvXS.jpg",
-      "tmdbId": 27578
-    },
-    {
-      "name": "Michele Austin",
-      "film": "Hard Truths",
-      "awards": {
-        "bifa": "X"
-      },
-      "profilePath": "/xwUikOrP51Y3FnKysZ4dr3saGFZ.jpg"
+      "tmdbId": 27578,
+      "role": "Leading"
     },
     {
       "name": "Barry Keoghan",
@@ -1027,7 +1028,8 @@
         "bifa": "X"
       },
       "profilePath": "/ngoitknM6hw8fffLywyvjzy6Iti.jpg",
-      "tmdbId": 1290466
+      "tmdbId": 1290466,
+      "role": "Supporting"
     },
     {
       "name": "Jack O'Connell",
@@ -1036,7 +1038,8 @@
         "bifa": "X"
       },
       "profilePath": "/9RrqnB1BRaWWHEjlWVVAna0sdBB.jpg",
-      "tmdbId": 85065
+      "tmdbId": 85065,
+      "role": "Supporting"
     },
     {
       "name": "Karren Karagulian",
@@ -1045,7 +1048,8 @@
       },
       "film": "Anora",
       "profilePath": "/rxyx8OFgShe0Kolptm5LpbsOUJj.jpg",
-      "tmdbId": 966306
+      "tmdbId": 966306,
+      "role": "Supporting"
     },
     {
       "name": "Brian Tyree Henry",
@@ -1054,7 +1058,8 @@
       },
       "film": "The Fire Inside",
       "profilePath": "/1UgDnFt3OteCJQPiUelWzIR5bvT.jpg",
-      "tmdbId": 226366
+      "tmdbId": 226366,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1107,7 +1112,7 @@
         "gotham": "X",
         "lafca": "X"
       },
-      "profilePath": "/wApParZYBDi4yxekjfxjKEifJYh.jpg",
+      "profilePath": "/yCKtUoBbHprVDdFIWoFXlwef3Ch.jpg",
       "tmdbId": 3416
     },
     {
@@ -1166,7 +1171,7 @@
         "sag": "X",
         "astra": "Y"
       },
-      "profilePath": "/pwawoyEc6XK7IBKwWHwMO5WfBED.jpg",
+      "profilePath": "/r32wWnx7CKW9SgRKaQ4qAgja5QK.jpg",
       "tmdbId": 226001
     },
     {
@@ -1335,7 +1340,7 @@
         "oscar": "X",
         "sag": "X"
       },
-      "profilePath": "/fcujBTiKyZgJzaDenhv5ryo9SyB.jpg",
+      "profilePath": "/5vwytS9o5t8EINBGOGx677iowQi.jpg",
       "tmdbId": 1525043
     },
     {
@@ -1386,7 +1391,8 @@
       },
       "film": "Smile 2",
       "profilePath": "/knSGMaEaH6CZaYw7GQpvxyJcsz7.jpg",
-      "tmdbId": 240724
+      "tmdbId": 240724,
+      "role": "Leading"
     },
     {
       "name": "Radhika Apte",
@@ -1395,7 +1401,8 @@
         "bifa": "X"
       },
       "profilePath": "/wKPybRcSYcbgDiJZwELudrRNf0r.jpg",
-      "tmdbId": 223167
+      "tmdbId": 223167,
+      "role": "Leading"
     },
     {
       "name": "Susan Chardy",
@@ -1404,7 +1411,8 @@
         "bifa": "X"
       },
       "profilePath": "/1IAWjFG17nBE92IywWgJdfMYLCB.jpg",
-      "tmdbId": 4685243
+      "tmdbId": 4685243,
+      "role": "Leading"
     },
     {
       "name": "Alicia Vikander",
@@ -1413,7 +1421,8 @@
         "bifa": "X"
       },
       "profilePath": "/9pmHTbXeRxUF51jJKthmHI49u9z.jpg",
-      "tmdbId": 227454
+      "tmdbId": 227454,
+      "role": "Leading"
     },
     {
       "name": "Elizabeth Chisela",
@@ -1422,7 +1431,8 @@
         "bifa": "X"
       },
       "profilePath": "/nMsiZtOC7HgMdiAXNdbb55gxUnz.jpg",
-      "tmdbId": 4685247
+      "tmdbId": 4685247,
+      "role": "Supporting"
     },
     {
       "name": "Hayley Squires",
@@ -1431,7 +1441,8 @@
         "bifa": "X"
       },
       "profilePath": "/nBchYkC2f1boBqJlYny5OVsxgFQ.jpg",
-      "tmdbId": 1182598
+      "tmdbId": 1182598,
+      "role": "Supporting"
     },
     {
       "name": "Ryan Destiny",
@@ -1440,7 +1451,8 @@
       },
       "film": "The Fire Inside",
       "profilePath": "/hyonGsa5L44MyEjN4AfrujW5R3h.jpg",
-      "tmdbId": 1711828
+      "tmdbId": 1711828,
+      "role": "Leading"
     },
     {
       "name": "Hunter Schafer",
@@ -1449,7 +1461,8 @@
       },
       "film": "Cuckoo",
       "profilePath": "/6ZDieLlbm2m3jbYaxsHFo7cWWzJ.jpg",
-      "tmdbId": 2340180
+      "tmdbId": 2340180,
+      "role": "Leading"
     },
     {
       "name": "June Squibb",
@@ -1458,7 +1471,8 @@
       },
       "film": "Thelma",
       "profilePath": "/a7vkoLhc8JGkdvDbHvpgKKHUPHH.jpg",
-      "tmdbId": 35515
+      "tmdbId": 35515,
+      "role": "Leading"
     },
     {
       "name": "Joan Chen",
@@ -1467,7 +1481,8 @@
       },
       "film": "Dìdi",
       "profilePath": "/yV8glhrxb5m9Uwz4n63JPdVjWvj.jpg",
-      "tmdbId": 6720
+      "tmdbId": 6720,
+      "role": "Supporting"
     },
     {
       "name": "Carol Kane",
@@ -1487,7 +1502,8 @@
       },
       "film": "Girls Will Be Girls",
       "profilePath": "/8WCuR3HcPYBeS2tQusFTEl596hM.jpg",
-      "tmdbId": 1399177
+      "tmdbId": 1399177,
+      "role": "Supporting"
     },
     {
       "name": "Natasha Lyonne",
@@ -1496,7 +1512,8 @@
       },
       "film": "His Three Daughters",
       "profilePath": "/2QJoTBEIeYyjGSDot9qxv2ayPH3.jpg",
-      "tmdbId": 10871
+      "tmdbId": 10871,
+      "role": "Supporting"
     },
     {
       "name": "Katy O'Brian",
@@ -1505,7 +1522,18 @@
       },
       "film": "Love Lies Bleeding",
       "profilePath": "/lEz7WmJPrBGSsIkEiAA10t5nDDM.jpg",
-      "tmdbId": 2252989
+      "tmdbId": 2252989,
+      "role": "Supporting"
+    },
+    {
+      "name": "Michele Austin",
+      "film": "Hard Truths",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/xwUikOrP51Y3FnKysZ4dr3saGFZ.jpg",
+      "role": "Supporting",
+      "tmdbId": 145694
     }
   ]
 }

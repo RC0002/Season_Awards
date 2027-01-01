@@ -10,8 +10,7 @@
         "afi": "Y",
         "nyfcc": "Y",
         "wga": "Y",
-        "adg": "X",
-        "critics": "Y"
+        "critics": "X"
       },
       "genre": "Drama",
       "posterPath": "/jbccmnqE4oAPI67bApgt2JiRPz8.jpg",
@@ -43,7 +42,7 @@
         "nbr": "Y",
         "afi": "Y",
         "wga": "Y",
-        "critics": "Y"
+        "critics": "X"
       },
       "posterPath": "/7mGFmij1FZD5eUnNwvUjmpqrDl6.jpg",
       "tmdbId": 14295
@@ -59,7 +58,7 @@
         "wga": "X",
         "bifa": "Y",
         "adg": "X",
-        "critics": "Y"
+        "critics": "X"
       },
       "genre": "Drama",
       "posterPath": "/nOr5diUZxphmAD3li9aiILyI28F.jpg",
@@ -75,7 +74,7 @@
         "wga": "X",
         "spirit": "Y",
         "adg": "X",
-        "critics": "Y"
+        "critics": "X"
       },
       "posterPath": "/iNDVBFNz4XyYzM9Lwip6atSTFqf.jpg",
       "tmdbId": 146
@@ -89,7 +88,7 @@
         "lafca": "X",
         "wga": "X",
         "adg": "X",
-        "critics": "Y"
+        "critics": "X"
       },
       "genre": "Drama",
       "posterPath": "/vGOdSLaZmu42qqwDUMgrfctJ65M.jpg",
@@ -114,8 +113,7 @@
         "afi": "Y",
         "pga": "X",
         "wga": "X",
-        "adg": "Y",
-        "critics": "Y"
+        "critics": "X"
       },
       "genre": "Drama",
       "posterPath": "/jEMvWBWVjndZT0vJnLrRWi9ajea.jpg",
@@ -134,7 +132,7 @@
         "pga": "X",
         "wga": "X",
         "adg": "X",
-        "critics": "Y"
+        "critics": "X"
       },
       "genre": "Comedy",
       "posterPath": "/3rrkyLYbgLj84AYvjhdcJot4JPx.jpg",
@@ -158,8 +156,8 @@
         "nbr": "Y"
       },
       "genre": "Drama",
-      "posterPath": "/oKGGeJ8qvm0UmClz43VJ31fzPP7.jpg",
-      "tmdbId": 1272
+      "posterPath": "/qcHDFrjClW35u0dSuLjsQEi8gDk.jpg",
+      "tmdbId": 17771
     },
     {
       "name": "High Fidelity",
@@ -183,7 +181,7 @@
       "name": "Quills",
       "awards": {
         "nbr": "Y",
-        "critics": "Y"
+        "critics": "X"
       },
       "posterPath": "/AvGdw3BpvJV2wHmK2qY0N7XHqET.jpg",
       "tmdbId": 10876
@@ -199,26 +197,20 @@
     {
       "name": "Dancer in the Dark",
       "awards": {
-        "nbr": "Y"
-      },
-      "posterPath": "/pWzOfTJRZHPNO1VNrMnNFqRcJwg.jpg",
-      "tmdbId": 16
-    },
-    {
-      "name": "Palme d'Or",
-      "awards": {
+        "nbr": "Y",
         "cannes": "Y"
       },
-      "note": "Director: Lars von Trier",
-      "posterPath": "/nXLVbWPax4xGWMM4HxYyEfmKFZc.jpg",
-      "tmdbId": 1477765
+      "posterPath": "/pWzOfTJRZHPNO1VNrMnNFqRcJwg.jpg",
+      "tmdbId": 16,
+      "note": "Director: Lars von Trier"
     },
     {
       "name": "The Circle",
       "awards": {
         "venice": "Y"
       },
-      "posterPath": "/bQVqd5rWrx5GbXhJNuvKy4Viz6j.jpg"
+      "posterPath": "/dUsPp5vacr3zZqsiquu5TTaApDr.jpg",
+      "tmdbId": 13898
     },
     {
       "name": "Toy Story 2",
@@ -234,11 +226,12 @@
         "gg": "X",
         "oscar": "X",
         "sag": "X",
-        "wga": "X"
+        "wga": "X",
+        "adg": "Y"
       },
       "genre": "Comedy",
-      "posterPath": "/qoFmpeLPaj3YC1DABs5QxC31aQ7.jpg",
-      "tmdbId": 41951
+      "posterPath": "/lnwPvyj8UR7MetG2pQ92453IIoR.jpg",
+      "tmdbId": 392
     },
     {
       "name": "Chicken Run",
@@ -304,8 +297,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/hBiP2rlKiBTJnYJPdYCWolDSvrc.jpg",
-      "tmdbId": 102066
+      "posterPath": "/ml8XwUomPfisNsKmluP8TIZOR89.jpg",
+      "tmdbId": 2360
     },
     {
       "name": "The House of Mirth",
@@ -336,35 +329,48 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/kfYVxvDDAJoFq2knHUzAZP09pAc.jpg"
+      "posterPath": "/kfYVxvDDAJoFq2knHUzAZP09pAc.jpg",
+      "tmdbId": 8843
     },
     {
       "name": "Dr. Seuss' How the Grinch Stole Christmas",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/1WZbbPApEivA421gCOluuzMMKCk.jpg"
+      "posterPath": "/1WZbbPApEivA421gCOluuzMMKCk.jpg",
+      "tmdbId": 8871
     },
     {
       "name": "The Patriot",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/fWZd815QxUCUcrWQZwUkAp9ljG.jpg"
+      "posterPath": "/fWZd815QxUCUcrWQZwUkAp9ljG.jpg",
+      "tmdbId": 2024
     },
     {
       "name": "Cast Away",
       "awards": {
-        "critics": "Y"
+        "critics": "X"
       },
-      "posterPath": "/7lLJgKnAicAcR5UEuo8xhSMj18w.jpg"
+      "posterPath": "/7lLJgKnAicAcR5UEuo8xhSMj18w.jpg",
+      "tmdbId": 8358
     },
     {
       "name": "Thirteen Days",
       "awards": {
-        "critics": "Y"
+        "critics": "X"
       },
-      "posterPath": "/aLx9UXH9fK2v6NDMvMyW4X88K3u.jpg"
+      "posterPath": "/aLx9UXH9fK2v6NDMvMyW4X88K3u.jpg",
+      "tmdbId": 11973
+    },
+    {
+      "name": "The Perfect Storm",
+      "awards": {
+        "adg": "X"
+      },
+      "tmdbId": 2133,
+      "posterPath": "/vJPoxqgpfFNbGi0HyoNsjFeLCio.jpg"
     }
   ],
   "best-director": [
@@ -409,7 +415,8 @@
       },
       "profilePath": "/jrmdsPZI5WT4rmOl20Gb1Y2femb.jpg",
       "runner_up": false,
-      "winner": true
+      "winner": true,
+      "tmdbId": 1614
     },
     {
       "name": "Edward Yang",
@@ -417,7 +424,7 @@
         "cannes": "Y"
       },
       "film": "Yi Yi",
-      "profilePath": "/mvQ0oSfPgyohdTpr3hETXQy7ilz.jpg",
+      "profilePath": "/grXUQJ8iggrCROzi7JQLxYmfxAB.jpg",
       "tmdbId": 143035
     },
     {
@@ -457,7 +464,9 @@
       "awards": {
         "gg": "X"
       },
-      "film": "Sunshine"
+      "film": "Sunshine",
+      "tmdbId": 225898,
+      "profilePath": "/xoKtSZvgW3rp6YfFzxQk8bhc7nI.jpg"
     },
     {
       "name": "Nigel Cole",
@@ -474,7 +483,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/uBbFee7ggk5vrCK4kcAcLOSYi0y.jpg"
+      "profilePath": "/uBbFee7ggk5vrCK4kcAcLOSYi0y.jpg",
+      "tmdbId": 93911
     },
     {
       "name": "Mike Leigh",
@@ -536,7 +546,8 @@
       "awards": {
         "dga": "X"
       },
-      "profilePath": "/iBCN51wrmnSUr2mkQBuN9E2AZK.jpg"
+      "profilePath": "/iBCN51wrmnSUr2mkQBuN9E2AZK.jpg",
+      "tmdbId": 11649
     }
   ],
   "best-actor": [
@@ -583,7 +594,7 @@
         "spirit": "Y"
       },
       "film": "Shadow of the Vampire",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/ui8e4sgZAwMPi3hzEO53jyBJF9B.jpg",
       "tmdbId": 5293
     },
@@ -610,7 +621,7 @@
         "sag": "Y"
       },
       "film": "Erin Brockovich",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/a2qJxu55s97ySRdjsy2ywIXJvhf.jpg",
       "tmdbId": 3926
     },
@@ -660,7 +671,7 @@
         "cannes": "Y"
       },
       "film": "In the Mood for Love",
-      "profilePath": "/nQbSQAws5BdakPEB5MtiqWVeaMV.jpg",
+      "profilePath": "/idGzkwbm0BiLdrrKfcXecFNXbDu.jpg",
       "tmdbId": 1337
     },
     {
@@ -670,7 +681,8 @@
         "bifa": "Y"
       },
       "profilePath": "/iFerDZUmC5Fu26i4qI8xnUVEHc7.jpg",
-      "tmdbId": 8784
+      "tmdbId": 8784,
+      "role": "Leading"
     },
     {
       "name": "Geoffrey Rush",
@@ -695,7 +707,7 @@
         "critics": "Y"
       },
       "film": "Gladiator",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/u38k3hQBDwNX0VA22aQceDp9Iyv.jpg",
       "tmdbId": 73421
     },
@@ -707,8 +719,8 @@
         "sag": "X"
       },
       "film": "The Contender",
-      "role": "Leading",
-      "profilePath": "/6ItMc51AeORUz6iIQxGnX3HEZaB.jpg",
+      "role": "Supporting",
+      "profilePath": "/xms1RAY6q7Lzp7wNeRCB0kzhucn.jpg",
       "tmdbId": 1229
     },
     {
@@ -769,7 +781,8 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/cOaibfAluUeWPtcSOjedfGXn9ym.jpg"
+      "profilePath": "/cOaibfAluUeWPtcSOjedfGXn9ym.jpg",
+      "tmdbId": 480
     },
     {
       "name": "Oliver Reed",
@@ -798,7 +811,8 @@
         "bifa": "X"
       },
       "profilePath": "/vcAVrAOZrpqmi37qjFdztRAv1u9.jpg",
-      "tmdbId": 6162
+      "tmdbId": 6162,
+      "role": "Leading"
     },
     {
       "name": "Jim Broadbent",
@@ -807,7 +821,8 @@
         "bifa": "X"
       },
       "profilePath": "/jTyvGwwR1NFpvgDhcmuWZCM241w.jpg",
-      "tmdbId": 388
+      "tmdbId": 388,
+      "role": "Leading"
     },
     {
       "name": "Adrian Lester",
@@ -816,7 +831,8 @@
         "bifa": "X"
       },
       "profilePath": "/xyRB9aykTFtI42Ce8xFKZDCsHYd.jpg",
-      "tmdbId": 76215
+      "tmdbId": 76215,
+      "role": "Leading"
     },
     {
       "name": "Peter Mullan",
@@ -825,7 +841,8 @@
         "bifa": "X"
       },
       "profilePath": "/dvu5PWJK6Vv4xnYyMzdMvH73Laj.jpg",
-      "tmdbId": 3064
+      "tmdbId": 3064,
+      "role": "Leading"
     },
     {
       "name": "Adrien Brody",
@@ -833,8 +850,9 @@
         "spirit": "X"
       },
       "film": "Restaurant",
-      "profilePath": "/qBc7ahQrpVpcllaZ5hkivsOEb3C.jpg",
-      "tmdbId": 3490
+      "profilePath": "/1dBItgLFBNGEXnI48VvnnN2vFaX.jpg",
+      "tmdbId": 3490,
+      "role": "Leading"
     },
     {
       "name": "Billy Crudup",
@@ -843,7 +861,8 @@
       },
       "film": "Jesus’ Son",
       "profilePath": "/4kHvUUVFMW8GJTHJtoAiskqhcyO.jpg",
-      "tmdbId": 8289
+      "tmdbId": 8289,
+      "role": "Leading"
     },
     {
       "name": "Hill Harper",
@@ -852,7 +871,8 @@
       },
       "film": "The Visit",
       "profilePath": "/cgaRPrgB4DBxogIgiLwuABVmJVw.jpg",
-      "tmdbId": 57686
+      "tmdbId": 57686,
+      "role": "Leading"
     },
     {
       "name": "Mark Ruffalo",
@@ -861,7 +881,8 @@
       },
       "film": "You Can Count on Me",
       "profilePath": "/5GilHMOt5PAQh6rlUKZzGmaKEI7.jpg",
-      "tmdbId": 103
+      "tmdbId": 103,
+      "role": "Leading"
     },
     {
       "name": "Cole Hauser",
@@ -870,7 +891,8 @@
       },
       "film": "Tigerland",
       "profilePath": "/1SNoIDILoXtAUJu4f7nDCPVQH5j.jpg",
-      "tmdbId": 6614
+      "tmdbId": 6614,
+      "role": "Supporting"
     },
     {
       "name": "Giovanni Ribisi",
@@ -879,7 +901,8 @@
       },
       "film": "The Gift",
       "profilePath": "/8EAiS9D3YtGOrwNM0OrwmDpWK7s.jpg",
-      "tmdbId": 1771
+      "tmdbId": 1771,
+      "role": "Supporting"
     },
     {
       "name": "Billy Dee Williams",
@@ -888,7 +911,8 @@
       },
       "film": "The Visit",
       "profilePath": "/AwFFWuXJbGCXb0cA5uZvCNtg68H.jpg",
-      "tmdbId": 3799
+      "tmdbId": 3799,
+      "role": "Supporting"
     },
     {
       "name": "George Clooney",
@@ -961,7 +985,7 @@
         "bifa": "X"
       },
       "film": "Billy Elliot",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/bCTkV2OUgzbJdQEoCk3GesE4DXq.jpg",
       "tmdbId": 477
     },
@@ -987,7 +1011,7 @@
         "sag": "Y"
       },
       "film": "Chocolat",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/cpna5VGvAxuKuC31xJPBKy9zbnv.jpg",
       "tmdbId": 5309
     },
@@ -1015,7 +1039,7 @@
         "lafca": "X",
         "spirit": "Y"
       },
-      "profilePath": "/sjtAc10h5LaIaKV6Y1LoZoeE7HT.jpg",
+      "profilePath": "/6DUCAJzpw06VoAA9VWrvB2g4dpq.jpg",
       "tmdbId": 1339
     },
     {
@@ -1026,7 +1050,8 @@
       },
       "film": "Dancer in the Dark",
       "role": "Leading",
-      "profilePath": "/Ahc3TWomYakLcbqZRVBDdf3rhMR.jpg"
+      "profilePath": "/Ahc3TWomYakLcbqZRVBDdf3rhMR.jpg",
+      "tmdbId": 47
     },
     {
       "name": "Rose Byrne",
@@ -1044,7 +1069,8 @@
         "bifa": "Y"
       },
       "profilePath": "/5emeOf49lM2WSs4rc186Wc9Zgs3.jpg",
-      "tmdbId": 12214
+      "tmdbId": 12214,
+      "role": "Leading"
     },
     {
       "name": "Joan Allen",
@@ -1075,7 +1101,7 @@
     {
       "name": "Kate Hudson",
       "film": "Almost Famous",
-      "role": "Leading",
+      "role": "Supporting",
       "awards": {
         "bafta": "X",
         "oscar": "X",
@@ -1125,7 +1151,7 @@
         "gg": "X"
       },
       "film": "Traffic",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/2fAo0jWy8zPl9jgR4DH5nLyL8Xa.jpg",
       "tmdbId": 1922
     },
@@ -1176,7 +1202,8 @@
         "bifa": "X"
       },
       "profilePath": "/rtuYpo9W4AsCvI1I6brIdHe7qi.jpg",
-      "tmdbId": 11110
+      "tmdbId": 11110,
+      "role": "Leading"
     },
     {
       "name": "Emily Watson",
@@ -1185,7 +1212,8 @@
         "bifa": "X"
       },
       "profilePath": "/bd0qiJXHoLNpkCqABsh67AKRtjC.jpg",
-      "tmdbId": 1639
+      "tmdbId": 1639,
+      "role": "Leading"
     },
     {
       "name": "Sanaa Lathan",
@@ -1194,7 +1222,8 @@
       },
       "film": "Love & Basketball",
       "profilePath": "/mYrlBt33pPbdsgscTuWdHScu7md.jpg",
-      "tmdbId": 5411
+      "tmdbId": 5411,
+      "role": "Leading"
     },
     {
       "name": "Kelly Macdonald",
@@ -1203,14 +1232,16 @@
       },
       "film": "Two Family House",
       "profilePath": "/k0yVocTnTMWlNdaeOO7YRViCdhO.jpg",
-      "tmdbId": 9015
+      "tmdbId": 9015,
+      "role": "Leading"
     },
     {
       "name": "Pat Caroll",
       "awards": {
         "spirit": "X"
       },
-      "film": "Songcatcher"
+      "film": "Songcatcher",
+      "role": "Supporting"
     },
     {
       "name": "Jennifer Connelly",
@@ -1219,7 +1250,8 @@
       },
       "film": "Requiem for a Dream",
       "profilePath": "/wdmcJagSRJ65AuJ4IUCzuHAdvgy.jpg",
-      "tmdbId": 6161
+      "tmdbId": 6161,
+      "role": "Supporting"
     },
     {
       "name": "Lupe Ontiveros",
@@ -1228,7 +1260,8 @@
       },
       "film": "Chuck & Buck",
       "profilePath": "/bFlpBo46W4KXQVNspvPTUhZvsmQ.jpg",
-      "tmdbId": 28779
+      "tmdbId": 28779,
+      "role": "Supporting"
     },
     {
       "name": "Renée Zellweger",
@@ -1240,7 +1273,7 @@
       },
       "genre": "Comedy",
       "role": "Leading",
-      "profilePath": "/u4wQXVYhN9OOimHn5hbWKefdjjG.jpg",
+      "profilePath": "/iNnPqkEF0hPWhmWpjyuLuUdbKN8.jpg",
       "tmdbId": 9137
     }
   ]

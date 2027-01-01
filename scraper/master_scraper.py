@@ -10,12 +10,9 @@ import json
 import sys
 import time
 
-import requests
-
 sys.stdout.reconfigure(encoding='utf-8')
 
-from scrapers import (CEREMONY_MAP, URL_TEMPLATES, TMDB_API_KEY, TMDB_BASE_URL,
-                      fetch_page, ordinal, current_season_year, person_and_film, write_json)
+from scrapers import (CEREMONY_MAP, URL_TEMPLATES, fetch_page, ordinal, current_season_year, person_and_film, write_json)
 from scrapers.gg import scrape_gg_old_format
 from scrapers.sag import scrape_sag_old_format
 from scrapers.afi import scrape_afi
@@ -33,7 +30,8 @@ from scrapers.nyfcc import scrape_nyfcc
 from scrapers.spirit import scrape_spirit
 from scrapers.bifa import scrape_bifa
 from scrapers.annie import scrape_annie
-from data_quality import consolidate, lost_results
+from data_quality import consolidate, lost_results, norm_title
+from tmdb_match import find_film, find_person, split_people, tmdb_get
 
 
 def parse_nominees_from_cell(cell, category_type, award_name):
@@ -449,45 +447,6 @@ def scrape_award(award_key, year):
     return results
 
 
-def _same_title(a, b):
-    return ' '.join((a or '').lower().split()) == ' '.join((b or '').lower().split())
-
-
-def get_tmdb_image(name, search_type='movie', years=()):
-    """
-    Get (image path, TMDB id) for a film or person.
-
-    Films: searched with each release year in `years`, then unfiltered; the first result whose
-    title matches exactly wins (an unfiltered "Woman Unknown" search returns the 1948
-    "Letter from an Unknown Woman" first), otherwise the first result found.
-    """
-    url = f"{TMDB_BASE_URL}/search/{search_type}"
-    path_key = 'poster_path' if search_type == 'movie' else 'profile_path'
-    filters = [*years, None] if search_type == 'movie' else [None]
-
-    fallback = None
-    for year in filters:
-        params = {'api_key': TMDB_API_KEY, 'query': name}
-        if year:
-            params['primary_release_year'] = year
-        try:
-            results = requests.get(url, params=params, timeout=10).json().get('results') or []
-        except Exception:
-            continue
-        if search_type != 'movie':
-            if results:
-                return results[0].get(path_key), results[0].get('id')
-            continue
-        for r in results:
-            if r.get(path_key) and (_same_title(r.get('title'), name) or _same_title(r.get('original_title'), name)):
-                return r.get(path_key), r.get('id')
-        if fallback is None and results:
-            fallback = results[0]
-    if fallback:
-        return fallback.get(path_key), fallback.get('id')
-    return None, None
-
-
 def keep_previous_results(all_results, previous):
     """
     Put back, into the scraped {award: {category: rows}}, the results an earlier run collected and
@@ -590,16 +549,16 @@ def load_year_data(year):
 
 def enrich_with_tmdb(data, year=None, previous=None):
     """
-    Add TMDB images to all entries.
+    Add TMDB images and ids to all entries. tmdb_match accepts a record only when it is proved to
+    be the right one (see there); the rows left without a sure match are listed at the end.
 
-    year:     season end year; film searches are filtered on year-1 / year first.
+    year:     season end year.
     previous: the season data already on disk. Images (and tmdbId) found in an earlier run are
               kept as they are, so a re-scrape never swaps a verified poster for a worse match.
     """
     print("\nFetching TMDB images...")
     total = sum(len(entries) for entries in data.values())
     count = 0
-    years = (year - 1, year) if year else ()
 
     known = {}
     for cat_id, entries in (previous or {}).items():
@@ -608,11 +567,28 @@ def enrich_with_tmdb(data, year=None, previous=None):
         key = 'profilePath' if cat_id != 'best-film' else 'posterPath'
         for e in entries:
             if e.get('name') and e.get(key):
-                known.setdefault((cat_id == 'best-film', e['name']), (e[key], e.get('tmdbId')))
+                known.setdefault((cat_id == 'best-film', e['name']), e)
 
+    # Who is listed with each film: what tells it from its namesakes
+    people = {}
+    for cat_id, entries in data.items():
+        if cat_id != 'best-film':
+            for e in entries:
+                if e.get('film'):
+                    people.setdefault(norm_title(e['film']), []).append(e['name'])
+    movies = {}
+
+    def movie_of(title):
+        k = norm_title(title)
+        if k not in movies:
+            movies[k] = find_film(title, year, people.get(k, ()))
+        return movies[k]
+
+    unsure = []
+    records = {}
     for cat_id, entries in data.items():
         is_person = cat_id != 'best-film'
-        search_type = 'person' if is_person else 'movie'
+        key = 'profilePath' if is_person else 'posterPath'
 
         for entry in entries:
             count += 1
@@ -620,24 +596,61 @@ def enrich_with_tmdb(data, year=None, previous=None):
                 print(f"  Progress: {count}/{total}")
 
             # Skip if already has image
-            key = 'profilePath' if is_person else 'posterPath'
             if key in entry:
                 continue
 
             reused = known.get((not is_person, entry['name']))
             if reused:
-                entry[key] = reused[0]
-                if reused[1]:
-                    entry['tmdbId'] = reused[1]
+                entry.update({k: reused[k] for k in (key, 'tmdbId', 'tmdbType') if reused.get(k)})
                 continue
 
-            img, tid = get_tmdb_image(entry['name'], search_type, years)
-            if img:
-                entry[key] = img
-                entry['tmdbId'] = tid
-            
-            time.sleep(0.1)  # Rate limiting
-    
+            if is_person:
+                if len(split_people(entry['name'])) > 1:
+                    continue   # a duo: the site shows both photos, looked up one by one
+                film = entry.get('film')
+                record, sure = find_person(entry['name'], film, movie_of(film) if film else None, cat_id)
+                image = (record or {}).get('profile_path')
+            else:
+                record = movie_of(entry['name'])
+                sure = bool(record)
+                image = (record or {}).get('poster_path')
+            if record and sure:
+                entry['tmdbId'] = record['id']
+                records[record['id']] = record
+            if image and sure:
+                entry[key] = image
+            if not sure:
+                unsure.append(f"{entry['name']} ({entry['film']})" if entry.get('film') else entry['name'])
+
+    if unsure:
+        print(f"  ⚠️ No sure TMDB match, left without picture ({len(unsure)}): {'; '.join(unsure)}")
+    return move_by_gender(data, year, records)
+
+
+# First season in which the award has one prize for actors and actresses: the category then comes
+# from the gender found by name alone, which may be that of a namesake
+GENDER_NEUTRAL_FROM = {'gotham': 2022, 'bifa': 2023, 'spirit': 2023, 'lafca': 2023}
+
+
+def only_gender_neutral(entry, season):
+    return all(season >= GENDER_NEUTRAL_FROM.get(a, 9999) for a in entry['awards'])
+
+
+def move_by_gender(data, season, records=None):
+    """Put performers known only from gender-neutral awards in the category of their sure TMDB record."""
+    moved = []
+    for cat, other, wrong in (('best-actor', 'best-actress', 1), ('best-actress', 'best-actor', 2)):
+        for e in list(data.get(cat) or []):
+            if not season or not e.get('tmdbId') or not only_gender_neutral(e, season):
+                continue
+            record = (records or {}).get(e['tmdbId']) or tmdb_get(f"person/{e['tmdbId']}") or {}
+            if record.get('gender') == wrong:
+                data[cat].remove(e)
+                data.setdefault(other, []).append(e)
+                moved.append(e['name'])
+    if moved:
+        print(f"  Moved to the right acting category: {', '.join(moved)}")
+        data, _ = consolidate(data)   # the person may already have a row there
     return data
 
 

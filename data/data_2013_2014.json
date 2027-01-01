@@ -185,7 +185,8 @@
       "awards": {
         "cannes": "Y"
       },
-      "posterPath": "/kgUk1wti2cvrptIgUz0VTAtSF6w.jpg"
+      "posterPath": "/kgUk1wti2cvrptIgUz0VTAtSF6w.jpg",
+      "tmdbId": 152584
     },
     {
       "name": "Frozen",
@@ -311,8 +312,8 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/kfAFq9Iy2uqetGbpsE8GBzgvbqg.jpg",
-      "tmdbId": 681985
+      "posterPath": "/iJPbRASktYW0I009Ktc2zUE6Fvg.jpg",
+      "tmdbId": 126319
     },
     {
       "name": "Monsters University",
@@ -391,8 +392,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/qrBkIMnOQhDm3QIsUQMku3UFWZS.jpg",
-      "tmdbId": 453500
+      "posterPath": "/5Bj6Oku5o7mcqZHMn6sZM1ifMhd.jpg",
+      "tmdbId": 194101
     },
     {
       "name": "Starred Up",
@@ -540,7 +541,8 @@
         "spirit": "X"
       },
       "film": "Nebraska",
-      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg"
+      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg",
+      "tmdbId": 13235
     },
     {
       "name": "Jon S Baird",
@@ -602,7 +604,8 @@
         "spirit": "X"
       },
       "film": "Mud",
-      "profilePath": "/qUZSdnZdYbF2JJe4LOxQiMl4x3J.jpg"
+      "profilePath": "/qUZSdnZdYbF2JJe4LOxQiMl4x3J.jpg",
+      "tmdbId": 71872
     }
   ],
   "best-actor": [
@@ -633,7 +636,7 @@
         "nyfcc": "Y"
       },
       "film": "Dallas Buyers Club",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/ca3x0OfIKbJppZh8S1Alx3GfUZO.jpg",
       "tmdbId": 7499
     },
@@ -714,7 +717,8 @@
       },
       "film": "Spring Breakers",
       "profilePath": "/bjmAntHGiibLZixH8nTNVBzaFQn.jpg",
-      "tmdbId": 17051
+      "tmdbId": 17051,
+      "role": "Supporting"
     },
     {
       "name": "James McAvoy",
@@ -723,7 +727,8 @@
         "bifa": "Y"
       },
       "profilePath": "/u4REKbm3zhFI2J5tVyqRovGRYUJ.jpg",
-      "tmdbId": 5530
+      "tmdbId": 5530,
+      "role": "Leading"
     },
     {
       "name": "Ben Mendelsohn",
@@ -732,7 +737,8 @@
         "bifa": "Y"
       },
       "profilePath": "/pA9mu9D2IolVA0v2Yo0tJm6uUyI.jpg",
-      "tmdbId": 77335
+      "tmdbId": 77335,
+      "role": "Supporting"
     },
     {
       "name": "Michael Fassbender",
@@ -896,7 +902,8 @@
       },
       "film": "Blue Caprice",
       "profilePath": "/3yY5h1t7AKZpf4lfdSMwDQvCroQ.jpg",
-      "tmdbId": 21353
+      "tmdbId": 21353,
+      "role": "Leading"
     },
     {
       "name": "Jim Broadbent",
@@ -905,7 +912,8 @@
         "bifa": "X"
       },
       "profilePath": "/jTyvGwwR1NFpvgDhcmuWZCM241w.jpg",
-      "tmdbId": 388
+      "tmdbId": 388,
+      "role": "Leading"
     },
     {
       "name": "Steve Coogan",
@@ -914,7 +922,8 @@
         "bifa": "X"
       },
       "profilePath": "/tT7OXc2qA6hlREHXdwGLp0XihzA.jpg",
-      "tmdbId": 4581
+      "tmdbId": 4581,
+      "role": "Leading"
     },
     {
       "name": "Tom Hardy",
@@ -923,7 +932,8 @@
         "bifa": "X"
       },
       "profilePath": "/32pesf3nGyLOQEVrhsFHpdbbMli.jpg",
-      "tmdbId": 2524
+      "tmdbId": 2524,
+      "role": "Leading"
     },
     {
       "name": "Jack O'Connell",
@@ -932,7 +942,8 @@
         "bifa": "X"
       },
       "profilePath": "/9RrqnB1BRaWWHEjlWVVAna0sdBB.jpg",
-      "tmdbId": 85065
+      "tmdbId": 85065,
+      "role": "Leading"
     },
     {
       "name": "John Arcilla",
@@ -941,7 +952,8 @@
         "bifa": "X"
       },
       "profilePath": "/2K4vH6uYsA3gWABQsdlqotyMZBk.jpg",
-      "tmdbId": 625924
+      "tmdbId": 625924,
+      "role": "Supporting"
     },
     {
       "name": "Rupert Friend",
@@ -950,7 +962,8 @@
         "bifa": "X"
       },
       "profilePath": "/a3HeMHmlXnoRlHLX9h31ZdZgCXM.jpg",
-      "tmdbId": 36669
+      "tmdbId": 36669,
+      "role": "Supporting"
     },
     {
       "name": "Jeff Goldblum",
@@ -959,7 +972,8 @@
         "bifa": "X"
       },
       "profilePath": "/kcyEPgYtBP5Pm6LLeLGfXKjYovL.jpg",
-      "tmdbId": 4785
+      "tmdbId": 4785,
+      "role": "Supporting"
     },
     {
       "name": "Eddie Marsan",
@@ -968,7 +982,8 @@
         "bifa": "X"
       },
       "profilePath": "/9atfOgIxhfOKvv2be8HEp6SzOct.jpg",
-      "tmdbId": 1665
+      "tmdbId": 1665,
+      "role": "Supporting"
     },
     {
       "name": "Michael B. Jordan",
@@ -977,7 +992,8 @@
       },
       "film": "Fruitvale Station",
       "profilePath": "/515xNvaMC6xOEOlo0sFqW69ZqUH.jpg",
-      "tmdbId": 135651
+      "tmdbId": 135651,
+      "role": "Leading"
     },
     {
       "name": "Will Forte",
@@ -986,7 +1002,8 @@
       },
       "film": "Nebraska",
       "profilePath": "/4VEzbkL3HwHTUZAPA5PyypFG2U.jpg",
-      "tmdbId": 62831
+      "tmdbId": 62831,
+      "role": "Supporting"
     },
     {
       "name": "Lakeith Stanfield",
@@ -995,7 +1012,8 @@
       },
       "film": "Short Term 12",
       "profilePath": "/x3k0HCpMNqEtVf2VKQrSCol1ia2.jpg",
-      "tmdbId": 1200864
+      "tmdbId": 1200864,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1092,7 +1110,7 @@
         "cannes": "Y"
       },
       "film": "The Past",
-      "profilePath": "/bdMPpjb6jaKaFkbA3xj0jsxusb0.jpg",
+      "profilePath": "/geRiss2B8CWgmY0VZW0dHsWiAOt.jpg",
       "tmdbId": 82923
     },
     {
@@ -1110,7 +1128,9 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/sgyf4vOUs5KlRmp4Uuw7UXKjU2b.jpg"
+      "profilePath": "/sgyf4vOUs5KlRmp4Uuw7UXKjU2b.jpg",
+      "role": "Leading",
+      "tmdbId": 30083
     },
     {
       "name": "Imogen Poots",
@@ -1119,7 +1139,8 @@
         "bifa": "Y"
       },
       "profilePath": "/7uMFX0ecPZT2tc8L5DFFNbUckc9.jpg",
-      "tmdbId": 17606
+      "tmdbId": 17606,
+      "role": "Supporting"
     },
     {
       "name": "Judi Dench",
@@ -1147,7 +1168,7 @@
         "spirit": "X"
       },
       "film": "Nebraska",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/a7vkoLhc8JGkdvDbHvpgKKHUPHH.jpg",
       "tmdbId": 35515
     },
@@ -1236,7 +1257,8 @@
       },
       "film": "The Spectacular Now",
       "profilePath": "/gL2NvHKW9wAH3qkZuJ76ULUiArB.jpg",
-      "tmdbId": 94185
+      "tmdbId": 94185,
+      "role": "Leading"
     },
     {
       "name": "Kate Winslet",
@@ -1285,7 +1307,8 @@
       },
       "film": "Don Jon",
       "profilePath": "/sRjg0DbiA5DElSr3g3SSR4EArL8.jpg",
-      "tmdbId": 1245
+      "tmdbId": 1245,
+      "role": "Leading"
     },
     {
       "name": "Scarlett Johansson",
@@ -1294,7 +1317,8 @@
         "bifa": "X"
       },
       "profilePath": "/sRjg0DbiA5DElSr3g3SSR4EArL8.jpg",
-      "tmdbId": 1245
+      "tmdbId": 1245,
+      "role": "Leading"
     },
     {
       "name": "Adèle Exarchopoulos",
@@ -1303,7 +1327,8 @@
       },
       "film": "Blue Is the Warmest Colour",
       "profilePath": "/5I98lvcCH7T6KlTp9pqupMXa4Pi.jpg",
-      "tmdbId": 586757
+      "tmdbId": 586757,
+      "role": "Leading"
     },
     {
       "name": "Amy Seimetz",
@@ -1312,7 +1337,8 @@
       },
       "film": "Upstream Color",
       "profilePath": "/qa7vCi7TViddGjuYEszLdi8DRqN.jpg",
-      "tmdbId": 139150
+      "tmdbId": 139150,
+      "role": "Leading"
     },
     {
       "name": "Felicity Jones",
@@ -1321,7 +1347,8 @@
         "bifa": "X"
       },
       "profilePath": "/fyhWRmxpTEYl5d8DnkIo6i8RdWJ.jpg",
-      "tmdbId": 72855
+      "tmdbId": 72855,
+      "role": "Leading"
     },
     {
       "name": "Saoirse Ronan",
@@ -1330,7 +1357,8 @@
         "bifa": "X"
       },
       "profilePath": "/w88uhQ5f8CXw9pQx5HtDrDpzQ4x.jpg",
-      "tmdbId": 36592
+      "tmdbId": 36592,
+      "role": "Leading"
     },
     {
       "name": "Siobhan Finneran",
@@ -1339,7 +1367,8 @@
         "bifa": "X"
       },
       "profilePath": "/ijtVgLz8wia1ExjuAUIJt0i7FcA.jpg",
-      "tmdbId": 82711
+      "tmdbId": 82711,
+      "role": "Supporting"
     },
     {
       "name": "Shirley Henderson",
@@ -1348,7 +1377,8 @@
         "bifa": "X"
       },
       "profilePath": "/dxVvLjGNKVMl5lDXXInJ7xWpCvl.jpg",
-      "tmdbId": 1834
+      "tmdbId": 1834,
+      "role": "Supporting"
     },
     {
       "name": "Kristin Scott Thomas",
@@ -1357,7 +1387,8 @@
         "bifa": "X"
       },
       "profilePath": "/axksw0vAjBPSW02ZqpcC0V8rPD7.jpg",
-      "tmdbId": 5470
+      "tmdbId": 5470,
+      "role": "Supporting"
     },
     {
       "name": "Mia Wasikowska",
@@ -1366,7 +1397,8 @@
         "bifa": "X"
       },
       "profilePath": "/xOYlAZsLwFZ0gNHLnt1Hzuo2yqN.jpg",
-      "tmdbId": 76070
+      "tmdbId": 76070,
+      "role": "Supporting"
     },
     {
       "name": "Gaby Hoffmann",
@@ -1375,7 +1407,8 @@
       },
       "film": "Crystal Fairy",
       "profilePath": "/bMdxuHqCJkf4dAFKleYRs2GXDN9.jpg",
-      "tmdbId": 12930
+      "tmdbId": 12930,
+      "role": "Leading"
     },
     {
       "name": "Melonie Diaz",
@@ -1384,7 +1417,8 @@
       },
       "film": "Fruitvale Station",
       "profilePath": "/bZw2waOzKDE74crNL02L9EsBiH4.jpg",
-      "tmdbId": 53936
+      "tmdbId": 53936,
+      "role": "Supporting"
     },
     {
       "name": "Yolonda Ross",
@@ -1393,7 +1427,8 @@
       },
       "film": "Go for Sisters",
       "profilePath": "/ifu8J2Je89W2O2MwOO8P5GW7fYb.jpg",
-      "tmdbId": 36549
+      "tmdbId": 36549,
+      "role": "Supporting"
     }
   ]
 }

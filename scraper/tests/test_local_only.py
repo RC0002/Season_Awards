@@ -21,7 +21,6 @@ def pipeline(monkeypatch):
     monkeypatch.setattr(scrape_and_upload, 'scrape_year_enhanced', lambda year, parallel=True: {'best-film': []})
     monkeypatch.setattr(scrape_and_upload, 'load_year_data', lambda year: None)
     monkeypatch.setattr(scrape_and_upload, 'save_year_data', lambda year, data: None)
-    monkeypatch.setattr(scrape_and_upload, 'fetch_all_tmdb_images', lambda: None)
     monkeypatch.setattr(scrape_and_upload, 'generate_analysis_json',
                         lambda years_to_update=None, upload=True: calls['analysis_upload'].append(upload))
 

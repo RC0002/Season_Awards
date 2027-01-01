@@ -15,8 +15,8 @@
         "adg": "X",
         "nyfcc": "Y"
       },
-      "posterPath": "/rqK75R3tTz2iWU0AQ6tLz3KMOU1.jpg",
-      "tmdbId": 11035
+      "posterPath": "/dtIIyQyALk57ko5bjac7hi01YQ.jpg",
+      "tmdbId": 426426
     },
     {
       "name": "Green Book",
@@ -221,8 +221,8 @@
         "cannes": "Y"
       },
       "note": "Director: Hirokazu Kore-eda",
-      "posterPath": "/xRv3FbRpbaRm7xW4JGVZEXxmHTv.jpg",
-      "tmdbId": 1391581
+      "posterPath": "/4nfRUOv3LX5zLn98WS1WqVBk9E9.jpg",
+      "tmdbId": 505192
     },
     {
       "name": "The Image Book",
@@ -251,8 +251,8 @@
         "wga": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/cBwZIq1QFasmsC9Wi3HvyEljfYN.jpg",
-      "tmdbId": 307663
+      "posterPath": "/1gCab6rNv1r6V64cwsU4oEr649Y.jpg",
+      "tmdbId": 429197
     },
     {
       "name": "First Man",
@@ -277,8 +277,8 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/esR5SuORqZPezKERZPTeSVStluF.jpg",
-      "tmdbId": 498394
+      "posterPath": "/bXRjyHbK55HeHIqJCTks8MlDP6Q.jpg",
+      "tmdbId": 387592
     },
     {
       "name": "Incredibles 2",
@@ -309,8 +309,8 @@
       "awards": {
         "lafca": "X"
       },
-      "posterPath": "/pdEgV6PckeiVcnComUw8bOirrpC.jpg",
-      "tmdbId": 858058
+      "posterPath": "/kXiF80o74fE9gf3Utf9moAI7ar0.jpg",
+      "tmdbId": 491584
     },
     {
       "name": "Fantastic Beasts: The Crimes of Grindelwald",
@@ -373,8 +373,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/uqgpZPhZzHIZAPyCQWeQcwebVp7.jpg",
-      "tmdbId": 1017178
+      "posterPath": "/kZdncyp1IKhEqwv5zdmUpK5Dc7S.jpg",
+      "tmdbId": 470918
     },
     {
       "name": "Disobedience",
@@ -516,7 +516,7 @@
         "bifa": "X",
         "spirit": "X"
       },
-      "profilePath": "/d9Of8NacDwAcC9hnc6YAUmHcg9L.jpg",
+      "profilePath": "/hmSR9lVV65ojYHyyOtzmNPbVjSY.jpg",
       "tmdbId": 83287
     },
     {
@@ -534,7 +534,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/pJAv105SAZiQ3lGY2wGURz4bENp.jpg"
+      "profilePath": "/pJAv105SAZiQ3lGY2wGURz4bENp.jpg",
+      "tmdbId": 586002
     },
     {
       "name": "Bart Layton",
@@ -551,7 +552,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/uWBbqMX1Kls7D6qcSg4nGMedHvM.jpg"
+      "profilePath": "/uWBbqMX1Kls7D6qcSg4nGMedHvM.jpg",
+      "tmdbId": 1698778
     },
     {
       "name": "Tamara Jenkins",
@@ -690,7 +692,8 @@
       },
       "film": "Burning",
       "profilePath": "/fOMFO2Xx4duzpNgS9Q5ytO44yGb.jpg",
-      "tmdbId": 215055
+      "tmdbId": 215055,
+      "role": "Supporting"
     },
     {
       "name": "Joe Cole",
@@ -699,7 +702,8 @@
         "bifa": "Y"
       },
       "profilePath": "/tJ4g1Zit0IqAhKiImTwAQrHHKuA.jpg",
-      "tmdbId": 1081875
+      "tmdbId": 1081875,
+      "role": "Leading"
     },
     {
       "name": "Alessandro Nivola",
@@ -708,7 +712,8 @@
         "bifa": "Y"
       },
       "profilePath": "/53wfpjSwPTMwhfuOSdgGgojMI8m.jpg",
-      "tmdbId": 4941
+      "tmdbId": 4941,
+      "role": "Supporting"
     },
     {
       "name": "Adam Driver",
@@ -774,7 +779,7 @@
         "sag": "X",
         "critics": "X"
       },
-      "profilePath": "/1K2IvGXFbKsgkExuUsRvy4F0c9e.jpg",
+      "profilePath": "/zE1fpXlIUo7fcujlVlGvHdDiCv6.jpg",
       "tmdbId": 16431
     },
     {
@@ -806,7 +811,8 @@
       },
       "film": "Monsters and Men",
       "profilePath": "/27C77ni5XmlgkJVbomXPC4tHWVd.jpg",
-      "tmdbId": 1117313
+      "tmdbId": 1117313,
+      "role": "Supporting"
     },
     {
       "name": "Ben Foster",
@@ -816,7 +822,8 @@
       },
       "film": "Leave No Trace",
       "profilePath": "/keBl3i2uHuowNdap0EgdxWxjWmm.jpg",
-      "tmdbId": 11107
+      "tmdbId": 11107,
+      "role": "Leading"
     },
     {
       "name": "Joaquin Phoenix",
@@ -826,7 +833,8 @@
         "spirit": "X"
       },
       "profilePath": "/u38k3hQBDwNX0VA22aQceDp9Iyv.jpg",
-      "tmdbId": 73421
+      "tmdbId": 73421,
+      "role": "Leading"
     },
     {
       "name": "Lucas Hedges",
@@ -865,7 +873,8 @@
       },
       "film": "Stan & Ollie",
       "role": "Leading",
-      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg"
+      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg",
+      "tmdbId": 4764
     },
     {
       "name": "Ryan Gosling",
@@ -874,7 +883,7 @@
       "awards": {
         "critics": "X"
       },
-      "profilePath": "/asoKC7CLCqpZKZDL6iovNurQUdf.jpg",
+      "profilePath": "/9VNFtyuhEe1yx2uG5ZIjF4EFbLS.jpg",
       "tmdbId": 30614
     },
     {
@@ -894,7 +903,8 @@
       },
       "film": "Paddington 2",
       "profilePath": "/dvV843fOuzsEPXHtFvdzsHpy1rC.jpg",
-      "tmdbId": 3291
+      "tmdbId": 3291,
+      "role": "Supporting"
     },
     {
       "name": "Lakeith Stanfield",
@@ -903,7 +913,8 @@
       },
       "film": "Sorry to Bother You",
       "profilePath": "/x3k0HCpMNqEtVf2VKQrSCol1ia2.jpg",
-      "tmdbId": 1200864
+      "tmdbId": 1200864,
+      "role": "Leading"
     },
     {
       "name": "Rupert Everett",
@@ -912,7 +923,8 @@
         "bifa": "X"
       },
       "profilePath": "/g0kqfIxf9eIV7rOMQcbebsgMS9Z.jpg",
-      "tmdbId": 4757
+      "tmdbId": 4757,
+      "role": "Leading"
     },
     {
       "name": "Charlie Plummer",
@@ -921,7 +933,8 @@
         "bifa": "X"
       },
       "profilePath": "/u2ig0kkgxq36BMbFQ4DEWfu5G3A.jpg",
-      "tmdbId": 1440574
+      "tmdbId": 1440574,
+      "role": "Leading"
     },
     {
       "name": "Steve Buscemi",
@@ -929,8 +942,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/kFzw4U5pExnLKZWhR48VSzL8Fre.jpg",
-      "tmdbId": 884
+      "profilePath": "/n0pZumkrcZrAPMoPq684RhYnjPV.jpg",
+      "tmdbId": 884,
+      "role": "Supporting"
     },
     {
       "name": "Barry Keoghan",
@@ -939,7 +953,8 @@
         "bifa": "X"
       },
       "profilePath": "/ngoitknM6hw8fffLywyvjzy6Iti.jpg",
-      "tmdbId": 1290466
+      "tmdbId": 1290466,
+      "role": "Supporting"
     },
     {
       "name": "Evan Peters",
@@ -948,7 +963,8 @@
         "bifa": "X"
       },
       "profilePath": "/n4yb5deDWPsvSQ9KLm0WR2Q2elC.jpg",
-      "tmdbId": 55089
+      "tmdbId": 55089,
+      "role": "Supporting"
     },
     {
       "name": "Dominic West",
@@ -957,7 +973,8 @@
         "bifa": "X"
       },
       "profilePath": "/6y2M3EWslBPwPlugEFg8XDHfSJ0.jpg",
-      "tmdbId": 17287
+      "tmdbId": 17287,
+      "role": "Supporting"
     },
     {
       "name": "John Cho",
@@ -966,7 +983,8 @@
       },
       "film": "Searching",
       "profilePath": "/4Lar4uy8gk78cEocq6ERPRFWt3e.jpg",
-      "tmdbId": 68842
+      "tmdbId": 68842,
+      "role": "Leading"
     },
     {
       "name": "Daveed Diggs",
@@ -975,7 +993,8 @@
       },
       "film": "Blindspotting",
       "profilePath": "/codalhZzB4LvJTSGOnOyrTEsqsF.jpg",
-      "tmdbId": 1652371
+      "tmdbId": 1652371,
+      "role": "Leading"
     },
     {
       "name": "Christian Malheiros",
@@ -984,7 +1003,8 @@
       },
       "film": "Sócrates",
       "profilePath": "/xbeqS1H5z7GLKLnXQ6rwp2NOw2o.jpg",
-      "tmdbId": 2172524
+      "tmdbId": 2172524,
+      "role": "Leading"
     },
     {
       "name": "Raúl Castillo",
@@ -993,7 +1013,8 @@
       },
       "film": "We the Animals",
       "profilePath": "/wyxl5HtyjeJRXkE89LtsItQhPHN.jpg",
-      "tmdbId": 557579
+      "tmdbId": 557579,
+      "role": "Supporting"
     },
     {
       "name": "Josh Hamilton",
@@ -1002,7 +1023,8 @@
       },
       "film": "Eighth Grade",
       "profilePath": "/7nuAUPd7E8iOE5lhUcNpogS2akP.jpg",
-      "tmdbId": 52419
+      "tmdbId": 52419,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1091,7 +1113,8 @@
         "bifa": "X"
       },
       "profilePath": "/58czHc8QU1L4H0N45T0UML8efgS.jpg",
-      "tmdbId": 3293
+      "tmdbId": 3293,
+      "role": "Leading"
     },
     {
       "name": "Toni Collette",
@@ -1284,7 +1307,7 @@
       },
       "film": "Tully",
       "role": "Leading",
-      "profilePath": "/ie1KbeYFG5E0GVr1QP7tDNuXvga.jpg",
+      "profilePath": "/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
       "tmdbId": 6885
     },
     {
@@ -1313,8 +1336,9 @@
         "lafca": "X"
       },
       "film": "Widows",
-      "profilePath": "/nTTnQVTn13Ve4ifjRY9v8kVc99w.jpg",
-      "tmdbId": 1133349
+      "profilePath": "/uszKiJ85lXmbNpUZ4n8dQg9OtPn.jpg",
+      "tmdbId": 1133349,
+      "role": "Supporting"
     },
     {
       "name": "Kathryn Hahn",
@@ -1323,7 +1347,8 @@
       },
       "film": "Private Life",
       "profilePath": "/9sVllAKfEls3SJD3GoPm2JEZoa5.jpg",
-      "tmdbId": 17696
+      "tmdbId": 17696,
+      "role": "Leading"
     },
     {
       "name": "Michelle Pfeiffer",
@@ -1331,8 +1356,9 @@
         "gotham": "X"
       },
       "film": "Where Is Kyra?",
-      "profilePath": "/oGUmQBU87QXAsnaGleYaAjAXSlj.jpg",
-      "tmdbId": 1160
+      "profilePath": "/8qwNMFzmM3BxGKIj1iIqiHHBpx3.jpg",
+      "tmdbId": 1160,
+      "role": "Leading"
     },
     {
       "name": "Gemma Arterton",
@@ -1341,7 +1367,8 @@
         "bifa": "X"
       },
       "profilePath": "/mg0CNOrCgI6MYCDcLNxTxQ9iwUI.jpg",
-      "tmdbId": 59620
+      "tmdbId": 59620,
+      "role": "Leading"
     },
     {
       "name": "Jessie Buckley",
@@ -1350,7 +1377,8 @@
         "bifa": "X"
       },
       "profilePath": "/i8IlkFbZqKUgkypZKpdhrw00uqw.jpg",
-      "tmdbId": 1498158
+      "tmdbId": 1498158,
+      "role": "Leading"
     },
     {
       "name": "Maxine Peake",
@@ -1359,7 +1387,8 @@
         "bifa": "X"
       },
       "profilePath": "/uChlrL5WyeXhvGFaNvbzw1KqMgP.jpg",
-      "tmdbId": 76944
+      "tmdbId": 76944,
+      "role": "Leading"
     },
     {
       "name": "Nina Arianda",
@@ -1368,7 +1397,8 @@
         "bifa": "X"
       },
       "profilePath": "/5vGdet2Gg7XPRgs0OvCrSwAk8QX.jpg",
-      "tmdbId": 971329
+      "tmdbId": 971329,
+      "role": "Supporting"
     },
     {
       "name": "Rachel McAdams",
@@ -1376,8 +1406,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/dYPtBI2i6LdHzpqof3BJlm7PoQr.jpg",
-      "tmdbId": 53714
+      "profilePath": "/2DPh6KoNg0p57vvGc6N468zr3ct.jpg",
+      "tmdbId": 53714,
+      "role": "Supporting"
     },
     {
       "name": "Molly Wright",
@@ -1386,7 +1417,8 @@
         "bifa": "X"
       },
       "profilePath": "/k4ff4JwjsGl3b6vVpNv0NtWlJ9r.jpg",
-      "tmdbId": 1677040
+      "tmdbId": 1677040,
+      "role": "Supporting"
     },
     {
       "name": "Helena Howard",
@@ -1395,7 +1427,8 @@
       },
       "film": "Madeline's Madeline",
       "profilePath": "/pbjQTgmc2WjnfyWCG3aIqXMMl82.jpg",
-      "tmdbId": 1932292
+      "tmdbId": 1932292,
+      "role": "Leading"
     },
     {
       "name": "Carey Mulligan",
@@ -1404,7 +1437,8 @@
       },
       "film": "Wildlife",
       "profilePath": "/iwVHhqoz5b62FR0SDpZ7wfsuTBI.jpg",
-      "tmdbId": 36662
+      "tmdbId": 36662,
+      "role": "Leading"
     },
     {
       "name": "Kayli Carter",
@@ -1412,8 +1446,9 @@
         "spirit": "X"
       },
       "film": "Private Life",
-      "profilePath": "/xYJICGKaFzlvBMrVoSa9SHzhhC.jpg",
-      "tmdbId": 1731341
+      "profilePath": "/6VKoAylafj5I0qwru6tFVA8TJ4T.jpg",
+      "tmdbId": 1731341,
+      "role": "Supporting"
     },
     {
       "name": "Tyne Daly",
@@ -1422,7 +1457,8 @@
       },
       "film": "A Bread Factory",
       "profilePath": "/uR0nx2bniih1Kdhst5R3LH59smk.jpg",
-      "tmdbId": 66221
+      "tmdbId": 66221,
+      "role": "Supporting"
     },
     {
       "name": "Thomasin McKenzie",
@@ -1431,7 +1467,8 @@
       },
       "film": "Leave No Trace",
       "profilePath": "/WOpnEFG5Q8LWxP81MtUrskmVox.jpg",
-      "tmdbId": 1356758
+      "tmdbId": 1356758,
+      "role": "Supporting"
     },
     {
       "name": "J. Smith-Cameron",
@@ -1440,7 +1477,8 @@
       },
       "film": "Nancy",
       "profilePath": "/7DlYGLX5oywXpyvCsDZpOsWYpbg.jpg",
-      "tmdbId": 52475
+      "tmdbId": 52475,
+      "role": "Supporting"
     }
   ]
 }

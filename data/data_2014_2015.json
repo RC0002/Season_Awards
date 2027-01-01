@@ -37,8 +37,8 @@
         "pga": "Y"
       },
       "genre": "Comedy",
-      "posterPath": "/9n0u3Ee7OUjgeyF5kIwahxkf4xm.jpg",
-      "tmdbId": 435092
+      "posterPath": "/rHUg2AuIuLSIYMYFgavVwqt1jtc.jpg",
+      "tmdbId": 194662
     },
     {
       "name": "The Imitation Game",
@@ -253,8 +253,8 @@
         "cannes": "Y"
       },
       "note": "Director: Nuri Bilge Ceylan",
-      "posterPath": "/9eSSVuhQ197uSzhgkuW8rKGQ1bo.jpg",
-      "tmdbId": 781
+      "posterPath": "/95j83qOqH3Ivz4RYkaSjGT0VSNr.jpg",
+      "tmdbId": 265169
     },
     {
       "name": "How to Train Your Dragon 2",
@@ -285,8 +285,8 @@
         "spirit": "X",
         "gotham": "X"
       },
-      "posterPath": "/17kMFXotG40HN8Xu1OsX66mc2JY.jpg",
-      "tmdbId": 323123
+      "posterPath": "/5nkM5aUSTMvXudUB3M0FgZ6voqD.jpg",
+      "tmdbId": 244268
     },
     {
       "name": "St. Vincent",
@@ -533,7 +533,8 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/pvAWSznf3Ou5KWnPHgvKprB1qPV.jpg"
+      "profilePath": "/pvAWSznf3Ou5KWnPHgvKprB1qPV.jpg",
+      "tmdbId": 76998
     },
     {
       "name": "Angelina Jolie",
@@ -648,7 +649,8 @@
       },
       "film": "A Most Violent Year",
       "profilePath": "/dW5U5yrIIPmMjRThR9KT2xH6nTz.jpg",
-      "tmdbId": 25072
+      "tmdbId": 25072,
+      "role": "Leading"
     },
     {
       "name": "Timothy Spall",
@@ -678,7 +680,8 @@
       },
       "film": "Locke",
       "profilePath": "/32pesf3nGyLOQEVrhsFHpdbbMli.jpg",
-      "tmdbId": 2524
+      "tmdbId": 2524,
+      "role": "Leading"
     },
     {
       "name": "Brendan Gleeson",
@@ -687,7 +690,8 @@
         "bifa": "Y"
       },
       "profilePath": "/ctPPJu5ZYDZr1IPmzoNpezczrm0.jpg",
-      "tmdbId": 2039
+      "tmdbId": 2039,
+      "role": "Leading"
     },
     {
       "name": "Andrew Scott",
@@ -696,7 +700,8 @@
         "bifa": "Y"
       },
       "profilePath": "/4F8XpjyQCvtuu21WFm5d8RF5Rl.jpg",
-      "tmdbId": 125660
+      "tmdbId": 125660,
+      "role": "Supporting"
     },
     {
       "name": "Ethan Hawke",
@@ -880,7 +885,8 @@
       },
       "film": "Jimi: All Is by My Side",
       "profilePath": "/dQh7n7NiCzPxYOHyva4AG4n59cZ.jpg",
-      "tmdbId": 37934
+      "tmdbId": 37934,
+      "role": "Leading"
     },
     {
       "name": "John Lithgow",
@@ -889,7 +895,8 @@
       },
       "film": "Love Is Strange",
       "profilePath": "/8Y1sjBdnVR483S8PrnAQzlESwhx.jpg",
-      "tmdbId": 12074
+      "tmdbId": 12074,
+      "role": "Leading"
     },
     {
       "name": "Riz Ahmed",
@@ -898,7 +905,8 @@
       },
       "film": "Nightcrawler",
       "profilePath": "/1uP9RaX7BGVx7XGTEmwObBJJzsC.jpg",
-      "tmdbId": 53240
+      "tmdbId": 53240,
+      "role": "Supporting"
     },
     {
       "name": "Alfred Molina",
@@ -907,7 +915,8 @@
       },
       "film": "Love Is Strange",
       "profilePath": "/nJo91Czesn6z0d0pkfbDoVZY3sg.jpg",
-      "tmdbId": 658
+      "tmdbId": 658,
+      "role": "Supporting"
     },
     {
       "name": "Bill Hader",
@@ -916,7 +925,8 @@
       },
       "film": "The Skeleton Twins",
       "profilePath": "/qyT50vQ9PQIEctE1IxDTEsBKstU.jpg",
-      "tmdbId": 19278
+      "tmdbId": 19278,
+      "role": "Leading"
     },
     {
       "name": "Miles Teller",
@@ -925,7 +935,8 @@
       },
       "film": "Whiplash",
       "profilePath": "/aciu7YM8fD0BzrrA6cJ5wDKZIA6.jpg",
-      "tmdbId": 996701
+      "tmdbId": 996701,
+      "role": "Leading"
     },
     {
       "name": "Asa Butterfield",
@@ -934,7 +945,8 @@
         "bifa": "X"
       },
       "profilePath": "/hMDIBO0QcOydD0UtfeDjTR7mhi6.jpg",
-      "tmdbId": 77996
+      "tmdbId": 77996,
+      "role": "Leading"
     },
     {
       "name": "Jack O'Connell",
@@ -943,7 +955,8 @@
         "bifa": "X"
       },
       "profilePath": "/9RrqnB1BRaWWHEjlWVVAna0sdBB.jpg",
-      "tmdbId": 85065
+      "tmdbId": 85065,
+      "role": "Leading"
     },
     {
       "name": "Ben Schnetzer",
@@ -952,7 +965,8 @@
         "bifa": "X"
       },
       "profilePath": "/drpFFDyWj2jeoX5I1D1WhUfcCCx.jpg",
-      "tmdbId": 224167
+      "tmdbId": 224167,
+      "role": "Supporting"
     },
     {
       "name": "Michael Fassbender",
@@ -961,7 +975,8 @@
         "bifa": "X"
       },
       "profilePath": "/xvbnUiB2ZBR3QIt595OzNy657Vw.jpg",
-      "tmdbId": 17288
+      "tmdbId": 17288,
+      "role": "Supporting"
     },
     {
       "name": "Rafe Spall",
@@ -970,7 +985,8 @@
         "bifa": "X"
       },
       "profilePath": "/5tGhC9MGT4FGaJHr2LGYcRV4rbJ.jpg",
-      "tmdbId": 28847
+      "tmdbId": 28847,
+      "role": "Supporting"
     },
     {
       "name": "Sean Harris",
@@ -979,7 +995,8 @@
         "bifa": "X"
       },
       "profilePath": "/jouyaTu0UuZMNBrADRRkCQX1VX1.jpg",
-      "tmdbId": 16702
+      "tmdbId": 16702,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1068,7 +1085,8 @@
       },
       "film": "Ida",
       "profilePath": "/qOk64HBbyZeJ4o1k9ScOMOtqOXR.jpg",
-      "tmdbId": 566101
+      "tmdbId": 566101,
+      "role": "Supporting"
     },
     {
       "name": "Gugu Mbatha-Raw",
@@ -1077,7 +1095,8 @@
         "bifa": "Y"
       },
       "profilePath": "/sHAnv0kw5JHzWBOP7gAezwqgl8J.jpg",
-      "tmdbId": 1216606
+      "tmdbId": 1216606,
+      "role": "Leading"
     },
     {
       "name": "Keira Knightley",
@@ -1207,7 +1226,8 @@
       },
       "film": "The Immigrant",
       "profilePath": "/biitzOF0GffIqFYLyOPkoiaOngQ.jpg",
-      "tmdbId": 8293
+      "tmdbId": 8293,
+      "role": "Leading"
     },
     {
       "name": "Rene Russo",
@@ -1287,7 +1307,8 @@
       },
       "film": "Only Lovers Left Alive",
       "profilePath": "/dzjT4LKgs7eOma84GsPy78DsGNH.jpg",
-      "tmdbId": 3063
+      "tmdbId": 3063,
+      "role": "Leading"
     },
     {
       "name": "Rinko Kikuchi",
@@ -1296,7 +1317,8 @@
       },
       "film": "Kumiko, the Treasure Hunter",
       "profilePath": "/lv4UuorZtC37VaFAHO205u4lS73.jpg",
-      "tmdbId": 18054
+      "tmdbId": 18054,
+      "role": "Leading"
     },
     {
       "name": "Jenny Slate",
@@ -1305,7 +1327,8 @@
       },
       "film": "Obvious Child",
       "profilePath": "/aqH8MCnT3O5Od3OfZR8LClSP7UB.jpg",
-      "tmdbId": 213001
+      "tmdbId": 213001,
+      "role": "Leading"
     },
     {
       "name": "Carmen Ejogo",
@@ -1314,14 +1337,17 @@
       },
       "film": "Selma",
       "profilePath": "/b2qi5NxOwoxK67LPz0MjVwjRcFp.jpg",
-      "tmdbId": 37158
+      "tmdbId": 37158,
+      "role": "Supporting"
     },
     {
       "name": "Andrea Suarez Paz",
       "awards": {
         "spirit": "X"
       },
-      "film": "Stand Clear of the Closing Doors"
+      "film": "Stand Clear of the Closing Doors",
+      "role": "Supporting",
+      "tmdbId": 1168684
     },
     {
       "name": "Scarlett Johansson",
@@ -1330,7 +1356,8 @@
       },
       "film": "Under the Skin",
       "profilePath": "/sRjg0DbiA5DElSr3g3SSR4EArL8.jpg",
-      "tmdbId": 1245
+      "tmdbId": 1245,
+      "role": "Leading"
     },
     {
       "name": "Gugu Mbatha-Raw",
@@ -1339,7 +1366,8 @@
       },
       "film": "Beyond the Lights",
       "profilePath": "/sHAnv0kw5JHzWBOP7gAezwqgl8J.jpg",
-      "tmdbId": 1216606
+      "tmdbId": 1216606,
+      "role": "Leading"
     },
     {
       "name": "Mia Wasikowska",
@@ -1348,7 +1376,8 @@
       },
       "film": "Tracks",
       "profilePath": "/xOYlAZsLwFZ0gNHLnt1Hzuo2yqN.jpg",
-      "tmdbId": 76070
+      "tmdbId": 76070,
+      "role": "Leading"
     },
     {
       "name": "Alicia Vikander",
@@ -1357,7 +1386,8 @@
         "bifa": "X"
       },
       "profilePath": "/9pmHTbXeRxUF51jJKthmHI49u9z.jpg",
-      "tmdbId": 227454
+      "tmdbId": 227454,
+      "role": "Leading"
     },
     {
       "name": "Cheng Pei-pei",
@@ -1365,14 +1395,18 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/2l8UII2blRKYUNlPZloTugku2zD.jpg"
+      "profilePath": "/2l8UII2blRKYUNlPZloTugku2zD.jpg",
+      "role": "Leading",
+      "tmdbId": 1624
     },
     {
       "name": "Sameena Jabeen Ahmed",
       "film": "Catch Me Daddy",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "role": "Leading",
+      "tmdbId": 1375957
     },
     {
       "name": "Dorothy Atkinson",
@@ -1381,7 +1415,8 @@
         "bifa": "X"
       },
       "profilePath": "/s20ZS9zB9QWaYGHnps4PYPbDTON.jpg",
-      "tmdbId": 1221056
+      "tmdbId": 1221056,
+      "role": "Supporting"
     },
     {
       "name": "Maggie Gyllenhaal",
@@ -1390,7 +1425,8 @@
         "bifa": "X"
       },
       "profilePath": "/vsfkWdYWmA9CpzMHTJzrFxlDnEZ.jpg",
-      "tmdbId": 1579
+      "tmdbId": 1579,
+      "role": "Supporting"
     },
     {
       "name": "Sally Hawkins",
@@ -1399,7 +1435,8 @@
         "bifa": "X"
       },
       "profilePath": "/1dtDq82dM2YQ17lBL4ZKPJo5LKw.jpg",
-      "tmdbId": 39658
+      "tmdbId": 39658,
+      "role": "Supporting"
     },
     {
       "name": "Sienna Guillory",
@@ -1408,7 +1445,8 @@
         "bifa": "X"
       },
       "profilePath": "/nO190bAQxXvZH3DG9rZto0eocLe.jpg",
-      "tmdbId": 7055
+      "tmdbId": 7055,
+      "role": "Supporting"
     }
   ]
 }

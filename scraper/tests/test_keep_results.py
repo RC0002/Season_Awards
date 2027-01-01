@@ -50,7 +50,8 @@ def season(tmp_path, monkeypatch):
     path.write_text(json.dumps(PREVIOUS), encoding='utf-8')
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(master_scraper.time, 'sleep', lambda s: None)
-    monkeypatch.setattr(master_scraper, 'get_tmdb_image', lambda *a, **k: (None, None))
+    monkeypatch.setattr(master_scraper, 'find_film', lambda *a, **k: None)
+    monkeypatch.setattr(master_scraper, 'find_person', lambda *a, **k: (None, False))
 
     pages = {'gg': page('gg'), 'nyfcc': page('nyfcc')}
 
@@ -130,7 +131,6 @@ def test_pipeline_blocks_upload_and_keeps_file_when_an_award_disappears(season, 
     incomplete = {**PREVIOUS, 'best-director': []}
     monkeypatch.setattr(scrape_and_upload, 'scrape_year_enhanced', lambda year, parallel=True: incomplete)
     monkeypatch.setattr(scrape_and_upload, 'generate_analysis_json', lambda **k: None)
-    monkeypatch.setattr(scrape_and_upload, 'fetch_all_tmdb_images', lambda: None)
     monkeypatch.setattr(scrape_and_upload, 'emit_event', lambda t, d=None: events.append((t, d)))
     monkeypatch.setattr(scrape_and_upload, 'upload_with_change_detection',
                         lambda years, force=False: uploads.append(years) or (0, 0, []))

@@ -309,11 +309,12 @@ def scrape_wga(ceremony_num):
                         film_name = None
                         is_winner = False
                         
+                        # Winner in bold, either way round: <b><i>Film</i></b> or <i><b>Film</b></i> (2010)
                         bold = li.find('b')
                         if bold:
-                             italic = bold.find('i')
+                             italic = bold.find('i') or bold.find_parent('i')
                              if italic:
-                                 film_name = italic.get_text().strip()
+                                 film_name = bold.get_text().strip() if bold.find_parent('i') else italic.get_text().strip()
                                  is_winner = True
                         
                         if not film_name:

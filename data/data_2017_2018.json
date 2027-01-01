@@ -202,8 +202,9 @@
         "afi": "Y"
       },
       "note": "AFI Special Award",
-      "posterPath": "/cNQck5cKk4VVsxKd0DrvjJte0uD.jpg",
-      "tmdbId": 876077
+      "posterPath": "/tKt4lYTA4YmfBUH5Vtd7qqgqGBW.jpg",
+      "tmdbId": 46434,
+      "tmdbType": "tv"
     },
     {
       "name": "Baby Driver",
@@ -219,8 +220,8 @@
         "cannes": "Y"
       },
       "note": "Director: Ruben Östlund",
-      "posterPath": "/kLed7chodgFBAC2hUFqtVt9KyGk.jpg",
-      "tmdbId": 15912
+      "posterPath": "/pefcv5VNspSK4Dt8doei5bJmmln.jpg",
+      "tmdbId": 401246
     },
     {
       "name": "Coco",
@@ -458,7 +459,8 @@
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/JtP2bXg55rLMcGaMgEibRgzj2z.jpg"
+      "profilePath": "/JtP2bXg55rLMcGaMgEibRgzj2z.jpg",
+      "tmdbId": 19077
     },
     {
       "name": "Sofia Coppola",
@@ -561,13 +563,11 @@
       "tmdbId": 1456982
     },
     {
-      "name": "Safdie brothers",
+      "name": "Josh Safdie and Benny Safdie",
       "awards": {
         "spirit": "X"
       },
-      "film": "Good Time",
-      "profilePath": "/d1LVZAt1W2Wg6yTWRWkDkkyyGI.jpg",
-      "tmdbId": 227564
+      "film": "Good Time"
     },
     {
       "name": "Chloé Zhao",
@@ -700,11 +700,13 @@
       "tmdbId": 31
     },
     {
-      "name": "Kamil al-Basha",
+      "name": "Kamel El Basha",
       "film": "The Insult",
       "awards": {
         "venice": "Y"
-      }
+      },
+      "tmdbId": 1585765,
+      "profilePath": "/k1U16QD78Kn0JsvPsPKJn4dP18S.jpg"
     },
     {
       "name": "Joaquin Phoenix",
@@ -722,7 +724,8 @@
         "bifa": "Y"
       },
       "profilePath": "/iFGxCv7wMaComYR40Mt7fwbfY1k.jpg",
-      "tmdbId": 1206334
+      "tmdbId": 1206334,
+      "role": "Leading"
     },
     {
       "name": "Simon Russell Beale",
@@ -731,7 +734,8 @@
         "bifa": "Y"
       },
       "profilePath": "/uw0ngaqgT8qXwJqVr353cx1mEdB.jpg",
-      "tmdbId": 57461
+      "tmdbId": 57461,
+      "role": "Supporting"
     },
     {
       "name": "Daniel Kaluuya",
@@ -784,7 +788,7 @@
         "critics": "X"
       },
       "film": "The Shape of Water",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/muT3RZG9hiKaKojD751RcQ5tGEy.jpg",
       "tmdbId": 28633
     },
@@ -820,7 +824,7 @@
         "spirit": "X"
       },
       "film": "Call Me by Your Name",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/4Z5nLW2biRjqstDMKqSaeQYAesK.jpg",
       "tmdbId": 53807
     },
@@ -843,7 +847,8 @@
       },
       "film": "Good Time",
       "profilePath": "/8A4PS5iG7GWEAVFftyqMZKl3qcr.jpg",
-      "tmdbId": 11288
+      "tmdbId": 11288,
+      "role": "Leading"
     },
     {
       "name": "Jamie Bell",
@@ -923,7 +928,8 @@
       },
       "film": "The Meyerowitz Stories",
       "profilePath": "/iTMnXrPfC1rmom6a9q4hy6YSJWG.jpg",
-      "tmdbId": 19292
+      "tmdbId": 19292,
+      "role": "Leading"
     },
     {
       "name": "Harry Dean Stanton",
@@ -931,7 +937,9 @@
         "gotham": "X"
       },
       "film": "Lucky",
-      "profilePath": "/9zOTpVMwMHNjPFBNoPy9vOBT1NC.jpg"
+      "profilePath": "/9zOTpVMwMHNjPFBNoPy9vOBT1NC.jpg",
+      "role": "Leading",
+      "tmdbId": 5048
     },
     {
       "name": "Harris Dickinson",
@@ -940,7 +948,8 @@
       },
       "film": "Beach Rats",
       "profilePath": "/pqqnYWWHa3Va80EXofXrVlRqIDM.jpg",
-      "tmdbId": 1716493
+      "tmdbId": 1716493,
+      "role": "Leading"
     },
     {
       "name": "Nnamdi Asomugha",
@@ -949,7 +958,8 @@
       },
       "film": "Crown Heights",
       "profilePath": "/2JrUJzVMsHarxr7HcQGlGSgRK0L.jpg",
-      "tmdbId": 213058
+      "tmdbId": 213058,
+      "role": "Supporting"
     },
     {
       "name": "Barry Keoghan",
@@ -958,7 +968,8 @@
       },
       "film": "The Killing of a Sacred Deer",
       "profilePath": "/ngoitknM6hw8fffLywyvjzy6Iti.jpg",
-      "tmdbId": 1290466
+      "tmdbId": 1290466,
+      "role": "Supporting"
     },
     {
       "name": "Benny Safdie",
@@ -967,7 +978,8 @@
       },
       "film": "Good Time",
       "profilePath": "/d1LVZAt1W2Wg6yTWRWkDkkyyGI.jpg",
-      "tmdbId": 227564
+      "tmdbId": 227564,
+      "role": "Supporting"
     },
     {
       "name": "Paddy Considine",
@@ -975,8 +987,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/rui7HJUi2TzqMh2GQJ1bcQzr8M0.jpg",
-      "tmdbId": 14887
+      "profilePath": "/yFDFSlF4J1m9P0kVwBTKIHB8LYk.jpg",
+      "tmdbId": 14887,
+      "role": "Leading"
     },
     {
       "name": "Johnny Harris",
@@ -985,7 +998,8 @@
         "bifa": "X"
       },
       "profilePath": "/bcoVPfOSXwFbq9yfPac7BO0Y0AF.jpg",
-      "tmdbId": 32300
+      "tmdbId": 32300,
+      "role": "Leading"
     },
     {
       "name": "Alec Secareanu",
@@ -994,7 +1008,8 @@
         "bifa": "X"
       },
       "profilePath": "/faV10C9gsWfF7E5HwKoqymhbDPb.jpg",
-      "tmdbId": 1672241
+      "tmdbId": 1672241,
+      "role": "Leading"
     },
     {
       "name": "Steve Buscemi",
@@ -1002,8 +1017,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/kFzw4U5pExnLKZWhR48VSzL8Fre.jpg",
-      "tmdbId": 884
+      "profilePath": "/n0pZumkrcZrAPMoPq684RhYnjPV.jpg",
+      "tmdbId": 884,
+      "role": "Supporting"
     },
     {
       "name": "Ian Hart",
@@ -1012,7 +1028,8 @@
         "bifa": "X"
       },
       "profilePath": "/xMC8aPDwhEZcjRHEFcgytSr3BzM.jpg",
-      "tmdbId": 10985
+      "tmdbId": 10985,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1134,7 +1151,8 @@
         "bifa": "Y"
       },
       "profilePath": "/1Uvfh7xL4U2evkhs0M3C7BbBYFf.jpg",
-      "tmdbId": 1373737
+      "tmdbId": 1373737,
+      "role": "Leading"
     },
     {
       "name": "Patricia Clarkson",
@@ -1143,7 +1161,8 @@
         "bifa": "Y"
       },
       "profilePath": "/rHHM9G83fpBAcFathbSyV4Tot5j.jpg",
-      "tmdbId": 1276
+      "tmdbId": 1276,
+      "role": "Supporting"
     },
     {
       "name": "Margot Robbie",
@@ -1171,7 +1190,7 @@
         "lafca": "X"
       },
       "film": "Mudbound",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/riQBsxzhbp8E7T9noJEZrEoLZWO.jpg",
       "tmdbId": 84933
     },
@@ -1196,7 +1215,7 @@
         "critics": "X"
       },
       "film": "Downsizing",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/yGEw6uiSUBo838HkiCARs4BR40y.jpg",
       "tmdbId": 1360317
     },
@@ -1253,7 +1272,8 @@
       },
       "film": "Marjorie Prime",
       "profilePath": "/unvPSZshdNoj7c5wl6D30gPwKtS.jpg",
-      "tmdbId": 2207
+      "tmdbId": 2207,
+      "role": "Supporting"
     },
     {
       "name": "Annette Bening",
@@ -1322,8 +1342,9 @@
         "gotham": "X"
       },
       "film": "I Don't Feel at Home in This World Anymore",
-      "profilePath": "/4raNiD71caQXKKqIBZS1FDsvtkd.jpg",
-      "tmdbId": 15091
+      "profilePath": "/kzrWI1sTgnA0H7TCIKzDOUtOW4n.jpg",
+      "tmdbId": 15091,
+      "role": "Leading"
     },
     {
       "name": "Haley Lu Richardson",
@@ -1332,7 +1353,8 @@
       },
       "film": "Columbus",
       "profilePath": "/iTNWzU5FlKT8s0CBZQyMIvebBPh.jpg",
-      "tmdbId": 1286328
+      "tmdbId": 1286328,
+      "role": "Leading"
     },
     {
       "name": "Salma Hayek",
@@ -1341,7 +1363,8 @@
       },
       "film": "Beatriz at Dinner",
       "profilePath": "/1qfYF7NGRObmeKR7IVXUFVIC0CN.jpg",
-      "tmdbId": 3136
+      "tmdbId": 3136,
+      "role": "Leading"
     },
     {
       "name": "Shinobu Terajima",
@@ -1350,7 +1373,8 @@
       },
       "film": "Oh Lucy!",
       "profilePath": "/tOk9ggHemFL5FCvhfYeIkyS3Fk9.jpg",
-      "tmdbId": 83527
+      "tmdbId": 83527,
+      "role": "Leading"
     },
     {
       "name": "Regina Williams",
@@ -1358,7 +1382,8 @@
         "spirit": "X"
       },
       "film": "Life and Nothing More",
-      "profilePath": "/g0gQhJOYwiem2v0386fr94jLifM.jpg"
+      "role": "Leading",
+      "tmdbId": 1924032
     },
     {
       "name": "Taliah Lennice Webster",
@@ -1367,7 +1392,8 @@
       },
       "film": "Good Time",
       "profilePath": "/7bbDLmF5kDKaPgp7DoVUv6F8rqa.jpg",
-      "tmdbId": 1823853
+      "tmdbId": 1823853,
+      "role": "Supporting"
     },
     {
       "name": "Emily Beecham",
@@ -1376,14 +1402,17 @@
         "bifa": "X"
       },
       "profilePath": "/12zgj8SvKEUML1kRC0CUlyxpJ6r.jpg",
-      "tmdbId": 130414
+      "tmdbId": 130414,
+      "role": "Leading"
     },
     {
       "name": "Margaret Mulubwa",
       "film": "I Am Not a Witch",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "role": "Leading",
+      "tmdbId": 4721478
     },
     {
       "name": "Ruth Wilson",
@@ -1392,7 +1421,8 @@
         "bifa": "X"
       },
       "profilePath": "/fdFVatb9pt5dfT9tDK8tikKWafS.jpg",
-      "tmdbId": 47720
+      "tmdbId": 47720,
+      "role": "Leading"
     },
     {
       "name": "Naomi Ackie",
@@ -1401,7 +1431,8 @@
         "bifa": "X"
       },
       "profilePath": "/1MhRVn6xlShHhftRdK24HuO3TNR.jpg",
-      "tmdbId": 1537686
+      "tmdbId": 1537686,
+      "role": "Supporting"
     },
     {
       "name": "Kelly Macdonald",
@@ -1410,7 +1441,8 @@
         "bifa": "X"
       },
       "profilePath": "/k0yVocTnTMWlNdaeOO7YRViCdhO.jpg",
-      "tmdbId": 9015
+      "tmdbId": 9015,
+      "role": "Supporting"
     },
     {
       "name": "Andrea Riseborough",
@@ -1419,16 +1451,18 @@
         "bifa": "X"
       },
       "profilePath": "/dQzAXj6R8cTRqTwGzxUgegXbV13.jpg",
-      "tmdbId": 127558
+      "tmdbId": 127558,
+      "role": "Supporting"
     },
     {
       "name": "Julie Walters",
-      "film": "Film Stars Don't Die",
+      "film": "Film Stars Don't Die in Liverpool",
       "awards": {
         "bifa": "X"
       },
       "profilePath": "/bCTkV2OUgzbJdQEoCk3GesE4DXq.jpg",
-      "tmdbId": 477
+      "tmdbId": 477,
+      "role": "Supporting"
     }
   ]
 }

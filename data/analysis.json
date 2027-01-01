@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T20:48:37.059322",
+  "generated": "2027-01-01T13:25:17.874818",
   "expected": {
     "oscar": {
       "best-film": 10,
@@ -231,7 +231,7 @@
       "critics": {
         "best-film": {
           "nominations": 11,
-          "winners": 11,
+          "winners": 1,
           "status": "ok",
           "expected": 11
         },
@@ -2120,14 +2120,14 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 10,
-          "winners": 2,
+          "nominations": 7,
+          "winners": 1,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 5,
-          "winners": 1,
+          "nominations": 8,
+          "winners": 2,
           "status": "ok",
           "expected": 5
         }
@@ -2642,13 +2642,13 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 10,
+          "nominations": 8,
           "winners": 2,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 5,
+          "nominations": 7,
           "winners": 1,
           "status": "ok",
           "expected": 5
@@ -3164,14 +3164,14 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 10,
-          "winners": 2,
+          "nominations": 8,
+          "winners": 1,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 5,
-          "winners": 1,
+          "nominations": 7,
+          "winners": 2,
           "status": "ok",
           "expected": 5
         }
@@ -5111,7 +5111,7 @@
       "wga": {
         "best-film": {
           "nominations": 10,
-          "winners": 0,
+          "winners": 2,
           "status": "ok",
           "expected": 10
         },
@@ -12038,13 +12038,13 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 6,
+          "nominations": 4,
           "winners": 0,
           "status": "ok",
           "expected": 6
         },
         "best-actress": {
-          "nominations": 11,
+          "nominations": 13,
           "winners": 2,
           "status": "ok",
           "expected": 11
@@ -12482,14 +12482,14 @@
           "expected": 0
         },
         "best-actor": {
-          "nominations": 8,
-          "winners": 2,
+          "nominations": 7,
+          "winners": 1,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 12,
-          "winners": 0,
+          "nominations": 13,
+          "winners": 1,
           "status": "ok",
           "expected": 10
         }
@@ -12534,13 +12534,13 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 10,
+          "nominations": 9,
           "winners": 1,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 10,
+          "nominations": 11,
           "winners": 1,
           "status": "ok",
           "expected": 10
@@ -12560,13 +12560,13 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 9,
+          "nominations": 7,
           "winners": 2,
           "status": "ok",
           "expected": 9
         },
         "best-actress": {
-          "nominations": 7,
+          "nominations": 9,
           "winners": 1,
           "status": "ok",
           "expected": 7
@@ -13082,13 +13082,13 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 5,
+          "nominations": 4,
           "winners": 1,
           "status": "ok",
           "expected": 5
         },
         "best-actress": {
-          "nominations": 7,
+          "nominations": 8,
           "winners": 1,
           "status": "ok",
           "expected": 7
@@ -13578,13 +13578,13 @@
           "expected": 5
         },
         "best-actor": {
-          "nominations": 9,
+          "nominations": 8,
           "winners": 0,
           "status": "ok",
           "expected": 10
         },
         "best-actress": {
-          "nominations": 11,
+          "nominations": 12,
           "winners": 2,
           "status": "ok",
           "expected": 10

@@ -333,8 +333,8 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/i0k03pGW9vDUtQfV1piyOcVwKGL.jpg",
-      "tmdbId": 508757
+      "posterPath": "/kesxNdLZlmGoTRspDHU1WgdEuGw.jpg",
+      "tmdbId": 744594
     },
     {
       "name": "The Batman",
@@ -406,8 +406,8 @@
       "awards": {
         "gotham": "X"
       },
-      "posterPath": "/PGXP7brE8A4IPzYwTz2WWiBggv.jpg",
-      "tmdbId": 1045057
+      "posterPath": "/tfWtSrvwYrjLYsvKYGX9imFX0aY.jpg",
+      "tmdbId": 854546
     },
     {
       "name": "Dos Estaciones",
@@ -478,7 +478,8 @@
       "awards": {
         "bafta": "Y"
       },
-      "profilePath": "/st8iwTbaPHmX0lOiyGFC4sIcA8H.jpg"
+      "profilePath": "/st8iwTbaPHmX0lOiyGFC4sIcA8H.jpg",
+      "tmdbId": 221522
     },
     {
       "name": "Luca Guadagnino",
@@ -495,7 +496,8 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/zXSwzw1HjNZPMfLzlPWtvpjBNpe.jpg"
+      "profilePath": "/zXSwzw1HjNZPMfLzlPWtvpjBNpe.jpg",
+      "tmdbId": 1904110
     },
     {
       "name": "Martin McDonagh",
@@ -600,7 +602,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/1VpZlwOsSQbYXyr1TQuncsXFBqp.jpg"
+      "profilePath": "/sXBaKeAdA8jFE3vFRTL2oX460al.jpg",
+      "tmdbId": 1028297
     },
     {
       "name": "Sophie Hyde",
@@ -608,7 +611,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/7TnCR9KmcfNG1Yv0kjcEePXVsg0.jpg"
+      "profilePath": "/7TnCR9KmcfNG1Yv0kjcEePXVsg0.jpg",
+      "tmdbId": 4367087
     },
     {
       "name": "Sebastián Lelio",
@@ -616,7 +620,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/wyHjMjqpvUvDBJh13XN7ia5i66L.jpg"
+      "profilePath": "/uzYhbqxO8BGkzBl4g5xHUZbaD7V.jpg",
+      "tmdbId": 1142171
     },
     {
       "name": "Georgia Oakley",
@@ -624,7 +629,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/x9cx7YFnfAjdcvnhvJ99ixIGYHC.jpg"
+      "profilePath": "/x9cx7YFnfAjdcvnhvJ99ixIGYHC.jpg",
+      "tmdbId": 1674275
     },
     {
       "name": "Kogonada",
@@ -706,7 +712,8 @@
       },
       "film": "After Yang",
       "profilePath": "/oyQVfpowL9eSudYhwoPGkd9WxS7.jpg",
-      "tmdbId": 72466
+      "tmdbId": 72466,
+      "role": "Leading"
     },
     {
       "name": "Austin Butler",
@@ -800,7 +807,8 @@
         "bifa": "X"
       },
       "profilePath": "/vrzZ41TGNAFgfmZjC2sOJySzBLd.jpg",
-      "tmdbId": 2326151
+      "tmdbId": 2326151,
+      "role": "Supporting"
     },
     {
       "name": "Brian Tyree Henry",
@@ -870,7 +878,8 @@
       },
       "film": "Women Talking",
       "profilePath": "/2GBtQ6scGeSHkX1urOP1EJbmksx.jpg",
-      "tmdbId": 17064
+      "tmdbId": 17064,
+      "role": "Supporting"
     },
     {
       "name": "Mark Rylance",
@@ -880,7 +889,8 @@
       },
       "film": "Bones and All",
       "profilePath": "/bztEZRyXrvW3Pg1fexNASXlZrq7.jpg",
-      "tmdbId": 40900
+      "tmdbId": 40900,
+      "role": "Supporting"
     },
     {
       "name": "Hugh Jackman",
@@ -1000,21 +1010,8 @@
         "bifa": "X"
       },
       "profilePath": "/1kgghZ558CxZCJip5ufO6BAqUGp.jpg",
-      "tmdbId": 1363054
-    },
-    {
-      "name": "Hala Zein",
-      "film": "Nezouh",
-      "awards": {
-        "bifa": "X"
-      }
-    },
-    {
-      "name": "Zainab Joda",
-      "film": "Our River... Our Sky",
-      "awards": {
-        "bifa": "X"
-      }
+      "tmdbId": 1363054,
+      "role": "Leading"
     },
     {
       "name": "Fionn Whitehead",
@@ -1023,7 +1020,8 @@
         "bifa": "X"
       },
       "profilePath": "/2JjRhwG6BEWeF4n9TlvDEDzlP5P.jpg",
-      "tmdbId": 1687041
+      "tmdbId": 1687041,
+      "role": "Supporting"
     },
     {
       "name": "Brian d'Arcy James",
@@ -1032,7 +1030,8 @@
       },
       "film": "The Cathedral",
       "profilePath": "/2Gz3b0A20Vrq7aadGfjZekdgGFK.jpg",
-      "tmdbId": 175829
+      "tmdbId": 175829,
+      "role": "Supporting"
     },
     {
       "name": "Trevante Rhodes",
@@ -1041,7 +1040,8 @@
       },
       "film": "Bruiser",
       "profilePath": "/mx11nZOnT5nZbuzFi3TPVBQBZr.jpg",
-      "tmdbId": 1650301
+      "tmdbId": 1650301,
+      "role": "Supporting"
     },
     {
       "name": "Theo Rossi",
@@ -1050,7 +1050,8 @@
       },
       "film": "Emily the Criminal",
       "profilePath": "/344QE41Jileu4OE41cmYgBxc5BF.jpg",
-      "tmdbId": 51995
+      "tmdbId": 51995,
+      "role": "Supporting"
     },
     {
       "name": "Jonathan Tucker",
@@ -1059,7 +1060,8 @@
       },
       "film": "Palm Trees and Power Lines",
       "profilePath": "/9rHZEb3Xfb8PkpVAQc5v8lz3PKh.jpg",
-      "tmdbId": 17243
+      "tmdbId": 17243,
+      "role": "Supporting"
     },
     {
       "name": "Raúl Castillo",
@@ -1068,7 +1070,8 @@
       },
       "film": "The Inspection",
       "profilePath": "/wyxl5HtyjeJRXkE89LtsItQhPHN.jpg",
-      "tmdbId": 557579
+      "tmdbId": 557579,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1181,7 +1184,7 @@
       },
       "film": "Triangle of Sadness",
       "role": "Supporting",
-      "profilePath": "/mNskbR6hayRY3DjTcECqIJ7eQsO.jpg",
+      "profilePath": "/fwwvPAJaJA3F8P35MYGf8MmYfe8.jpg",
       "tmdbId": 1513304
     },
     {
@@ -1200,7 +1203,8 @@
         "bifa": "Y"
       },
       "profilePath": "/zop5fp2NdwYmf0sd6E3HZC9RTU4.jpg",
-      "tmdbId": 2648396
+      "tmdbId": 2648396,
+      "role": "Leading"
     },
     {
       "name": "Kerrie Hayes",
@@ -1209,7 +1213,8 @@
         "bifa": "Y"
       },
       "profilePath": "/oZOSLjcfxEpbw8vRa255mBJULNw.jpg",
-      "tmdbId": 570323
+      "tmdbId": 570323,
+      "role": "Supporting"
     },
     {
       "name": "Viola Davis",
@@ -1342,7 +1347,8 @@
       },
       "film": "A Love Song",
       "profilePath": "/jjGeQ4hJTXftegRHmrxK2IZnf9A.jpg",
-      "tmdbId": 46814
+      "tmdbId": 46814,
+      "role": "Leading"
     },
     {
       "name": "Aubrey Plaza",
@@ -1352,7 +1358,8 @@
       },
       "film": "Emily the Criminal",
       "profilePath": "/780BVfLoEv5jY4kuLH5vHEZj3oz.jpg",
-      "tmdbId": 119592
+      "tmdbId": 119592,
+      "role": "Leading"
     },
     {
       "name": "Taylor Russell",
@@ -1362,7 +1369,8 @@
       },
       "film": "Bones and All",
       "profilePath": "/3kW1SvpzyOPPZHxbz7cgR7ilmtQ.jpg",
-      "tmdbId": 1353827
+      "tmdbId": 1353827,
+      "role": "Leading"
     },
     {
       "name": "Nina Hoss",
@@ -1372,7 +1380,8 @@
       },
       "film": "Tár",
       "profilePath": "/j4j3eenfrg0XgW0dVReFAdPNPE0.jpg",
-      "tmdbId": 681
+      "tmdbId": 681,
+      "role": "Supporting"
     },
     {
       "name": "Gabrielle Union",
@@ -1382,7 +1391,8 @@
       },
       "film": "The Inspection",
       "profilePath": "/toeSCybsYufRKfgz77AKy4C8axD.jpg",
-      "tmdbId": 17773
+      "tmdbId": 17773,
+      "role": "Supporting"
     },
     {
       "name": "Olivia Colman",
@@ -1431,7 +1441,7 @@
         "nyfcc": "Y"
       },
       "film": "Nope",
-      "profilePath": "/f5i3WzdMt02mlfm9I9LHKRJtZ4J.jpg",
+      "profilePath": "/x3eFVQVw4vOCJByLlkBnMMwEnG7.jpg",
       "tmdbId": 74688,
       "role": "Supporting"
     },
@@ -1442,7 +1452,8 @@
         "bifa": "X"
       },
       "profilePath": "/1dtDq82dM2YQ17lBL4ZKPJo5LKw.jpg",
-      "tmdbId": 39658
+      "tmdbId": 39658,
+      "role": "Leading"
     },
     {
       "name": "Emma Mackey",
@@ -1451,7 +1462,8 @@
         "bifa": "X"
       },
       "profilePath": "/l4JOGnGOAeZr3BQvAerFyvakrU0.jpg",
-      "tmdbId": 2201315
+      "tmdbId": 2201315,
+      "role": "Leading"
     },
     {
       "name": "Florence Pugh",
@@ -1460,7 +1472,8 @@
         "bifa": "X"
       },
       "profilePath": "/1Uvfh7xL4U2evkhs0M3C7BbBYFf.jpg",
-      "tmdbId": 1373737
+      "tmdbId": 1373737,
+      "role": "Leading"
     },
     {
       "name": "Emily Watson",
@@ -1469,7 +1482,8 @@
         "bifa": "X"
       },
       "profilePath": "/bd0qiJXHoLNpkCqABsh67AKRtjC.jpg",
-      "tmdbId": 1639
+      "tmdbId": 1639,
+      "role": "Leading"
     },
     {
       "name": "Zoey Deutch",
@@ -1478,7 +1492,8 @@
         "bifa": "X"
       },
       "profilePath": "/i7KQJVFo8isaNOSs1ORvj4e2GXY.jpg",
-      "tmdbId": 1059597
+      "tmdbId": 1059597,
+      "role": "Supporting"
     },
     {
       "name": "Aisling Franciosi",
@@ -1486,8 +1501,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/pE5GpcsMbFd3ZFGeiaTIvfapV6m.jpg",
-      "tmdbId": 1323109
+      "profilePath": "/g6qewxM4EEg02HUTLUw9KGkLdNj.jpg",
+      "tmdbId": 1323109,
+      "role": "Supporting"
     },
     {
       "name": "Lucy Halliday",
@@ -1496,7 +1512,8 @@
         "bifa": "X"
       },
       "profilePath": "/aZrMsyynUUT4NisCL0Oi0AqERn7.jpg",
-      "tmdbId": 3536817
+      "tmdbId": 3536817,
+      "role": "Supporting"
     },
     {
       "name": "Fatma Mohamed",
@@ -1505,7 +1522,8 @@
         "bifa": "X"
       },
       "profilePath": "/wJuRdr63EvGSuZpsSfKiHpdds3O.jpg",
-      "tmdbId": 1102366
+      "tmdbId": 1102366,
+      "role": "Supporting"
     },
     {
       "name": "Aimee Lou Wood",
@@ -1514,7 +1532,8 @@
         "bifa": "X"
       },
       "profilePath": "/wlAIE8CjXX1W3cqHDHkGLCPxDpj.jpg",
-      "tmdbId": 2201317
+      "tmdbId": 2201317,
+      "role": "Supporting"
     },
     {
       "name": "Mia Goth",
@@ -1523,7 +1542,8 @@
       },
       "film": "Pearl",
       "profilePath": "/rwko7XVaKFcJH1dtAIIsrgLMzHb.jpg",
-      "tmdbId": 1137824
+      "tmdbId": 1137824,
+      "role": "Leading"
     },
     {
       "name": "Regina Hall",
@@ -1532,7 +1552,8 @@
       },
       "film": "Honk for Jesus. Save Your Soul.",
       "profilePath": "/jiFZ4xNrvUUZLBHnJu71CvdN4kj.jpg",
-      "tmdbId": 35705
+      "tmdbId": 35705,
+      "role": "Leading"
     },
     {
       "name": "Thandiwe Newton",
@@ -1541,7 +1562,8 @@
       },
       "film": "God's Country",
       "profilePath": "/hZQLvxj7nV7pBrRyWTvWVz1CDi8.jpg",
-      "tmdbId": 9030
+      "tmdbId": 9030,
+      "role": "Leading"
     },
     {
       "name": "Noémie Merlant",
@@ -1550,7 +1572,25 @@
       },
       "film": "Tár",
       "profilePath": "/l9ECDc9GGIESuKuT5zxIJknAD33.jpg",
-      "tmdbId": 1385600
+      "tmdbId": 1385600,
+      "role": "Supporting"
+    },
+    {
+      "name": "Hala Zein",
+      "film": "Nezouh",
+      "awards": {
+        "bifa": "X"
+      },
+      "role": "Leading",
+      "tmdbId": 3423117
+    },
+    {
+      "name": "Zainab Joda",
+      "film": "Our River... Our Sky",
+      "awards": {
+        "bifa": "X"
+      },
+      "role": "Supporting"
     }
   ]
 }

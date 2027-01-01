@@ -9,7 +9,7 @@ from collections import Counter
 import pytest
 
 from conftest import DATA_DIR
-from data_quality import norm_name
+from data_quality import find_issues, norm_name
 from scrapers import clean_person_name
 
 CATEGORIES = ['best-film', 'best-director', 'best-actor', 'best-actress']
@@ -93,3 +93,44 @@ def test_oscar_winner_counts(season):
     if not any(winners.values()):
         pytest.skip('Oscars not held yet for this season')
     assert winners == OSCAR_WINNERS
+
+
+def test_no_quality_issues(season):
+    """Prizes read as titles, too many winners, debris, duplicates: what blocks an upload."""
+    assert find_issues(season) == []
+
+
+def test_oscar_acting_races_are_five_and_five(season):
+    """Leading / Supporting labels: every Oscar race has five nominees and one winner."""
+    for cat in ('best-actor', 'best-actress'):
+        rows = [e for e in season.get(cat, []) if 'oscar' in e['awards']]
+        if not rows:
+            pytest.skip('Oscar nominations not out yet')
+        assert Counter(e.get('role') for e in rows) == {'Leading': 5, 'Supporting': 5}, cat
+
+
+def test_only_festival_awards_have_no_role(season):
+    """Cannes and Venice give one acting prize without saying leading or supporting."""
+    assert [(e['name'], e['film'], sorted(e['awards'])) for cat in ('best-actor', 'best-actress')
+            for e in season.get(cat, []) if not e.get('role') and not set(e['awards']) <= {'cannes', 'venice'}] == []
+
+
+def test_every_film_has_its_own_picture_and_id(season):
+    """Two films with one TMDB id, or a film without one, is a wrong match ("The Return" had the
+    poster of a Dallas special, three seasons a documentary on the Palme d'Or)."""
+    films = season['best-film']
+    assert [e['name'] for e in films if not (e.get('tmdbId') and e.get('posterPath'))] == []
+    assert [i for i, n in Counter((e['tmdbId'], e.get('tmdbType')) for e in films).items() if n > 1] == []
+
+
+def test_one_person_has_one_photo():
+    """The same TMDB person everywhere: two names or two films never share a photo by mistake."""
+    photos, ids = {}, {}
+    for path in SEASON_FILES:
+        for cat in CATEGORIES[1:]:
+            for e in load(path).get(cat, []):
+                if e.get('profilePath') and e.get('tmdbId'):
+                    photos.setdefault(e['profilePath'], set()).add(e['tmdbId'])
+                    ids.setdefault(norm_name(e['name']), set()).add(e['tmdbId'])
+    assert {p: i for p, i in photos.items() if len(i) > 1} == {}
+    assert {n: i for n, i in ids.items() if len(i) > 1} == {}

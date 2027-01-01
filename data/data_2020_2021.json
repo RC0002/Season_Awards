@@ -226,7 +226,10 @@
       "name": "Small Axe",
       "awards": {
         "lafca": "Y"
-      }
+      },
+      "tmdbId": 90705,
+      "posterPath": "/qAafv0Ao1y8C2dLux9BBg6nVuc1.jpg",
+      "tmdbType": "tv"
     },
     {
       "name": "Tenet",
@@ -275,8 +278,8 @@
         "adg": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/uIJx4CvbpCPt8rtznFl7DftkYAy.jpg",
-      "tmdbId": 206512
+      "posterPath": "/i7An8UravfzqaU7SuumaWEVRqVU.jpg",
+      "tmdbId": 611213
     },
     {
       "name": "Never Rarely Sometimes Always",
@@ -349,24 +352,24 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/jAbexAtB0aSfP5Ay4TpWHARyVnG.jpg",
-      "tmdbId": 10674
+      "posterPath": "/aKx1ARwG55zZ0GpRvU2WrGrCG9o.jpg",
+      "tmdbId": 337401
     },
     {
       "name": "Birds of Prey",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/aZ8aHD62f2T7Mep0KW2UC8QAZs0.jpg",
-      "tmdbId": 296919
+      "posterPath": "/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg",
+      "tmdbId": 495764
     },
     {
       "name": "Pinocchio",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/bnZJrLRnoQHpzEJdka1KYfsAF3N.jpg",
-      "tmdbId": 10895
+      "posterPath": "/9c3EG58062cl5zjBqSkDhoKIOtD.jpg",
+      "tmdbId": 413518
     },
     {
       "name": "Wonder Woman 1984",
@@ -455,7 +458,7 @@
     },
     {
       "name": "Kiyoshi Kurosawa",
-      "film": "Spy no tsuma",
+      "film": "Wife of a Spy",
       "awards": {
         "venice": "Y"
       },
@@ -556,7 +559,7 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/i3xghDxbjUCUKEUqQFunCuipdjg.jpg",
+      "profilePath": "/kDNpD0wHILT2Vm8TqWPlxJRrbX5.jpg",
       "tmdbId": 4634
     },
     {
@@ -696,7 +699,8 @@
         "bifa": "X"
       },
       "profilePath": "/1uP9RaX7BGVx7XGTEmwObBJJzsC.jpg",
-      "tmdbId": 53240
+      "tmdbId": 53240,
+      "role": "Leading"
     },
     {
       "name": "Anthony Hopkins",
@@ -749,7 +753,8 @@
       },
       "film": "Ma Rainey's Black Bottom",
       "profilePath": "/ac5gjylih4RTCGf2HWuSnoZWDus.jpg",
-      "tmdbId": 114674
+      "tmdbId": 114674,
+      "role": "Supporting"
     },
     {
       "name": "Sacha Baron Cohen",
@@ -788,7 +793,9 @@
       "film": "Rocks",
       "awards": {
         "bifa": "Y"
-      }
+      },
+      "role": "Supporting",
+      "tmdbId": 2430881
     },
     {
       "name": "Leslie Odom Jr.",
@@ -933,7 +940,7 @@
       },
       "film": "Palm Springs",
       "role": "Leading",
-      "profilePath": "/jMXU5oG3i93SH1yhkpbBGskFiJl.jpg",
+      "profilePath": "/1IMFL7zYX793TsKOeGbIrlB0uiZ.jpg",
       "tmdbId": 62861
     },
     {
@@ -993,7 +1000,8 @@
       },
       "film": "Bull",
       "profilePath": "/ps6wR3JZnk6MY9tbtOLORgadqs6.jpg",
-      "tmdbId": 1281250
+      "tmdbId": 1281250,
+      "role": "Leading"
     },
     {
       "name": "Colman Domingo",
@@ -1002,7 +1010,8 @@
       },
       "film": "Ma Rainey's Black Bottom",
       "profilePath": "/2tu6T9ugnf82qIMGVKWSb0dvvq5.jpg",
-      "tmdbId": 91671
+      "tmdbId": 91671,
+      "role": "Supporting"
     },
     {
       "name": "Orion Lee",
@@ -1010,7 +1019,9 @@
         "spirit": "X"
       },
       "film": "First Cow",
-      "profilePath": "/jHz7papyoOAFvMql64cXQVQqKYu.jpg"
+      "profilePath": "/jHz7papyoOAFvMql64cXQVQqKYu.jpg",
+      "role": "Supporting",
+      "tmdbId": 1333452
     },
     {
       "name": "Benedict Wong",
@@ -1019,7 +1030,8 @@
       },
       "film": "Nine Days",
       "profilePath": "/yYfLyrC2CE6vBWSJfkpuVKL2POM.jpg",
-      "tmdbId": 30082
+      "tmdbId": 30082,
+      "role": "Supporting"
     },
     {
       "name": "Jude Law",
@@ -1028,7 +1040,8 @@
       },
       "film": "The Nest",
       "profilePath": "/1rTmD8B1YAE1MrrBJs4krIiIvNM.jpg",
-      "tmdbId": 9642
+      "tmdbId": 9642,
+      "role": "Leading"
     },
     {
       "name": "John Magaro",
@@ -1037,7 +1050,8 @@
       },
       "film": "First Cow",
       "profilePath": "/ah4Jm4Lmrgab9xdHwRId80S4REd.jpg",
-      "tmdbId": 37154
+      "tmdbId": 37154,
+      "role": "Leading"
     },
     {
       "name": "Jesse Plemons",
@@ -1045,8 +1059,9 @@
         "gotham": "X"
       },
       "film": "I'm Thinking of Ending Things",
-      "profilePath": "/og4I51GsuwohdPgoELOHVMMqMre.jpg",
-      "tmdbId": 88124
+      "profilePath": "/tieweg1VUZujs1du24GT9CMyAMw.jpg",
+      "tmdbId": 88124,
+      "role": "Leading"
     },
     {
       "name": "Kingsley Ben-Adir",
@@ -1055,7 +1070,8 @@
       },
       "film": "One Night in Miami...",
       "profilePath": "/yCJNGOQKavWqOZSIEPKvQVlyAwA.jpg",
-      "tmdbId": 1417352
+      "tmdbId": 1417352,
+      "role": "Leading"
     },
     {
       "name": "Bo Burnham",
@@ -1064,7 +1080,8 @@
       },
       "film": "Promising Young Woman",
       "profilePath": "/xMAatohXadCfz9ipvqvIaTLwOmV.jpg",
-      "tmdbId": 115128
+      "tmdbId": 115128,
+      "role": "Supporting"
     },
     {
       "name": "Cosmo Jarvis",
@@ -1073,7 +1090,8 @@
         "bifa": "X"
       },
       "profilePath": "/1kgghZ558CxZCJip5ufO6BAqUGp.jpg",
-      "tmdbId": 1363054
+      "tmdbId": 1363054,
+      "role": "Leading"
     },
     {
       "name": "Sope Dirisu",
@@ -1082,7 +1100,8 @@
         "bifa": "X"
       },
       "profilePath": "/k9Ayv1XflEbEI599rqgf6Y4gcFY.jpg",
-      "tmdbId": 1479869
+      "tmdbId": 1479869,
+      "role": "Leading"
     },
     {
       "name": "Amir El-Masry",
@@ -1091,7 +1110,8 @@
         "bifa": "X"
       },
       "profilePath": "/naHrnri1hs5mMcvydNIORuM2nQn.jpg",
-      "tmdbId": 1739403
+      "tmdbId": 1739403,
+      "role": "Leading"
     },
     {
       "name": "Harris Dickinson",
@@ -1100,7 +1120,8 @@
         "bifa": "X"
       },
       "profilePath": "/pqqnYWWHa3Va80EXofXrVlRqIDM.jpg",
-      "tmdbId": 1716493
+      "tmdbId": 1716493,
+      "role": "Supporting"
     },
     {
       "name": "Merab Ninidze",
@@ -1109,7 +1130,8 @@
         "bifa": "X"
       },
       "profilePath": "/jnJ4lQULt6Ga3lXkIqAhMR7xYdE.jpg",
-      "tmdbId": 17817
+      "tmdbId": 17817,
+      "role": "Supporting"
     },
     {
       "name": "Alyy Khan",
@@ -1118,7 +1140,8 @@
         "bifa": "X"
       },
       "profilePath": "/ib3a27rQOyYaA0JrunWNMvQjrVI.jpg",
-      "tmdbId": 81837
+      "tmdbId": 81837,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1217,7 +1240,8 @@
         "critics": "Y",
         "nyfcc": "Y"
       },
-      "profilePath": "/vCz0ycZr1PgJVOAeS29fIiZE8pN.jpg"
+      "profilePath": "/vCz0ycZr1PgJVOAeS29fIiZE8pN.jpg",
+      "tmdbId": 2408703
     },
     {
       "name": "Andra Day",
@@ -1261,7 +1285,8 @@
       },
       "film": "Miss Juneteenth",
       "profilePath": "/7ZgUAk3hkCrWSfjLYvnbKdyaNiN.jpg",
-      "tmdbId": 87243
+      "tmdbId": 87243,
+      "role": "Leading"
     },
     {
       "name": "Rosamund Pike",
@@ -1367,7 +1392,7 @@
         "spirit": "X",
         "nyfcc": "Y"
       },
-      "profilePath": "/rIikG5VcRAWYKM0JXXc5aNI2km1.jpg",
+      "profilePath": "/3BPH8o2hUzrxyM2Vle3kn0dgV1Q.jpg",
       "tmdbId": 2475406
     },
     {
@@ -1409,7 +1434,7 @@
       },
       "film": "French Exit",
       "role": "Leading",
-      "profilePath": "/oGUmQBU87QXAsnaGleYaAjAXSlj.jpg",
+      "profilePath": "/8qwNMFzmM3BxGKIj1iIqiHHBpx3.jpg",
       "tmdbId": 1160
     },
     {
@@ -1469,7 +1494,8 @@
       },
       "film": "The Assistant",
       "profilePath": "/ud1RXbvW70J89iqeic7no8olxvb.jpg",
-      "tmdbId": 936970
+      "tmdbId": 936970,
+      "role": "Leading"
     },
     {
       "name": "Alexis Chikaeze",
@@ -1478,7 +1504,8 @@
       },
       "film": "Miss Juneteenth",
       "profilePath": "/4hPLayxTfEFO1ahX0wO9pE9oC5o.jpg",
-      "tmdbId": 2475609
+      "tmdbId": 2475609,
+      "role": "Supporting"
     },
     {
       "name": "Yeri Han",
@@ -1487,7 +1514,8 @@
       },
       "film": "Minari",
       "profilePath": "/ukEY6AV2EjeGDjMayDj5rpo8pHw.jpg",
-      "tmdbId": 1057068
+      "tmdbId": 1057068,
+      "role": "Supporting"
     },
     {
       "name": "Valerie Mahaffey",
@@ -1496,7 +1524,8 @@
       },
       "film": "French Exit",
       "profilePath": "/d4Oc12PuuhTevEGjKEhs95XrVIl.jpg",
-      "tmdbId": 99351
+      "tmdbId": 99351,
+      "role": "Supporting"
     },
     {
       "name": "Talia Ryder",
@@ -1505,7 +1534,8 @@
       },
       "film": "Never Rarely Sometimes Always",
       "profilePath": "/hvXlIhrMhz3bBoqulD40LT1Xctm.jpg",
-      "tmdbId": 2475409
+      "tmdbId": 2475409,
+      "role": "Supporting"
     },
     {
       "name": "Jessie Buckley",
@@ -1514,7 +1544,8 @@
       },
       "film": "I'm Thinking of Ending Things",
       "profilePath": "/i8IlkFbZqKUgkypZKpdhrw00uqw.jpg",
-      "tmdbId": 1498158
+      "tmdbId": 1498158,
+      "role": "Leading"
     },
     {
       "name": "Carrie Coon",
@@ -1523,7 +1554,8 @@
       },
       "film": "The Nest",
       "profilePath": "/vWChiHhXFjZVKC6HbACyyRFmdW4.jpg",
-      "tmdbId": 1308445
+      "tmdbId": 1308445,
+      "role": "Leading"
     },
     {
       "name": "Elisabeth Moss",
@@ -1532,7 +1564,8 @@
       },
       "film": "The Invisible Man",
       "profilePath": "/vZDe22EtLtcHvPr28l4ZM0b7qjG.jpg",
-      "tmdbId": 32798
+      "tmdbId": 32798,
+      "role": "Leading"
     },
     {
       "name": "Clare Dunne",
@@ -1541,7 +1574,8 @@
         "bifa": "X"
       },
       "profilePath": "/AisYR4krGar2CcdVck1IMl51FLv.jpg",
-      "tmdbId": 1851644
+      "tmdbId": 1851644,
+      "role": "Leading"
     },
     {
       "name": "Andrea Riseborough",
@@ -1550,7 +1584,8 @@
         "bifa": "X"
       },
       "profilePath": "/dQzAXj6R8cTRqTwGzxUgegXbV13.jpg",
-      "tmdbId": 127558
+      "tmdbId": 127558,
+      "role": "Leading"
     },
     {
       "name": "Morfydd Clark",
@@ -1559,7 +1594,8 @@
         "bifa": "X"
       },
       "profilePath": "/b43OkXFNZ9L7PGvwtuQvPDHtTIT.jpg",
-      "tmdbId": 1321628
+      "tmdbId": 1321628,
+      "role": "Leading"
     },
     {
       "name": "Ashley Madekwe",
@@ -1578,7 +1614,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/tjM74LcxwnYM77Csg1EtlXb1F9a.jpg"
+      "profilePath": "/tjM74LcxwnYM77Csg1EtlXb1F9a.jpg",
+      "role": "Supporting",
+      "tmdbId": 10981
     },
     {
       "name": "Jennifer Ehle",
@@ -1586,8 +1624,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/rmHaDj5xQu3ZPoI5XWgA5BZj3zH.jpg",
-      "tmdbId": 49971
+      "profilePath": "/kMddVKineLFpxsUoGrb3E6edkOv.jpg",
+      "tmdbId": 49971,
+      "role": "Supporting"
     }
   ]
 }

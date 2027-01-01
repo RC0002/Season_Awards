@@ -38,7 +38,8 @@
         "astra": "Y"
       },
       "genre": "Drama",
-      "posterPath": "/mEhWSOmUp3WsSWXZowpUuWJd5zO.jpg"
+      "posterPath": "/mEhWSOmUp3WsSWXZowpUuWJd5zO.jpg",
+      "tmdbId": 1233413
     },
     {
       "name": "Frankenstein",
@@ -55,7 +56,8 @@
         "adg": "Y",
         "astra": "X"
       },
-      "posterPath": "/g4JtvGlQO7DByTI6frUobqvSL3R.jpg"
+      "posterPath": "/g4JtvGlQO7DByTI6frUobqvSL3R.jpg",
+      "tmdbId": 1062722
     },
     {
       "name": "Train Dreams",
@@ -108,7 +110,8 @@
         "astra": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+      "posterPath": "/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
+      "tmdbId": 1317288
     },
     {
       "name": "Wicked: For Good",
@@ -119,7 +122,8 @@
         "adg": "X",
         "astra": "X"
       },
-      "posterPath": "/si9tolnefLSUKaqQEGz1bWArOaL.jpg"
+      "posterPath": "/si9tolnefLSUKaqQEGz1bWArOaL.jpg",
+      "tmdbId": 967941
     },
     {
       "name": "It Was Just an Accident",
@@ -130,7 +134,8 @@
         "cannes": "Y",
         "astra": "X"
       },
-      "posterPath": "/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg"
+      "posterPath": "/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg",
+      "tmdbId": 1456349
     },
     {
       "name": "Jay Kelly",
@@ -150,7 +155,8 @@
         "nbr": "Y",
         "adg": "X"
       },
-      "posterPath": "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg"
+      "posterPath": "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+      "tmdbId": 83533
     },
     {
       "name": "Bugonia",
@@ -210,14 +216,16 @@
       "awards": {
         "annie": "Y"
       },
-      "posterPath": "/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg"
+      "posterPath": "/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg",
+      "tmdbId": 803796
     },
     {
       "name": "The Fantastic Four: First Steps",
       "awards": {
         "adg": "Y"
       },
-      "posterPath": "/z7wI0jpec9gz2IwVciND1nbRBy0.jpg"
+      "posterPath": "/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
+      "tmdbId": 617126
     },
     {
       "name": "Pillion",
@@ -259,7 +267,8 @@
         "gg": "X",
         "astra": "X"
       },
-      "posterPath": "/vc2S0dvgpsM0XfSiXZDMVkRCSSU.jpg"
+      "posterPath": "/sBpxTGLzKnvPSVtL5yQYpSxvKEb.jpg",
+      "tmdbId": 639988
     },
     {
       "name": "Weapons",
@@ -267,7 +276,8 @@
         "pga": "X",
         "wga": "X"
       },
-      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg"
+      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
+      "tmdbId": 1078605
     },
     {
       "name": "If I Had Legs I'd Kick You",
@@ -276,7 +286,8 @@
         "gotham": "X"
       },
       "screenplay_type": "original",
-      "posterPath": "/va0TQ9WprMXRqQAzY56vyqY0Yd5.jpg"
+      "posterPath": "/va0TQ9WprMXRqQAzY56vyqY0Yd5.jpg",
+      "tmdbId": 1160360
     },
     {
       "name": "Sorry, Baby",
@@ -284,7 +295,8 @@
         "gotham": "X",
         "spirit": "X"
       },
-      "posterPath": "/n8wZEQen5hDNRGzm4fY4sxWe5xe.jpg"
+      "posterPath": "/n8wZEQen5hDNRGzm4fY4sxWe5xe.jpg",
+      "tmdbId": 1205515
     },
     {
       "name": "Blue Moon",
@@ -309,28 +321,32 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/7z8jDiTZZco9moIKpTUImFtTy7o.jpg"
+      "posterPath": "/7z8jDiTZZco9moIKpTUImFtTy7o.jpg",
+      "tmdbId": 1022787
     },
     {
       "name": "Little Amélie or the Character of Rain",
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/qoqDvTUVPoZJWw24AjGDt3J4tZN.jpg"
+      "posterPath": "/qoqDvTUVPoZJWw24AjGDt3J4tZN.jpg",
+      "tmdbId": 682012
     },
     {
       "name": "The Bad Guys 2",
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/26oSPnq0ct59l07QOXZKyzsiRtN.jpg"
+      "posterPath": "/26oSPnq0ct59l07QOXZKyzsiRtN.jpg",
+      "tmdbId": 1175942
     },
     {
       "name": "Zootopia 2",
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg"
+      "posterPath": "/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+      "tmdbId": 1084242
     },
     {
       "name": "Black Bag",
@@ -338,14 +354,15 @@
         "wga": "X"
       },
       "screenplay_type": "original",
-      "posterPath": "/hHPovtU4b96LHcoeEwRkGHI5btw.jpg"
+      "posterPath": "/hHPovtU4b96LHcoeEwRkGHI5btw.jpg",
+      "tmdbId": 1233575
     },
     {
       "name": "Mission: Impossible – The Final Reckoning",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/z53D72EAOxGRqdr7KXXWp9dJiDe.jpg",
+      "posterPath": "/iKPsC9EFUafRP9SrUznI61getVP.jpg",
       "tmdbId": 575265
     },
     {
@@ -353,7 +370,8 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/u2jxeYLXTYfu0bqJmnLGIgZswib.jpg"
+      "posterPath": "/iXxIUVqpQAlyy98UjUlzjkMYuj6.jpg",
+      "tmdbId": 1137350
     },
     {
       "name": "Mickey 17",
@@ -376,7 +394,8 @@
       "awards": {
         "gotham": "X"
       },
-      "posterPath": "/1OsdhvbLNLUJEi9vqQCyhAXsaRX.jpg"
+      "posterPath": "/1OsdhvbLNLUJEi9vqQCyhAXsaRX.jpg",
+      "tmdbId": 1398911
     },
     {
       "name": "Familiar Touch",
@@ -407,7 +426,8 @@
       "awards": {
         "spirit": "X"
       },
-      "posterPath": "/6ZIerMBfLbQpO0Es9JpN6OhxQzg.jpg"
+      "posterPath": "/6ZIerMBfLbQpO0Es9JpN6OhxQzg.jpg",
+      "tmdbId": 1159539
     },
     {
       "name": "The Plague",
@@ -422,14 +442,16 @@
       "awards": {
         "spirit": "X"
       },
-      "posterPath": "/9vaw9Az5tPLMjNLj426KgKsp0k8.jpg"
+      "posterPath": "/9vaw9Az5tPLMjNLj426KgKsp0k8.jpg",
+      "tmdbId": 1245347
     },
     {
       "name": "The Ballad of Wallis Island",
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/haS6bnqDqZoi5sYcCPJWaj2yMbB.jpg"
+      "posterPath": "/haS6bnqDqZoi5sYcCPJWaj2yMbB.jpg",
+      "tmdbId": 1122099
     },
     {
       "name": "I Swear",
@@ -444,14 +466,16 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/aF8AFFh3LJpF8An0KUM8SdTwfVt.jpg"
+      "posterPath": "/aF8AFFh3LJpF8An0KUM8SdTwfVt.jpg",
+      "tmdbId": 1432605
     },
     {
       "name": "Urchin",
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/zc8n3hm3S2VxFxlNH1MNN28LVMa.jpg"
+      "posterPath": "/zc8n3hm3S2VxFxlNH1MNN28LVMa.jpg",
+      "tmdbId": 1283320
     }
   ],
   "best-director": [
@@ -522,7 +546,8 @@
         "spirit": "Y"
       },
       "film": "Train Dreams",
-      "profilePath": "/fP89nBimnLvUcWhIBPJfgkqVRsf.jpg"
+      "profilePath": "/fP89nBimnLvUcWhIBPJfgkqVRsf.jpg",
+      "tmdbId": 1590194
     },
     {
       "name": "Akinola Davies Jr.",
@@ -530,7 +555,8 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/jDef5RADc8j2j0kmpG3GAjflytD.jpg"
+      "profilePath": "/jDef5RADc8j2j0kmpG3GAjflytD.jpg",
+      "tmdbId": 2807817
     },
     {
       "name": "Chloé Zhao",
@@ -543,7 +569,8 @@
         "dga": "X",
         "astra": "X"
       },
-      "profilePath": "/r8DmTdOqHbDUydCOVb277rncPTK.jpg"
+      "profilePath": "/r8DmTdOqHbDUydCOVb277rncPTK.jpg",
+      "tmdbId": 1395183
     },
     {
       "name": "Josh Safdie",
@@ -580,7 +607,8 @@
         "dga": "X",
         "astra": "X"
       },
-      "profilePath": "/gldeyCtKcaqnK1v4Vu9vqayhzUQ.jpg"
+      "profilePath": "/gldeyCtKcaqnK1v4Vu9vqayhzUQ.jpg",
+      "tmdbId": 10828
     },
     {
       "name": "Mary Bronstein",
@@ -589,7 +617,8 @@
         "spirit": "X"
       },
       "film": "If I Had Legs I'd Kick You",
-      "profilePath": "/xizQfYcV2PzwuBUtCg1om2vZz8h.jpg"
+      "profilePath": "/xizQfYcV2PzwuBUtCg1om2vZz8h.jpg",
+      "tmdbId": 935669
     },
     {
       "name": "Yorgos Lanthimos",
@@ -606,7 +635,8 @@
         "gotham": "X"
       },
       "film": "The Mastermind",
-      "profilePath": "/j97hMhlRhcaHWgn9MQ78E0ft57U.jpg"
+      "profilePath": "/j97hMhlRhcaHWgn9MQ78E0ft57U.jpg",
+      "tmdbId": 56383
     },
     {
       "name": "Oliver Laxe",
@@ -623,7 +653,8 @@
         "spirit": "X"
       },
       "film": "Lucky Lu",
-      "profilePath": "/3OpxVD5gBOkvG9oTf3E1mnvQ46t.jpg"
+      "profilePath": "/3OpxVD5gBOkvG9oTf3E1mnvQ46t.jpg",
+      "tmdbId": 1706318
     },
     {
       "name": "Ira Sachs",
@@ -649,7 +680,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/dcDJ0qVqSNenfonO0QDwEEDT9e9.jpg"
+      "profilePath": "/dcDJ0qVqSNenfonO0QDwEEDT9e9.jpg",
+      "tmdbId": 2725163
     },
     {
       "name": "Kirk Jones",
@@ -693,7 +725,8 @@
         "astra": "Y",
         "lafca": "X"
       },
-      "profilePath": "/axENiFIrSz5B7UuWkMT7PDe7CaO.jpg"
+      "profilePath": "/axENiFIrSz5B7UuWkMT7PDe7CaO.jpg",
+      "tmdbId": 1190668
     },
     {
       "name": "Stellan Skarsgård",
@@ -708,7 +741,8 @@
         "gotham": "X",
         "lafca": "Y"
       },
-      "profilePath": "/mW7xmtGV4y79kQGn0zkKVGDMAmw.jpg"
+      "profilePath": "/mW7xmtGV4y79kQGn0zkKVGDMAmw.jpg",
+      "tmdbId": 1640
     },
     {
       "name": "Michael B. Jordan",
@@ -722,7 +756,8 @@
         "sag": "Y",
         "astra": "Y"
       },
-      "profilePath": "/sMBpav8cK7t7Nk0yf4tuNOqNUyW.jpg"
+      "profilePath": "/sMBpav8cK7t7Nk0yf4tuNOqNUyW.jpg",
+      "tmdbId": 135651
     },
     {
       "name": "Sean Penn",
@@ -736,7 +771,8 @@
         "sag": "Y",
         "astra": "X"
       },
-      "profilePath": "/9glqNTVpFpdN1nFklKaHPUyCwR6.jpg"
+      "profilePath": "/9glqNTVpFpdN1nFklKaHPUyCwR6.jpg",
+      "tmdbId": 2228
     },
     {
       "name": "Wagner Moura",
@@ -795,7 +831,8 @@
         "gotham": "X",
         "lafca": "Y"
       },
-      "profilePath": "/oojD9jSshvUT4t6AUySsBxoekHk.jpg"
+      "profilePath": "/oojD9jSshvUT4t6AUySsBxoekHk.jpg",
+      "tmdbId": 569
     },
     {
       "name": "Jacob Elordi",
@@ -832,7 +869,7 @@
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/7fP6oFU40r9GkEBTYVTjlz6mF01.jpg",
+      "profilePath": "/35bpNLVbfqWeRVbRf9FOJUq3jMd.jpg",
       "tmdbId": 72782
     },
     {
@@ -842,7 +879,8 @@
       },
       "film": "My Father's Shadow",
       "profilePath": "/k9Ayv1XflEbEI599rqgf6Y4gcFY.jpg",
-      "tmdbId": 1479869
+      "tmdbId": 1479869,
+      "role": "Leading"
     },
     {
       "name": "Jay Lycurgo",
@@ -851,7 +889,8 @@
         "bifa": "Y"
       },
       "profilePath": "/pbsoexLxfXZZvITACzfOB1dsDip.jpg",
-      "tmdbId": 2588506
+      "tmdbId": 2588506,
+      "role": "Supporting"
     },
     {
       "name": "Benicio del Toro",
@@ -894,7 +933,7 @@
         "sag": "X",
         "astra": "X"
       },
-      "profilePath": "/og4I51GsuwohdPgoELOHVMMqMre.jpg",
+      "profilePath": "/tieweg1VUZujs1du24GT9CMyAMw.jpg",
       "tmdbId": 88124
     },
     {
@@ -907,7 +946,8 @@
         "astra": "X",
         "spirit": "X"
       },
-      "profilePath": "/2YzeeiYUbI94Ywc7MVMo1NcN6jf.jpg"
+      "profilePath": "/2YzeeiYUbI94Ywc7MVMo1NcN6jf.jpg",
+      "tmdbId": 33192
     },
     {
       "name": "Peter Mullan",
@@ -917,7 +957,8 @@
         "bafta": "X",
         "bifa": "X"
       },
-      "profilePath": "/dvu5PWJK6Vv4xnYyMzdMvH73Laj.jpg"
+      "profilePath": "/dvu5PWJK6Vv4xnYyMzdMvH73Laj.jpg",
+      "tmdbId": 3064
     },
     {
       "name": "Dwayne Johnson",
@@ -927,7 +968,8 @@
         "gg": "X",
         "astra": "X"
       },
-      "profilePath": "/5QApZVV8FUFlVxQpIK3Ew6cqotq.jpg"
+      "profilePath": "/5QApZVV8FUFlVxQpIK3Ew6cqotq.jpg",
+      "tmdbId": 18918
     },
     {
       "name": "Jeremy Allen White",
@@ -937,7 +979,8 @@
         "gg": "X",
         "astra": "X"
       },
-      "profilePath": "/pXRADDRhprgaQ4Bri44NH3bYeu6.jpg"
+      "profilePath": "/pXRADDRhprgaQ4Bri44NH3bYeu6.jpg",
+      "tmdbId": 206905
     },
     {
       "name": "George Clooney",
@@ -947,7 +990,8 @@
         "gg": "X",
         "astra": "X"
       },
-      "profilePath": "/dt0a7DT0SQeHb7NpURD6ifyEzsN.jpg"
+      "profilePath": "/dt0a7DT0SQeHb7NpURD6ifyEzsN.jpg",
+      "tmdbId": 1461
     },
     {
       "name": "Lee Byung-hun",
@@ -969,7 +1013,8 @@
         "oscar": "X",
         "astra": "X"
       },
-      "profilePath": "/kLwUBBmEIdchrLqwsYzgLB2B6q5.jpg"
+      "profilePath": "/kLwUBBmEIdchrLqwsYzgLB2B6q5.jpg",
+      "tmdbId": 18792
     },
     {
       "name": "Miles Caton",
@@ -989,7 +1034,9 @@
         "spirit": "X"
       },
       "film": "Twinless",
-      "profilePath": "/xN3GdvIlqsR838gDoblhPH0numP.jpg"
+      "profilePath": "/xN3GdvIlqsR838gDoblhPH0numP.jpg",
+      "role": "Leading",
+      "tmdbId": 527393
     },
     {
       "name": "Andrew Scott",
@@ -1009,7 +1056,9 @@
         "bifa": "X"
       },
       "film": "Pillion",
-      "profilePath": "/6VNNddrSrIVgdzhXr4Zg89gmOzY.jpg"
+      "profilePath": "/6VNNddrSrIVgdzhXr4Zg89gmOzY.jpg",
+      "role": "Supporting",
+      "tmdbId": 28846
     },
     {
       "name": "Oscar Isaac",
@@ -1027,7 +1076,9 @@
         "astra": "X"
       },
       "film": "Rental Family",
-      "profilePath": "/tFj5PaWWQbb8rHBBhu1EHklznph.jpg"
+      "profilePath": "/tFj5PaWWQbb8rHBBhu1EHklznph.jpg",
+      "role": "Leading",
+      "tmdbId": 18269
     },
     {
       "name": "David Jonsson",
@@ -1035,7 +1086,9 @@
         "astra": "X"
       },
       "film": "The Long Walk",
-      "profilePath": "/vcLkzN1W92ukocX1nNt5JnEl53g.jpg"
+      "profilePath": "/vcLkzN1W92ukocX1nNt5JnEl53g.jpg",
+      "role": "Supporting",
+      "tmdbId": 2761308
     },
     {
       "name": "David Jonsson",
@@ -1043,7 +1096,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/2ZZNGZw57KKMrVIr27g7W16G0jV.jpg"
+      "profilePath": "/2ZZNGZw57KKMrVIr27g7W16G0jV.jpg",
+      "role": "Leading",
+      "tmdbId": 2761308
     },
     {
       "name": "Jonathan Bailey",
@@ -1052,7 +1107,8 @@
       },
       "film": "Wicked: For Good",
       "profilePath": "/i9m6JsYKQot3kbMMFsvbEuFarvq.jpg",
-      "tmdbId": 80860
+      "tmdbId": 80860,
+      "role": "Supporting"
     },
     {
       "name": "Josh O'Connor",
@@ -1060,7 +1116,9 @@
         "astra": "X"
       },
       "film": "Wake Up Dead Man: A Knives Out Mystery",
-      "profilePath": "/pVv0zCvpNyuWoJcABq8RrM90FsK.jpg"
+      "profilePath": "/pVv0zCvpNyuWoJcABq8RrM90FsK.jpg",
+      "role": "Supporting",
+      "tmdbId": 1206334
     },
     {
       "name": "Josh O'Connor",
@@ -1068,7 +1126,9 @@
         "gotham": "X"
       },
       "film": "The Mastermind",
-      "profilePath": "/tn5vFB9DLwdVkrRw6ktFfnyqiT9.jpg"
+      "profilePath": "/iFGxCv7wMaComYR40Mt7fwbfY1k.jpg",
+      "role": "Leading",
+      "tmdbId": 1206334
     },
     {
       "name": "Keanu Reeves",
@@ -1076,7 +1136,9 @@
         "astra": "X"
       },
       "film": "Good Fortune",
-      "profilePath": "/8RZLOyYGsoRe9p44q3xin9QkMHv.jpg"
+      "profilePath": "/8RZLOyYGsoRe9p44q3xin9QkMHv.jpg",
+      "role": "Supporting",
+      "tmdbId": 6384
     },
     {
       "name": "Everett Blunck",
@@ -1084,7 +1146,9 @@
         "spirit": "X"
       },
       "film": "The Plague",
-      "profilePath": "/r2nFAae69Ze9xJcAAQ5sGG13iyO.jpg"
+      "profilePath": "/r2nFAae69Ze9xJcAAQ5sGG13iyO.jpg",
+      "role": "Leading",
+      "tmdbId": 4577703
     },
     {
       "name": "Chang Chen",
@@ -1092,7 +1156,9 @@
         "spirit": "X"
       },
       "film": "Lucky Lu",
-      "profilePath": "/tkROVkn6yoqF3AcQ4hneOursHXR.jpg"
+      "profilePath": "/tkROVkn6yoqF3AcQ4hneOursHXR.jpg",
+      "role": "Leading",
+      "tmdbId": 1622
     },
     {
       "name": "Théodore Pellerin",
@@ -1101,7 +1167,8 @@
       },
       "film": "Lurker",
       "profilePath": "/axk0hw3nRR5YJmqme39CrCQNB3j.jpg",
-      "tmdbId": 1505023
+      "tmdbId": 1505023,
+      "role": "Leading"
     },
     {
       "name": "Ben Whishaw",
@@ -1110,7 +1177,8 @@
       },
       "film": "Peter Hujar's Day",
       "profilePath": "/e74Cz65ifeNb9zHfUTvF5rTix0d.jpg",
-      "tmdbId": 17064
+      "tmdbId": 17064,
+      "role": "Leading"
     },
     {
       "name": "Archie Madekwe",
@@ -1119,7 +1187,8 @@
       },
       "film": "Lurker",
       "profilePath": "/m1pIkNA7iqDx8418h05D7aH6DTN.jpg",
-      "tmdbId": 2249745
+      "tmdbId": 2249745,
+      "role": "Supporting"
     },
     {
       "name": "Jacob Tremblay",
@@ -1128,16 +1197,8 @@
       },
       "film": "Sovereign",
       "profilePath": "/h8CXDp86Y36CUENF4SXJq5ZRTsf.jpg",
-      "tmdbId": 1277188
-    },
-    {
-      "name": "Haipeng Xu",
-      "awards": {
-        "spirit": "X"
-      },
-      "film": "Blue Sun Palace",
-      "profilePath": "/qoa5En2GrPWEGx1ZYZ4SYUfurFX.jpg",
-      "tmdbId": 3323814
+      "tmdbId": 1277188,
+      "role": "Supporting"
     },
     {
       "name": "Frank Dillane",
@@ -1146,7 +1207,8 @@
         "bifa": "X"
       },
       "profilePath": "/1R7htemDSaHLgO2sNi0LmD0I4tj.jpg",
-      "tmdbId": 964834
+      "tmdbId": 964834,
+      "role": "Leading"
     },
     {
       "name": "Harry Melling",
@@ -1154,7 +1216,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/b0pHwi2MeqxEpeWnF4Llihu53aJ.jpg"
+      "profilePath": "/lG4fHu2Z3cr9qKwzn2bFgoh8vdG.jpg",
+      "role": "Leading",
+      "tmdbId": 10982
     },
     {
       "name": "Cillian Murphy",
@@ -1163,7 +1227,8 @@
         "bifa": "X"
       },
       "profilePath": "/2lKs67r7FI4bPu0AXxMUJZxmUXn.jpg",
-      "tmdbId": 2037
+      "tmdbId": 2037,
+      "role": "Leading"
     },
     {
       "name": "Tom Blyth",
@@ -1171,7 +1236,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/q8bkN1GvXqjs1ZGFYWViH9o2WDq.jpg"
+      "profilePath": "/q8bkN1GvXqjs1ZGFYWViH9o2WDq.jpg",
+      "role": "Supporting",
+      "tmdbId": 1524100
     },
     {
       "name": "Scott Ellis Watson",
@@ -1179,7 +1246,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/rRDFMBujtG0pZXpozYiIqUxM9Hh.jpg"
+      "profilePath": "/rRDFMBujtG0pZXpozYiIqUxM9Hh.jpg",
+      "role": "Supporting",
+      "tmdbId": 5555425
     }
   ],
   "best-actress": [
@@ -1231,7 +1300,8 @@
         "astra": "Y",
         "nyfcc": "Y"
       },
-      "profilePath": "/h2jErDWMDFFJth4Y9GiVNmwZf65.jpg"
+      "profilePath": "/h2jErDWMDFFJth4Y9GiVNmwZf65.jpg",
+      "tmdbId": 23882
     },
     {
       "name": "Teyana Taylor",
@@ -1247,7 +1317,8 @@
         "gotham": "X",
         "lafca": "Y"
       },
-      "profilePath": "/5b2dAuTsBejBsdm9SkWX4F7jG9w.jpg"
+      "profilePath": "/5b2dAuTsBejBsdm9SkWX4F7jG9w.jpg",
+      "tmdbId": 964679
     },
     {
       "name": "Wunmi Mosaku",
@@ -1287,7 +1358,8 @@
         "sag": "X",
         "astra": "Y"
       },
-      "profilePath": "/r32wWnx7CKW9SgRKaQ4qAgja5QK.jpg"
+      "profilePath": "/r32wWnx7CKW9SgRKaQ4qAgja5QK.jpg",
+      "tmdbId": 226001
     },
     {
       "name": "Nadia Melliti",
@@ -1295,15 +1367,16 @@
         "cannes": "Y"
       },
       "film": "The Little Sister",
-      "profilePath": "/cuuwXDvLXWroFlOhfB1Xf2eYamw.jpg"
+      "profilePath": "/cuuwXDvLXWroFlOhfB1Xf2eYamw.jpg",
+      "tmdbId": 5375369
     },
     {
       "name": "Xin Zhilei",
-      "film": "Rì guà zhōngtiān",
+      "film": "The Sun Rises on Us All",
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/iiIGXK1MtB6pLpeVlgQi4cM1XWK.jpg",
+      "profilePath": "/a1FzpFFwIiLGxOYrIqG4BoKfOEb.jpg",
       "tmdbId": 1569934
     },
     {
@@ -1313,7 +1386,8 @@
       },
       "film": "Sorry, Baby",
       "profilePath": "/dijwuTAEZUzQtoJfK49S4X80fQw.jpg",
-      "tmdbId": 1537686
+      "tmdbId": 1537686,
+      "role": "Supporting"
     },
     {
       "name": "Inga Ibsdotter Lilleaas",
@@ -1328,7 +1402,8 @@
         "gotham": "X",
         "lafca": "X"
       },
-      "profilePath": "/vNCAXup8zMJi4vK0X8oNIGGjZFj.jpg"
+      "profilePath": "/vNCAXup8zMJi4vK0X8oNIGGjZFj.jpg",
+      "tmdbId": 1421850
     },
     {
       "name": "Emma Stone",
@@ -1342,7 +1417,8 @@
         "sag": "X",
         "astra": "X"
       },
-      "profilePath": "/cZ8a3QvAnj2cgcgVL6g4XaqPzpL.jpg"
+      "profilePath": "/cZ8a3QvAnj2cgcgVL6g4XaqPzpL.jpg",
+      "tmdbId": 54693
     },
     {
       "name": "Chase Infiniti",
@@ -1355,7 +1431,8 @@
         "sag": "X",
         "astra": "X"
       },
-      "profilePath": "/6tO5t5anIb7D1Nwr6TQjAXMog5N.jpg"
+      "profilePath": "/6tO5t5anIb7D1Nwr6TQjAXMog5N.jpg",
+      "tmdbId": 3914706
     },
     {
       "name": "Renate Reinsve",
@@ -1381,7 +1458,8 @@
         "oscar": "X",
         "sag": "X"
       },
-      "profilePath": "/s79lH1QzEg2fkXULKBxRmU9aNr8.jpg"
+      "profilePath": "/s79lH1QzEg2fkXULKBxRmU9aNr8.jpg",
+      "tmdbId": 11661
     },
     {
       "name": "Jennifer Lawrence",
@@ -1431,7 +1509,7 @@
         "sag": "X",
         "astra": "X"
       },
-      "profilePath": "/swdC2knDQri6CIRuEK0SOgCa6PA.jpg",
+      "profilePath": "/5Q0Z5O3nkZH5JvueTyc2q0anw2B.jpg",
       "tmdbId": 1972166
     },
     {
@@ -1453,7 +1531,8 @@
         "gg": "X",
         "astra": "X"
       },
-      "profilePath": "/gIAXqZwZCBqkh2ppfAV4xcnMxki.jpg"
+      "profilePath": "/gIAXqZwZCBqkh2ppfAV4xcnMxki.jpg",
+      "tmdbId": 1765068
     },
     {
       "name": "Nina Hoss",
@@ -1462,7 +1541,9 @@
         "spirit": "X"
       },
       "film": "Hedda",
-      "profilePath": "/j4j3eenfrg0XgW0dVReFAdPNPE0.jpg"
+      "profilePath": "/j4j3eenfrg0XgW0dVReFAdPNPE0.jpg",
+      "role": "Supporting",
+      "tmdbId": 681
     },
     {
       "name": "Carey Mulligan",
@@ -1471,7 +1552,8 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/iwVHhqoz5b62FR0SDpZ7wfsuTBI.jpg"
+      "profilePath": "/iwVHhqoz5b62FR0SDpZ7wfsuTBI.jpg",
+      "tmdbId": 36662
     },
     {
       "name": "Emily Watson",
@@ -1480,7 +1562,8 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/bd0qiJXHoLNpkCqABsh67AKRtjC.jpg"
+      "profilePath": "/bd0qiJXHoLNpkCqABsh67AKRtjC.jpg",
+      "tmdbId": 1639
     },
     {
       "name": "Julia Roberts",
@@ -1499,7 +1582,8 @@
       "awards": {
         "gg": "X"
       },
-      "profilePath": "/5nCSG5TL1bP1geD8aaBfaLnLLCD.jpg"
+      "profilePath": "/5nCSG5TL1bP1geD8aaBfaLnLLCD.jpg",
+      "tmdbId": 5081
     },
     {
       "name": "Julia Garner",
@@ -1508,7 +1592,8 @@
       },
       "film": "Weapons",
       "profilePath": "/ud1RXbvW70J89iqeic7no8olxvb.jpg",
-      "tmdbId": 936970
+      "tmdbId": 936970,
+      "role": "Leading"
     },
     {
       "name": "Sydney Sweeney",
@@ -1517,7 +1602,8 @@
       },
       "film": "Christy",
       "profilePath": "/qYiaSl0Eb7G3VaxOg8PxExCFwon.jpg",
-      "tmdbId": 115440
+      "tmdbId": 115440,
+      "role": "Leading"
     },
     {
       "name": "Hailee Steinfeld",
@@ -1526,7 +1612,8 @@
       },
       "film": "Sinners",
       "profilePath": "/dxSDWkiVaC6JYjrV3XRAZI7HOSS.jpg",
-      "tmdbId": 130640
+      "tmdbId": 130640,
+      "role": "Supporting"
     },
     {
       "name": "Glenn Close",
@@ -1535,7 +1622,8 @@
       },
       "film": "Wake Up Dead Man: A Knives Out Mystery",
       "profilePath": "/4VHZ1GfLwN7MUgApy0LCBzdDF9L.jpg",
-      "tmdbId": 515
+      "tmdbId": 515,
+      "role": "Supporting"
     },
     {
       "name": "Regina Hall",
@@ -1544,7 +1632,8 @@
       },
       "film": "One Battle After Another",
       "profilePath": "/jiFZ4xNrvUUZLBHnJu71CvdN4kj.jpg",
-      "tmdbId": 35705
+      "tmdbId": 35705,
+      "role": "Supporting"
     },
     {
       "name": "Gwyneth Paltrow",
@@ -1553,7 +1642,8 @@
       },
       "film": "Marty Supreme",
       "profilePath": "/ylN4A7fnnNXvHURENl5sQI8Jbib.jpg",
-      "tmdbId": 12052
+      "tmdbId": 12052,
+      "role": "Supporting"
     },
     {
       "name": "Indya Moore",
@@ -1562,7 +1652,8 @@
       },
       "film": "Father Mother Sister Brother",
       "profilePath": "/uIRHpgbj9DfjMksigXmi497xRqU.jpg",
-      "tmdbId": 1789788
+      "tmdbId": 1789788,
+      "role": "Supporting"
     },
     {
       "name": "Kathleen Chalfant",
@@ -1570,7 +1661,9 @@
         "spirit": "X"
       },
       "film": "Familiar Touch",
-      "profilePath": "/wjxN78pdzKpUiO9HG1vBqJdnf4x.jpg"
+      "profilePath": "/wjxN78pdzKpUiO9HG1vBqJdnf4x.jpg",
+      "role": "Leading",
+      "tmdbId": 52003
     },
     {
       "name": "Keke Palmer",
@@ -1579,7 +1672,8 @@
       },
       "film": "One of Them Days",
       "profilePath": "/fXiKInUmPLs5F53yv2KZSuCXHJZ.jpg",
-      "tmdbId": 74688
+      "tmdbId": 74688,
+      "role": "Leading"
     },
     {
       "name": "Zoey Deutch",
@@ -1587,7 +1681,9 @@
         "spirit": "X"
       },
       "film": "Nouvelle Vague",
-      "profilePath": "/tn6ErnytTct7HNAFG2dW17QcBk5.jpg"
+      "profilePath": "/tn6ErnytTct7HNAFG2dW17QcBk5.jpg",
+      "role": "Supporting",
+      "tmdbId": 1059597
     },
     {
       "name": "Kirsten Dunst",
@@ -1596,7 +1692,8 @@
       },
       "film": "Roofman",
       "profilePath": "/yhLKGjuiMMdbGnFrR8AREkCZcVF.jpg",
-      "tmdbId": 205
+      "tmdbId": 205,
+      "role": "Supporting"
     },
     {
       "name": "Rebecca Hall",
@@ -1605,7 +1702,8 @@
       },
       "film": "Peter Hujar's Day",
       "profilePath": "/coC58ANiDbqRIyle5zEl9QDektf.jpg",
-      "tmdbId": 15556
+      "tmdbId": 15556,
+      "role": "Supporting"
     },
     {
       "name": "Jane Levy",
@@ -1614,7 +1712,8 @@
       },
       "film": "A Little Prayer",
       "profilePath": "/7eGX3HbChmEn8G8nGzB7nvthlfI.jpg",
-      "tmdbId": 530618
+      "tmdbId": 530618,
+      "role": "Supporting"
     },
     {
       "name": "Kali Reis",
@@ -1622,7 +1721,9 @@
         "spirit": "X"
       },
       "film": "Rebuilding",
-      "profilePath": "/ruLDXHnKA4aHEQCcFGDAJ7bLTdt.jpg"
+      "profilePath": "/ruLDXHnKA4aHEQCcFGDAJ7bLTdt.jpg",
+      "role": "Supporting",
+      "tmdbId": 3119545
     },
     {
       "name": "Maxine Peake",
@@ -1630,7 +1731,19 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/uChlrL5WyeXhvGFaNvbzw1KqMgP.jpg"
+      "profilePath": "/uChlrL5WyeXhvGFaNvbzw1KqMgP.jpg",
+      "role": "Supporting",
+      "tmdbId": 76944
+    },
+    {
+      "name": "Haipeng Xu",
+      "awards": {
+        "spirit": "X"
+      },
+      "film": "Blue Sun Palace",
+      "profilePath": "/qoa5En2GrPWEGx1ZYZ4SYUfurFX.jpg",
+      "tmdbId": 3323814,
+      "role": "Supporting"
     }
   ]
 }

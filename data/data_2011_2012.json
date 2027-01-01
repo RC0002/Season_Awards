@@ -247,8 +247,8 @@
         "spirit": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/4h8kOQQbGQvDfaAMrnLrlmYhiU2.jpg",
-      "tmdbId": 1306844
+      "posterPath": "/8f9tM9JVB4ETBhxlQcXIjLckArl.jpg",
+      "tmdbId": 40807
     },
     {
       "name": "Tinker Tailor Soldier Spy",
@@ -301,8 +301,8 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/36LCqpkOTNi2PTlFQXqmspcgjmT.jpg",
-      "tmdbId": 1084239
+      "posterPath": "/9aamZ9pJpWnPjYvQz68dsX15YwZ.jpg",
+      "tmdbId": 85444
     },
     {
       "name": "Arthur Christmas",
@@ -376,8 +376,8 @@
         "wga": "X"
       },
       "screenplay_type": "Original",
-      "posterPath": "/A8g8rTSpdDKvKC1Y5zgf2NnwaD2.jpg",
-      "tmdbId": 987923
+      "posterPath": "/4tGMz5xUs9sk8X9B28G6UalHK1d.jpg",
+      "tmdbId": 57157
     },
     {
       "name": "Meek's Cutoff",
@@ -416,8 +416,8 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/e4mz8M18I1JVPI3o3sOWrobwKqp.jpg",
-      "tmdbId": 48681
+      "posterPath": "/mRjdFP0kqCPaDKeXgQtsb7how6e.jpg",
+      "tmdbId": 61891
     },
     {
       "name": "Captain America: The First Avenger",
@@ -484,7 +484,7 @@
         "cannes": "Y",
         "spirit": "X"
       },
-      "profilePath": "/ljiTTCvDaKFxbIbkLv1vUvOSLEx.jpg",
+      "profilePath": "/o1PZZaqPbYt6f6e8PJkES73QKTG.jpg",
       "tmdbId": 21183
     },
     {
@@ -499,7 +499,7 @@
     },
     {
       "name": "Cai Shangjun",
-      "film": "Rénshānrénhǎi",
+      "film": "People Mountain People Sea",
       "awards": {
         "venice": "Y"
       },
@@ -513,7 +513,7 @@
         "bifa": "Y",
         "bafta": "X"
       },
-      "profilePath": "/d9Of8NacDwAcC9hnc6YAUmHcg9L.jpg",
+      "profilePath": "/hmSR9lVV65ojYHyyOtzmNPbVjSY.jpg",
       "tmdbId": 83287
     },
     {
@@ -526,7 +526,8 @@
         "spirit": "X"
       },
       "film": "The Descendants",
-      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg"
+      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg",
+      "tmdbId": 13235
     },
     {
       "name": "Woody Allen",
@@ -600,7 +601,8 @@
         "spirit": "X"
       },
       "film": "Take Shelter",
-      "profilePath": "/qUZSdnZdYbF2JJe4LOxQiMl4x3J.jpg"
+      "profilePath": "/qUZSdnZdYbF2JJe4LOxQiMl4x3J.jpg",
+      "tmdbId": 71872
     },
     {
       "name": "Ben Wheatley",
@@ -626,7 +628,7 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/rui7HJUi2TzqMh2GQJ1bcQzr8M0.jpg",
+      "profilePath": "/yFDFSlF4J1m9P0kVwBTKIHB8LYk.jpg",
       "tmdbId": 14887
     }
   ],
@@ -643,7 +645,7 @@
         "spirit": "Y"
       },
       "film": "Beginners",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/khs2MTZYTtiu4RCwmLLnLWAREul.jpg",
       "tmdbId": 290
     },
@@ -699,7 +701,8 @@
       },
       "film": "A Dangerous Method",
       "profilePath": "/xvbnUiB2ZBR3QIt595OzNy657Vw.jpg",
-      "tmdbId": 17288
+      "tmdbId": 17288,
+      "role": "Leading"
     },
     {
       "name": "Michael Smiley",
@@ -708,7 +711,8 @@
         "bifa": "Y"
       },
       "profilePath": "/4HOhgb9W3Jsp5H5LpdMZS2nLv6z.jpg",
-      "tmdbId": 17078
+      "tmdbId": 17078,
+      "role": "Supporting"
     },
     {
       "name": "Brad Pitt",
@@ -735,7 +739,7 @@
         "sag": "X"
       },
       "film": "My Week with Marilyn",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/AbCqqFxNi5w3nDUFdQt0DGMFh5H.jpg",
       "tmdbId": 11181
     },
@@ -748,7 +752,7 @@
         "sag": "X"
       },
       "film": "Moneyball",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/5aE4GgJADHzN1QsS6zkzElZSEYq.jpg",
       "tmdbId": 21007
     },
@@ -773,7 +777,7 @@
         "nyfcc": "Y"
       },
       "film": "Drive",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/8iDSGu5l93N7benjf6b3AysBore.jpg",
       "tmdbId": 13
     },
@@ -832,7 +836,7 @@
         "critics": "X",
         "spirit": "X"
       },
-      "profilePath": "/asoKC7CLCqpZKZDL6iovNurQUdf.jpg",
+      "profilePath": "/9VNFtyuhEe1yx2uG5ZIjF4EFbLS.jpg",
       "tmdbId": 30614
     },
     {
@@ -842,7 +846,7 @@
       },
       "film": "The Ides of March",
       "role": "Leading",
-      "profilePath": "/asoKC7CLCqpZKZDL6iovNurQUdf.jpg",
+      "profilePath": "/9VNFtyuhEe1yx2uG5ZIjF4EFbLS.jpg",
       "tmdbId": 30614
     },
     {
@@ -852,7 +856,7 @@
       },
       "film": "Crazy, Stupid, Love",
       "role": "Leading",
-      "profilePath": "/asoKC7CLCqpZKZDL6iovNurQUdf.jpg",
+      "profilePath": "/9VNFtyuhEe1yx2uG5ZIjF4EFbLS.jpg",
       "tmdbId": 30614
     },
     {
@@ -874,7 +878,8 @@
       },
       "film": "Take Shelter",
       "profilePath": "/6mMczfjM8CiS1WuBOgo5Xom1TcR.jpg",
-      "tmdbId": 335
+      "tmdbId": 335,
+      "role": "Leading"
     },
     {
       "name": "Joseph Gordon-Levitt",
@@ -883,7 +888,7 @@
       },
       "film": "50/50",
       "role": "Leading",
-      "profilePath": "/z2FA8js799xqtfiFjBTicFYdfk.jpg",
+      "profilePath": "/dhv9f3AaozOjpvjAwVzOWlmmT2V.jpg",
       "tmdbId": 24045
     },
     {
@@ -902,7 +907,7 @@
         "gg": "X"
       },
       "film": "A Dangerous Method",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/vH5gVSpHAMhDaFWfh0Q7BG61O1y.jpg",
       "tmdbId": 110
     },
@@ -963,7 +968,8 @@
       },
       "film": "Rampart",
       "profilePath": "/igxYDQBbTEdAqaJxaW6ffqswmUU.jpg",
-      "tmdbId": 57755
+      "tmdbId": 57755,
+      "role": "Leading"
     },
     {
       "name": "John Hawkes",
@@ -972,7 +978,8 @@
       },
       "film": "Martha Marcy May Marlene",
       "profilePath": "/c0mDB6TApVcJ3LLM1gicjyUeD5A.jpg",
-      "tmdbId": 16861
+      "tmdbId": 16861,
+      "role": "Supporting"
     },
     {
       "name": "John C. Reilly",
@@ -980,7 +987,9 @@
         "spirit": "X"
       },
       "film": "Cedar Rapids",
-      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg"
+      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg",
+      "role": "Supporting",
+      "tmdbId": 4764
     },
     {
       "name": "Corey Stoll",
@@ -989,7 +998,8 @@
       },
       "film": "Midnight in Paris",
       "profilePath": "/a5wxOBGmXVwcEqWvEizFk06SDSj.jpg",
-      "tmdbId": 74541
+      "tmdbId": 74541,
+      "role": "Supporting"
     },
     {
       "name": "Neil Maskell",
@@ -998,7 +1008,8 @@
         "bifa": "X"
       },
       "profilePath": "/pMjymAK3YZziXLbhv6Sx8cnfXY2.jpg",
-      "tmdbId": 30433
+      "tmdbId": 30433,
+      "role": "Leading"
     },
     {
       "name": "Peter Mullan",
@@ -1007,7 +1018,8 @@
         "bifa": "X"
       },
       "profilePath": "/dvu5PWJK6Vv4xnYyMzdMvH73Laj.jpg",
-      "tmdbId": 3064
+      "tmdbId": 3064,
+      "role": "Leading"
     },
     {
       "name": "Tom Hardy",
@@ -1016,7 +1028,8 @@
         "bifa": "X"
       },
       "profilePath": "/32pesf3nGyLOQEVrhsFHpdbbMli.jpg",
-      "tmdbId": 2524
+      "tmdbId": 2524,
+      "role": "Supporting"
     },
     {
       "name": "Benedict Cumberbatch",
@@ -1025,7 +1038,8 @@
         "bifa": "X"
       },
       "profilePath": "/wz3MRiMmoz6b5X3oSzMRC9nLxY1.jpg",
-      "tmdbId": 71580
+      "tmdbId": 71580,
+      "role": "Supporting"
     },
     {
       "name": "Eddie Marsan",
@@ -1034,7 +1048,8 @@
         "bifa": "X"
       },
       "profilePath": "/9atfOgIxhfOKvv2be8HEp6SzOct.jpg",
-      "tmdbId": 1665
+      "tmdbId": 1665,
+      "role": "Supporting"
     },
     {
       "name": "Ezra Miller",
@@ -1043,7 +1058,8 @@
         "bifa": "X"
       },
       "profilePath": "/6wmTpbYpmhthaxzM5ss3377F9IV.jpg",
-      "tmdbId": 132157
+      "tmdbId": 132157,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1057,7 +1073,7 @@
         "sag": "Y"
       },
       "film": "The Help",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/zDGydyM1fmvNWzQlTAns9IZjNxT.jpg",
       "tmdbId": 6944
     },
@@ -1128,7 +1144,7 @@
         "spirit": "Y"
       },
       "film": "The Descendants",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/gL2NvHKW9wAH3qkZuJ76ULUiArB.jpg",
       "tmdbId": 94185
     },
@@ -1140,7 +1156,8 @@
       },
       "film": "Melancholia",
       "profilePath": "/yhLKGjuiMMdbGnFrR8AREkCZcVF.jpg",
-      "tmdbId": 205
+      "tmdbId": 205,
+      "role": "Leading"
     },
     {
       "name": "Deanie Yip",
@@ -1157,8 +1174,9 @@
         "lafca": "Y"
       },
       "film": "Poetry",
-      "profilePath": "/k8p5ya2wbigMw9A1aocnhUdOIky.jpg",
-      "tmdbId": 5547175
+      "profilePath": "/q8ipBodovEXPriWoKmyO9UXgYfU.jpg",
+      "tmdbId": 225119,
+      "role": "Leading"
     },
     {
       "name": "Jessica Chastain",
@@ -1167,7 +1185,8 @@
       },
       "film": "Coriolanus",
       "profilePath": "/bXFXSlfCzoE5Py7KBP9P0Y0Ot1v.jpg",
-      "tmdbId": 83002
+      "tmdbId": 83002,
+      "role": "Supporting"
     },
     {
       "name": "Jessica Chastain",
@@ -1180,7 +1199,7 @@
         "nyfcc": "Y"
       },
       "film": "The Help",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/bXFXSlfCzoE5Py7KBP9P0Y0Ot1v.jpg",
       "tmdbId": 83002
     },
@@ -1191,7 +1210,8 @@
       },
       "film": "Take Shelter",
       "profilePath": "/bXFXSlfCzoE5Py7KBP9P0Y0Ot1v.jpg",
-      "tmdbId": 83002
+      "tmdbId": 83002,
+      "role": "Supporting"
     },
     {
       "name": "Olivia Colman",
@@ -1200,7 +1220,8 @@
         "bifa": "Y"
       },
       "profilePath": "/lawJUdbLb1YW0niaYjiVGR9IBG8.jpg",
-      "tmdbId": 39187
+      "tmdbId": 39187,
+      "role": "Leading"
     },
     {
       "name": "Vanessa Redgrave",
@@ -1209,7 +1230,8 @@
         "bifa": "Y"
       },
       "profilePath": "/ngBS6mLHn1in3kLJlTMR7w0J68r.jpg",
-      "tmdbId": 13333
+      "tmdbId": 13333,
+      "role": "Supporting"
     },
     {
       "name": "Bérénice Bejo",
@@ -1221,8 +1243,8 @@
         "sag": "X"
       },
       "film": "The Artist",
-      "role": "Leading",
-      "profilePath": "/bdMPpjb6jaKaFkbA3xj0jsxusb0.jpg",
+      "role": "Supporting",
+      "profilePath": "/geRiss2B8CWgmY0VZW0dHsWiAOt.jpg",
       "tmdbId": 82923
     },
     {
@@ -1235,8 +1257,8 @@
         "spirit": "X"
       },
       "film": "Albert Nobbs",
-      "role": "Leading",
-      "profilePath": "/kl8cHLOQbwLrBfMWtAwtP4hUXFk.jpg",
+      "role": "Supporting",
+      "profilePath": "/3hpdKWwKi0a3bokZfTPeMKY4Jrr.jpg",
       "tmdbId": 47627
     },
     {
@@ -1283,7 +1305,7 @@
       },
       "film": "Young Adult",
       "role": "Leading",
-      "profilePath": "/ie1KbeYFG5E0GVr1QP7tDNuXvga.jpg",
+      "profilePath": "/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
       "tmdbId": 6885
     },
     {
@@ -1365,7 +1387,8 @@
       },
       "film": "About Sunny",
       "profilePath": "/67oLiPwWKhy0zqdfm6NX9cXD5is.jpg",
-      "tmdbId": 54470
+      "tmdbId": 54470,
+      "role": "Leading"
     },
     {
       "name": "Rachael Harris",
@@ -1374,7 +1397,8 @@
       },
       "film": "Natural Selection",
       "profilePath": "/opgx6hYjg8OhrNjOBHJfzcfEVZa.jpg",
-      "tmdbId": 46074
+      "tmdbId": 46074,
+      "role": "Leading"
     },
     {
       "name": "Adepero Oduye",
@@ -1383,7 +1407,8 @@
       },
       "film": "Pariah",
       "profilePath": "/w9axk9dSTVpZPnoDH08iClklmF4.jpg",
-      "tmdbId": 467633
+      "tmdbId": 467633,
+      "role": "Leading"
     },
     {
       "name": "Anjelica Huston",
@@ -1392,7 +1417,8 @@
       },
       "film": "50/50",
       "profilePath": "/6hnYeHa7Rc1w1MmQ3JsLSIb7yCX.jpg",
-      "tmdbId": 5657
+      "tmdbId": 5657,
+      "role": "Supporting"
     },
     {
       "name": "Harmony Santana",
@@ -1401,7 +1427,8 @@
       },
       "film": "Gun Hill Road",
       "profilePath": "/b28gqT9UVqDTXdrZnjO5OGDbNmA.jpg",
-      "tmdbId": 1001727
+      "tmdbId": 1001727,
+      "role": "Supporting"
     },
     {
       "name": "Rebecca Hall",
@@ -1410,7 +1437,8 @@
         "bifa": "X"
       },
       "profilePath": "/u1Q7HF01llNzx0yx0A8g2W0Xj9L.jpg",
-      "tmdbId": 15556
+      "tmdbId": 15556,
+      "role": "Leading"
     },
     {
       "name": "Mia Wasikowska",
@@ -1419,7 +1447,8 @@
         "bifa": "X"
       },
       "profilePath": "/xOYlAZsLwFZ0gNHLnt1Hzuo2yqN.jpg",
-      "tmdbId": 76070
+      "tmdbId": 76070,
+      "role": "Leading"
     },
     {
       "name": "MyAnna Buring",
@@ -1427,8 +1456,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/oN3YUXsQYfcss2lJZetkRPoKx21.jpg",
-      "tmdbId": 57578
+      "profilePath": "/boC5LKewKpz8zhtUmPScHfkSAlV.jpg",
+      "tmdbId": 57578,
+      "role": "Leading"
     },
     {
       "name": "Felicity Jones",
@@ -1437,7 +1467,8 @@
         "bifa": "X"
       },
       "profilePath": "/fyhWRmxpTEYl5d8DnkIo6i8RdWJ.jpg",
-      "tmdbId": 72855
+      "tmdbId": 72855,
+      "role": "Supporting"
     },
     {
       "name": "Sally Hawkins",
@@ -1446,7 +1477,8 @@
         "bifa": "X"
       },
       "profilePath": "/1dtDq82dM2YQ17lBL4ZKPJo5LKw.jpg",
-      "tmdbId": 39658
+      "tmdbId": 39658,
+      "role": "Supporting"
     },
     {
       "name": "Kathy Burke",
@@ -1455,7 +1487,8 @@
         "bifa": "X"
       },
       "profilePath": "/q3z7nP1ryyGuwixShrBmghcmm0F.jpg",
-      "tmdbId": 37759
+      "tmdbId": 37759,
+      "role": "Supporting"
     }
   ]
 }

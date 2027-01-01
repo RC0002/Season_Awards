@@ -51,7 +51,7 @@
         "wga": "Y",
         "adg": "X"
       },
-      "posterPath": "/6WzElgkLjIWuWn3Nwu66s5J26tx.jpg",
+      "posterPath": "/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
       "tmdbId": 329865
     },
     {
@@ -251,8 +251,8 @@
         "critics": "X",
         "wga": "X"
       },
-      "posterPath": "/1UMJtvGBp4egZxWgQGpywI5bEYZ.jpg",
-      "tmdbId": 822372
+      "posterPath": "/teNPeDIRGWxtvMaJsNa7lw5IgiL.jpg",
+      "tmdbId": 339419
     },
     {
       "name": "Nocturnal Animals",
@@ -270,8 +270,8 @@
         "adg": "X",
         "spirit": "X"
       },
-      "posterPath": "/d2w5CCy7uOVHkbSqQoulxWLYFzQ.jpg",
-      "tmdbId": 107178
+      "posterPath": "/nF9N33PfhizMEzbfxHoxXBo2vx9.jpg",
+      "tmdbId": 376866
     },
     {
       "name": "20th Century Women",
@@ -337,8 +337,8 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/8Kpmnbbb8Rp1wG99thlcZ9JAUqo.jpg",
-      "tmdbId": 1108427
+      "posterPath": "/m5MDZOIFEFlxGiLuAzWzFSsWcye.jpg",
+      "tmdbId": 277834
     },
     {
       "name": "Certain Women",
@@ -405,12 +405,12 @@
       "tmdbId": 337104
     },
     {
-      "name": "Couple",
+      "name": "Couple in a Hole",
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/rb8SDimaAvUyoZavs6wfrO5kg4m.jpg",
-      "tmdbId": 583335
+      "tmdbId": 358926,
+      "posterPath": "/qlStYyrJPnto9Lozmuckie5DOGW.jpg"
     },
     {
       "name": "Notes on Blindness",
@@ -425,8 +425,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/huAxFmwzuveDySIfrTD0nqncGWF.jpg",
-      "tmdbId": 1404549
+      "posterPath": "/bsHpzc7mVbJfZBaD0EISJkm3f3H.jpg",
+      "tmdbId": 375012
     }
   ],
   "best-director": [
@@ -467,7 +467,8 @@
         "bifa": "Y"
       },
       "film": "American Honey",
-      "profilePath": "/ol6skeUdmRIB2eZDq3YJpJjY4P3.jpg"
+      "profilePath": "/ol6skeUdmRIB2eZDq3YJpJjY4P3.jpg",
+      "tmdbId": 71082
     },
     {
       "name": "Amat Escalante",
@@ -506,7 +507,8 @@
         "dga": "X"
       },
       "film": "Manchester by the Sea",
-      "profilePath": "/4eIorZhYSIAnGUCOjRv45nB08FG.jpg"
+      "profilePath": "/4eIorZhYSIAnGUCOjRv45nB08FG.jpg",
+      "tmdbId": 30711
     },
     {
       "name": "Denis Villeneuve",
@@ -593,7 +595,8 @@
         "spirit": "X"
       },
       "film": "Loving",
-      "profilePath": "/qUZSdnZdYbF2JJe4LOxQiMl4x3J.jpg"
+      "profilePath": "/qUZSdnZdYbF2JJe4LOxQiMl4x3J.jpg",
+      "tmdbId": 71872
     },
     {
       "name": "Kelly Reichardt",
@@ -635,7 +638,8 @@
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/Utw2YAYrLxZNvdlC83YbIdCrWt.jpg"
+      "profilePath": "/Utw2YAYrLxZNvdlC83YbIdCrWt.jpg",
+      "tmdbId": 58728
     }
   ],
   "best-actor": [
@@ -670,7 +674,7 @@
         "nyfcc": "Y"
       },
       "film": "Moonlight",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/9ZmSejm5lnUVY5IJ1iNx2QEjnHb.jpg",
       "tmdbId": 932967
     },
@@ -685,7 +689,7 @@
       },
       "film": "La La Land",
       "role": "Leading",
-      "profilePath": "/asoKC7CLCqpZKZDL6iovNurQUdf.jpg",
+      "profilePath": "/9VNFtyuhEe1yx2uG5ZIjF4EFbLS.jpg",
       "tmdbId": 30614
     },
     {
@@ -698,7 +702,7 @@
         "critics": "X"
       },
       "film": "Lion",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/1g07SUVwZHvKgM1Z7H4RYIEOXcm.jpg",
       "tmdbId": 76788
     },
@@ -722,7 +726,7 @@
         "bafta": "X"
       },
       "film": "Nocturnal Animals",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/pFtHhih2XEaFaD3qOFyQW6q83br.jpg",
       "tmdbId": 27428
     },
@@ -734,7 +738,8 @@
       },
       "film": "Paterson",
       "profilePath": "/me7eifBie8S7gFwhZfkF3jROL99.jpg",
-      "tmdbId": 1023139
+      "tmdbId": 1023139,
+      "role": "Leading"
     },
     {
       "name": "Oscar Martínez",
@@ -742,7 +747,8 @@
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/t8d1BEV3OEasLnIULbL1oYVIvxa.jpg"
+      "profilePath": "/t8d1BEV3OEasLnIULbL1oYVIvxa.jpg",
+      "tmdbId": 1457004
     },
     {
       "name": "Shahab Hosseini",
@@ -750,7 +756,7 @@
         "cannes": "Y"
       },
       "film": "The Salesman",
-      "profilePath": "/ksZOIn0nTIQDiEeaDwT4lb7zZTF.jpg",
+      "profilePath": "/6N567bATJxvhqNOIvdlkkyfpRw7.jpg",
       "tmdbId": 229933
     },
     {
@@ -771,7 +777,8 @@
         "bifa": "Y"
       },
       "profilePath": "/cd13oIyBJ7Rx0LbEOnXhFXrbOdD.jpg",
-      "tmdbId": 1554383
+      "tmdbId": 1554383,
+      "role": "Leading"
     },
     {
       "name": "Brett Goldstein",
@@ -780,7 +787,8 @@
         "bifa": "Y"
       },
       "profilePath": "/xYdFNE7EkncE8uiPJzT3RrkqcAQ.jpg",
-      "tmdbId": 21422
+      "tmdbId": 21422,
+      "role": "Supporting"
     },
     {
       "name": "Jeff Bridges",
@@ -793,8 +801,8 @@
         "gotham": "X"
       },
       "film": "Hell or High Water",
-      "role": "Leading",
-      "profilePath": "/6ItMc51AeORUz6iIQxGnX3HEZaB.jpg",
+      "role": "Supporting",
+      "profilePath": "/xms1RAY6q7Lzp7wNeRCB0kzhucn.jpg",
       "tmdbId": 1229
     },
     {
@@ -858,7 +866,7 @@
         "bafta": "X"
       },
       "film": "Florence Foster Jenkins",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/dvV843fOuzsEPXHtFvdzsHpy1rC.jpg",
       "tmdbId": 3291
     },
@@ -881,7 +889,8 @@
       },
       "film": "Morris from America",
       "profilePath": "/mTyTrOWUSOBJMOlDpnd4OYx7FlJ.jpg",
-      "tmdbId": 64342
+      "tmdbId": 64342,
+      "role": "Supporting"
     },
     {
       "name": "Shia LaBeouf",
@@ -891,7 +900,8 @@
       },
       "film": "American Honey",
       "profilePath": "/frYAEeYMi9jdt9MIjGA8vCr5yUC.jpg",
-      "tmdbId": 10959
+      "tmdbId": 10959,
+      "role": "Supporting"
     },
     {
       "name": "Colin Farrell",
@@ -929,7 +939,7 @@
         "gg": "X"
       },
       "film": "Florence Foster Jenkins",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/zGrQSfQEw0vO6otWdSXiBHfwv7S.jpg",
       "tmdbId": 53863
     },
@@ -960,7 +970,8 @@
       },
       "film": "Silence",
       "profilePath": "/dQ5X5nSobSgRFKK7lo8j41jtw5c.jpg",
-      "tmdbId": 143037
+      "tmdbId": 143037,
+      "role": "Supporting"
     },
     {
       "name": "David Harewood",
@@ -969,7 +980,8 @@
       },
       "film": "Free in Deed",
       "profilePath": "/kjWRYwRGQco0C4p2iIh2RV86fi7.jpg",
-      "tmdbId": 16752
+      "tmdbId": 16752,
+      "role": "Leading"
     },
     {
       "name": "Jesse Plemons",
@@ -977,8 +989,9 @@
         "spirit": "X"
       },
       "film": "Other People",
-      "profilePath": "/og4I51GsuwohdPgoELOHVMMqMre.jpg",
-      "tmdbId": 88124
+      "profilePath": "/tieweg1VUZujs1du24GT9CMyAMw.jpg",
+      "tmdbId": 88124,
+      "role": "Leading"
     },
     {
       "name": "Tim Roth",
@@ -987,7 +1000,8 @@
       },
       "film": "Chronic",
       "profilePath": "/qSizF2i9gz6c6DbAC5RoIq8sVqX.jpg",
-      "tmdbId": 3129
+      "tmdbId": 3129,
+      "role": "Leading"
     },
     {
       "name": "Ralph Fiennes",
@@ -996,16 +1010,17 @@
       },
       "film": "A Bigger Splash",
       "profilePath": "/u29BOqiV5GCQ8k8WUJM50i9xlBf.jpg",
-      "tmdbId": 5469
+      "tmdbId": 5469,
+      "role": "Supporting"
     },
     {
-      "name": "Steve Brandon",
+      "name": "Steven Brandon",
       "film": "My Feral Heart",
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/cpO0muunoigq1WHegeOEI1AIQAo.jpg",
-      "tmdbId": 571562
+      "tmdbId": 1590838,
+      "role": "Leading"
     },
     {
       "name": "Michael Fassbender",
@@ -1014,7 +1029,8 @@
         "bifa": "X"
       },
       "profilePath": "/xvbnUiB2ZBR3QIt595OzNy657Vw.jpg",
-      "tmdbId": 17288
+      "tmdbId": 17288,
+      "role": "Leading"
     },
     {
       "name": "Max Records",
@@ -1023,7 +1039,8 @@
         "bifa": "X"
       },
       "profilePath": "/6t9HaDB1FQXOKGigGsKh3EYmviv.jpg",
-      "tmdbId": 80576
+      "tmdbId": 80576,
+      "role": "Leading"
     },
     {
       "name": "Jamie Dornan",
@@ -1032,7 +1049,8 @@
         "bifa": "X"
       },
       "profilePath": "/dPCjxgq4YsqkcZ3fsE84Ifq0Wxv.jpg",
-      "tmdbId": 1254583
+      "tmdbId": 1254583,
+      "role": "Supporting"
     },
     {
       "name": "Sean Harris",
@@ -1041,7 +1059,8 @@
         "bifa": "X"
       },
       "profilePath": "/jouyaTu0UuZMNBrADRRkCQX1VX1.jpg",
-      "tmdbId": 16702
+      "tmdbId": 16702,
+      "role": "Supporting"
     },
     {
       "name": "Arinze Kene",
@@ -1050,7 +1069,8 @@
         "bifa": "X"
       },
       "profilePath": "/bD8kUAc3ZEkz08dWszWnqcAQify.jpg",
-      "tmdbId": 1346536
+      "tmdbId": 1346536,
+      "role": "Supporting"
     },
     {
       "name": "Christopher Lloyd",
@@ -1059,7 +1079,8 @@
         "bifa": "X"
       },
       "profilePath": "/nxVjpyb3UrfbPZnEyDNlQVlFAs5.jpg",
-      "tmdbId": 1062
+      "tmdbId": 1062,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1088,7 +1109,7 @@
         "critics": "Y"
       },
       "film": "Fences",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/xDssw6vpYNRjsybvMPRE30e0dPN.jpg",
       "tmdbId": 19492
     },
@@ -1146,7 +1167,8 @@
       },
       "film": "Certain Women",
       "profilePath": "/zYAN84WqZv2sbVE2JDkcWoXGoF7.jpg",
-      "tmdbId": 1183917
+      "tmdbId": 1183917,
+      "role": "Supporting"
     },
     {
       "name": "Sasha Lane",
@@ -1156,7 +1178,8 @@
       },
       "film": "American Honey",
       "profilePath": "/s77bn2SJAagmRWEVFR5zwyUKH1N.jpg",
-      "tmdbId": 1535218
+      "tmdbId": 1535218,
+      "role": "Leading"
     },
     {
       "name": "Jaclyn Jose",
@@ -1173,7 +1196,9 @@
         "spirit": "Y"
       },
       "film": "Other People",
-      "profilePath": "/5ZTbNpJtDRU4ZCH24nJvFRxaqAD.jpg"
+      "profilePath": "/5ZTbNpJtDRU4ZCH24nJvFRxaqAD.jpg",
+      "role": "Supporting",
+      "tmdbId": 28640
     },
     {
       "name": "Avin Manshadi",
@@ -1181,7 +1206,9 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/vkx1a6EnKCqNswrQORRQFni8244.jpg"
+      "profilePath": "/vkx1a6EnKCqNswrQORRQFni8244.jpg",
+      "role": "Supporting",
+      "tmdbId": 1555786
     },
     {
       "name": "Michelle Williams",
@@ -1194,7 +1221,7 @@
         "lafca": "X"
       },
       "film": "Manchester by the Sea",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/jn3BVMVbIptz2gc6Fhxo1qwJVvW.jpg",
       "tmdbId": 1812
     },
@@ -1232,7 +1259,7 @@
         "critics": "X"
       },
       "film": "Moonlight",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/41TVAcYqKKF7PGf3x7QfaLvkLSW.jpg",
       "tmdbId": 2038
     },
@@ -1243,7 +1270,8 @@
         "bifa": "X"
       },
       "profilePath": "/41TVAcYqKKF7PGf3x7QfaLvkLSW.jpg",
-      "tmdbId": 2038
+      "tmdbId": 2038,
+      "role": "Supporting"
     },
     {
       "name": "Nicole Kidman",
@@ -1255,7 +1283,7 @@
         "critics": "X"
       },
       "film": "Lion",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/lfW2cDigTcvuoe4k6UfCdGVE1R6.jpg",
       "tmdbId": 2227
     },
@@ -1293,7 +1321,7 @@
         "sag": "X"
       },
       "film": "Hidden Figures",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/zDGydyM1fmvNWzQlTAns9IZjNxT.jpg",
       "tmdbId": 6944
     },
@@ -1336,7 +1364,7 @@
       },
       "film": "Rules Don't Apply",
       "role": "Leading",
-      "profilePath": "/xomVgnPik1jvXpQptlH8JcRf9CW.jpg",
+      "profilePath": "/5bhcp0CyTdHgfW8x45ZKewDnjMc.jpg",
       "tmdbId": 112561
     },
     {
@@ -1346,7 +1374,7 @@
       },
       "film": "The Edge of Seventeen",
       "role": "Leading",
-      "profilePath": "/jiClUr3gaySWAyfXAHiCgmmtvij.jpg",
+      "profilePath": "/qDInsG0cxWNxS1X4t59TBZ5S6x5.jpg",
       "tmdbId": 130640
     },
     {
@@ -1376,7 +1404,8 @@
       },
       "film": "Christine",
       "profilePath": "/u1Q7HF01llNzx0yx0A8g2W0Xj9L.jpg",
-      "tmdbId": 15556
+      "tmdbId": 15556,
+      "role": "Leading"
     },
     {
       "name": "Kate Beckinsale",
@@ -1385,7 +1414,8 @@
       },
       "film": "Love & Friendship",
       "profilePath": "/nUZuC2chd5PVw2tLxePZ6uaLbhx.jpg",
-      "tmdbId": 3967
+      "tmdbId": 3967,
+      "role": "Leading"
     },
     {
       "name": "Edwina Findley",
@@ -1393,8 +1423,9 @@
         "spirit": "X"
       },
       "film": "Free in Deed",
-      "profilePath": "/lWVNFL54v6H0rC8d6lUL6FAt4z8.jpg",
-      "tmdbId": 1478382
+      "profilePath": "/rgOv7PJ8r31DiE0bUtgGYA4qJZF.jpg",
+      "tmdbId": 1478382,
+      "role": "Supporting"
     },
     {
       "name": "Paulina García",
@@ -1402,7 +1433,9 @@
         "spirit": "X"
       },
       "film": "Little Men",
-      "profilePath": "/tNlCDdvzkGyvdv2SbWzkQdpV5xA.jpg"
+      "profilePath": "/tNlCDdvzkGyvdv2SbWzkQdpV5xA.jpg",
+      "role": "Supporting",
+      "tmdbId": 1532436
     },
     {
       "name": "Riley Keough",
@@ -1411,16 +1444,18 @@
       },
       "film": "American Honey",
       "profilePath": "/wsodGduU4frFdMy1roqeDmj4kZ.jpg",
-      "tmdbId": 98522
+      "tmdbId": 98522,
+      "role": "Supporting"
     },
     {
       "name": "Kate Dickie",
-      "film": "Couple",
+      "film": "Couple in a Hole",
       "awards": {
         "bifa": "X"
       },
       "profilePath": "/mlFYUmZycpRa7TGgDTfP0xanE1Q.jpg",
-      "tmdbId": 71083
+      "tmdbId": 71083,
+      "role": "Leading"
     },
     {
       "name": "Narges Rashidi",
@@ -1429,7 +1464,8 @@
         "bifa": "X"
       },
       "profilePath": "/fCh3rJkIKvvTfLQa8y1UClyNC3R.jpg",
-      "tmdbId": 1072105
+      "tmdbId": 1072105,
+      "role": "Leading"
     },
     {
       "name": "Jodie Whittaker",
@@ -1438,7 +1474,8 @@
         "bifa": "X"
       },
       "profilePath": "/zS6EO1GsfOiuyaa66YqmUPWDX78.jpg",
-      "tmdbId": 66431
+      "tmdbId": 66431,
+      "role": "Leading"
     },
     {
       "name": "Gemma Arterton",
@@ -1447,7 +1484,8 @@
         "bifa": "X"
       },
       "profilePath": "/mg0CNOrCgI6MYCDcLNxTxQ9iwUI.jpg",
-      "tmdbId": 59620
+      "tmdbId": 59620,
+      "role": "Supporting"
     },
     {
       "name": "Terry Pheto",
@@ -1455,7 +1493,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/jremlGuL8gYcoPnFW5RitT2FK0C.jpg"
+      "profilePath": "/jremlGuL8gYcoPnFW5RitT2FK0C.jpg",
+      "role": "Supporting",
+      "tmdbId": 13093
     },
     {
       "name": "Shana Swash",
@@ -1464,7 +1504,8 @@
         "bifa": "X"
       },
       "profilePath": "/iVYkuX2IuLDwy0JUFdnGesTa0PK.jpg",
-      "tmdbId": 1227683
+      "tmdbId": 1227683,
+      "role": "Supporting"
     }
   ]
 }

@@ -182,8 +182,8 @@
       "awards": {
         "nbr": "Y"
       },
-      "posterPath": "/s2iq55GYHqJeFPKqLb44JrkYRNI.jpg",
-      "tmdbId": 754058
+      "posterPath": "/9Aj4DdvSZp7XRpIVbBXN3EccDwX.jpg",
+      "tmdbId": 19448
     },
     {
       "name": "Rabbit-Proof Fence",
@@ -271,8 +271,8 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/ckQzKpQJO4ZQDCN5evdpKcfm7Ys.jpg",
-      "tmdbId": 552524
+      "posterPath": "/cFuLvQJPoZpuruAtN3rVnMmLIH8.jpg",
+      "tmdbId": 11544
     },
     {
       "name": "Monsters, Inc.",
@@ -327,8 +327,8 @@
       "awards": {
         "spirit": "X"
       },
-      "posterPath": "/eCy2Kz2EKEP4axNzcBpgXKtEXCU.jpg",
-      "tmdbId": 541339
+      "posterPath": "/jpRumFobwgPzxj5YH33Wswnxdam.jpg",
+      "tmdbId": 9962
     },
     {
       "name": "Lovely & Amazing",
@@ -351,35 +351,40 @@
       "awards": {
         "spirit": "X"
       },
-      "posterPath": "/vn91Vcugfmi0CBzSm32eMBiaS02.jpg"
+      "posterPath": "/vn91Vcugfmi0CBzSm32eMBiaS02.jpg",
+      "tmdbId": 20861
     },
     {
       "name": "Minority Report",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/ccqpHq5tk5W4ymbSbuoy4uYOxFI.jpg"
+      "posterPath": "/ccqpHq5tk5W4ymbSbuoy4uYOxFI.jpg",
+      "tmdbId": 180
     },
     {
       "name": "The Bourne Identity",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/aP8swke3gmowbkfZ6lmNidu0y9p.jpg"
+      "posterPath": "/aP8swke3gmowbkfZ6lmNidu0y9p.jpg",
+      "tmdbId": 2501
     },
     {
       "name": "One Hour Photo",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/fuSIN3Nq6dmaA8LZSkASpQueFO1.jpg"
+      "posterPath": "/fuSIN3Nq6dmaA8LZSkASpQueFO1.jpg",
+      "tmdbId": 9357
     },
     {
       "name": "Panic Room",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/hANYbvfwxmkC9E4yY6YyJxYxlSJ.jpg"
+      "posterPath": "/hANYbvfwxmkC9E4yY6YyJxYxlSJ.jpg",
+      "tmdbId": 4547
     }
   ],
   "best-director": [
@@ -533,7 +538,8 @@
         "gg": "X"
       },
       "film": "About Schmidt",
-      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg"
+      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg",
+      "tmdbId": 13235
     },
     {
       "name": "Ken Loach",
@@ -550,7 +556,7 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/d9Of8NacDwAcC9hnc6YAUmHcg9L.jpg",
+      "profilePath": "/hmSR9lVV65ojYHyyOtzmNPbVjSY.jpg",
       "tmdbId": 83287
     },
     {
@@ -653,7 +659,7 @@
         "critics": "Y"
       },
       "film": "Adaptation.",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/j0sQDzaDlnNAdaYhy6HRRAFi22.jpg",
       "tmdbId": 2955
     },
@@ -667,7 +673,7 @@
         "gg": "X",
         "sag": "X"
       },
-      "profilePath": "/qBc7ahQrpVpcllaZ5hkivsOEb3C.jpg",
+      "profilePath": "/1dBItgLFBNGEXnI48VvnnN2vFaX.jpg",
       "tmdbId": 3490
     },
     {
@@ -702,7 +708,8 @@
       },
       "film": "Roger Dodger",
       "profilePath": "/lJCxZpQru76zBeuZGxc0Gm5Pm9y.jpg",
-      "tmdbId": 55152
+      "tmdbId": 55152,
+      "role": "Leading"
     },
     {
       "name": "Stefano Accorsi",
@@ -719,7 +726,7 @@
         "cannes": "Y"
       },
       "film": "The Son",
-      "profilePath": "/6FQNMThslrNxHimAN2BBCtTYeUM.jpg",
+      "profilePath": "/dxylGdqFfe6WiXaZGZnFTfvyyZm.jpg",
       "tmdbId": 45152
     },
     {
@@ -729,7 +736,8 @@
         "bifa": "Y"
       },
       "profilePath": "/lQiGZcwUXbCqpF055Ia5jxdZ2Ma.jpg",
-      "tmdbId": 34715
+      "tmdbId": 34715,
+      "role": "Leading"
     },
     {
       "name": "Derek Luke",
@@ -738,7 +746,8 @@
       },
       "film": "Antwone Fisher",
       "profilePath": "/sJR0LET3ppMwyqIMdV0B0LL9ObB.jpg",
-      "tmdbId": 15543
+      "tmdbId": 15543,
+      "role": "Leading"
     },
     {
       "name": "Ed Harris",
@@ -763,7 +772,7 @@
         "gg": "X",
         "critics": "X"
       },
-      "profilePath": "/bP2fByqNR7BorsUNuD6nSm0u2vJ.jpg",
+      "profilePath": "/5K9gQEzuQ0DeNO6KKEb5xK8iOVD.jpg",
       "tmdbId": 3636
     },
     {
@@ -811,7 +820,8 @@
         "oscar": "X",
         "gg": "X"
       },
-      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg"
+      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg",
+      "tmdbId": 4764
     },
     {
       "name": "John C. Reilly",
@@ -819,7 +829,9 @@
         "spirit": "X"
       },
       "film": "The Good Girl",
-      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg"
+      "profilePath": "/t5JQHmEKrMuusfgLaOEAwjOookT.jpg",
+      "role": "Supporting",
+      "tmdbId": 4764
     },
     {
       "name": "Leonardo DiCaprio",
@@ -838,7 +850,7 @@
       },
       "film": "Igby Goes Down",
       "role": "Leading",
-      "profilePath": "/b5EC4nziLhBRX4GOcYx2BdS3FTt.jpg",
+      "profilePath": "/4TiNEWVb5R0E62H9ljkY9RU4PoK.jpg",
       "tmdbId": 18793
     },
     {
@@ -878,7 +890,8 @@
         "bifa": "X"
       },
       "profilePath": "/ixFI2YCGNGJfwlpI8iyhvVZRg8C.jpg",
-      "tmdbId": 2440
+      "tmdbId": 2440,
+      "role": "Leading"
     },
     {
       "name": "Richard Harris",
@@ -887,7 +900,8 @@
         "bifa": "X"
       },
       "profilePath": "/lCvcVMuxrg1f5A8OMqY9AqkkcZR.jpg",
-      "tmdbId": 194
+      "tmdbId": 194,
+      "role": "Leading"
     },
     {
       "name": "Timothy Spall",
@@ -896,7 +910,8 @@
         "bifa": "X"
       },
       "profilePath": "/pcR6t8kpAgGwIUo4UjlP5gyKkNA.jpg",
-      "tmdbId": 9191
+      "tmdbId": 9191,
+      "role": "Leading"
     },
     {
       "name": "Graham Greene",
@@ -904,8 +919,9 @@
         "spirit": "X"
       },
       "film": "Skins",
-      "profilePath": "/ubX9pwrzQqnR41gAGyY1GoSZr1G.jpg",
-      "tmdbId": 6804
+      "profilePath": "/c0Hbq95FMlfGElLqxUN8Dk7ra3e.jpg",
+      "tmdbId": 6804,
+      "role": "Leading"
     },
     {
       "name": "Danny Huston",
@@ -914,7 +930,8 @@
       },
       "film": "Ivans Xtc",
       "profilePath": "/mNz9t7MNANopavbLgcsZMMQBJ0u.jpg",
-      "tmdbId": 6413
+      "tmdbId": 6413,
+      "role": "Leading"
     },
     {
       "name": "Jeremy Renner",
@@ -923,7 +940,8 @@
       },
       "film": "Dahmer",
       "profilePath": "/yB84D1neTYXfWBaV0QOE9RF2VCu.jpg",
-      "tmdbId": 17604
+      "tmdbId": 17604,
+      "role": "Leading"
     },
     {
       "name": "Alan Arkin",
@@ -932,7 +950,8 @@
       },
       "film": "Thirteen Conversations About One Thing",
       "profilePath": "/lTMMpkqL0G3WeFNfbtdP5COZEiX.jpg",
-      "tmdbId": 1903
+      "tmdbId": 1903,
+      "role": "Supporting"
     },
     {
       "name": "Ray Liotta",
@@ -941,7 +960,8 @@
       },
       "film": "Narc",
       "profilePath": "/rhaCUi04uEXDFvuPM5Drj1AprE6.jpg",
-      "tmdbId": 11477
+      "tmdbId": 11477,
+      "role": "Supporting"
     },
     {
       "name": "Peter Weller",
@@ -950,7 +970,8 @@
       },
       "film": "Ivans Xtc",
       "profilePath": "/mVRJX38zabRadVPJe0XOTObVzhp.jpg",
-      "tmdbId": 27811
+      "tmdbId": 27811,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1021,7 +1042,7 @@
         "gg": "Y",
         "sag": "Y"
       },
-      "profilePath": "/u4wQXVYhN9OOimHn5hbWKefdjjG.jpg",
+      "profilePath": "/iNnPqkEF0hPWhmWpjyuLuUdbKN8.jpg",
       "tmdbId": 9137
     },
     {
@@ -1033,7 +1054,7 @@
         "critics": "X"
       },
       "film": "Adaptation.",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/emAAzyK1rJ6aiMi0wsWYp51EC3h.jpg",
       "tmdbId": 5064
     },
@@ -1064,7 +1085,8 @@
       },
       "film": "Sunshine State",
       "profilePath": "/jS2Hnr5OmntpX0J7EpH70zAG0mz.jpg",
-      "tmdbId": 36190
+      "tmdbId": 36190,
+      "role": "Supporting"
     },
     {
       "name": "Samantha Morton",
@@ -1073,7 +1095,8 @@
         "bifa": "Y"
       },
       "profilePath": "/v84b7MENeD9rwX6xTD7fSdhSOC9.jpg",
-      "tmdbId": 2206
+      "tmdbId": 2206,
+      "role": "Leading"
     },
     {
       "name": "Emily Mortimer",
@@ -1081,8 +1104,9 @@
         "spirit": "Y"
       },
       "film": "Lovely & Amazing",
-      "profilePath": "/oZ4CZW2eW8lL2alD1mwZrFkfACI.jpg",
-      "tmdbId": 1246
+      "profilePath": "/eEo8N3GW9L3woUH50Mn7mEAG0Z7.jpg",
+      "tmdbId": 1246,
+      "role": "Supporting"
     },
     {
       "name": "Salma Hayek",
@@ -1196,7 +1220,7 @@
         "gg": "X"
       },
       "film": "Gangs of New York",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/d4f4cQ9EiYuvNMjT1IB2h06KoRx.jpg",
       "tmdbId": 6941
     },
@@ -1206,7 +1230,7 @@
         "gg": "X"
       },
       "film": "Igby Goes Down",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/jR6l2EfvvGA8qCzZ7MB5FT9ZLkq.jpg",
       "tmdbId": 4038
     },
@@ -1217,7 +1241,7 @@
       },
       "film": "White Oleander",
       "role": "Supporting",
-      "profilePath": "/oGUmQBU87QXAsnaGleYaAjAXSlj.jpg",
+      "profilePath": "/8qwNMFzmM3BxGKIj1iIqiHHBpx3.jpg",
       "tmdbId": 1160
     },
     {
@@ -1227,7 +1251,8 @@
       },
       "film": "The Piano Teacher",
       "profilePath": "/wGG9v1Uci3sfrbjt0bRXkLrTqjY.jpg",
-      "tmdbId": 17882
+      "tmdbId": 17882,
+      "role": "Leading"
     },
     {
       "name": "Elaine Cassidy",
@@ -1236,7 +1261,8 @@
         "bifa": "X"
       },
       "profilePath": "/4pJCUt9JhraPZ2HJoPxbyrbKy5N.jpg",
-      "tmdbId": 20054
+      "tmdbId": 20054,
+      "role": "Leading"
     },
     {
       "name": "Harriet Walter",
@@ -1245,7 +1271,8 @@
         "bifa": "X"
       },
       "profilePath": "/vH8JrqdHaoFeGos44XeKTNuQMKE.jpg",
-      "tmdbId": 17477
+      "tmdbId": 17477,
+      "role": "Leading"
     },
     {
       "name": "Shirley Henderson",
@@ -1254,7 +1281,8 @@
         "bifa": "X"
       },
       "profilePath": "/dxVvLjGNKVMl5lDXXInJ7xWpCvl.jpg",
-      "tmdbId": 1834
+      "tmdbId": 1834,
+      "role": "Leading"
     },
     {
       "name": "Jennifer Aniston",
@@ -1263,7 +1291,8 @@
       },
       "film": "The Good Girl",
       "profilePath": "/vq7KKJE4gsb8WQEUkvMB2zUcsOO.jpg",
-      "tmdbId": 4491
+      "tmdbId": 4491,
+      "role": "Leading"
     },
     {
       "name": "Catherine Keener",
@@ -1272,7 +1301,8 @@
       },
       "film": "Lovely & Amazing",
       "profilePath": "/n4CTwGszs6cwS1wJRlDQ5Mlh7Ex.jpg",
-      "tmdbId": 2229
+      "tmdbId": 2229,
+      "role": "Leading"
     },
     {
       "name": "Parker Posey",
@@ -1281,7 +1311,8 @@
       },
       "film": "Personal Velocity: Three Portraits",
       "profilePath": "/eWZbjpBmdW4nb2Fo3ekqABGqpzm.jpg",
-      "tmdbId": 7489
+      "tmdbId": 7489,
+      "role": "Leading"
     },
     {
       "name": "Viola Davis",
@@ -1290,7 +1321,8 @@
       },
       "film": "Antwone Fisher",
       "profilePath": "/xDssw6vpYNRjsybvMPRE30e0dPN.jpg",
-      "tmdbId": 19492
+      "tmdbId": 19492,
+      "role": "Supporting"
     },
     {
       "name": "Jacqueline Kim",
@@ -1299,7 +1331,8 @@
       },
       "film": "Charlotte Sometimes",
       "profilePath": "/nTIV1EoiDgMUcdwyKYj7jUPu7V4.jpg",
-      "tmdbId": 56485
+      "tmdbId": 56485,
+      "role": "Supporting"
     },
     {
       "name": "Juliette Lewis",
@@ -1308,7 +1341,8 @@
       },
       "film": "Hysterical Blindness",
       "profilePath": "/vvitS2sZSM9RupCf5B0sZYNS6wT.jpg",
-      "tmdbId": 3196
+      "tmdbId": 3196,
+      "role": "Supporting"
     },
     {
       "name": "Julianne Nicholson",
@@ -1317,7 +1351,8 @@
       },
       "film": "Tully",
       "profilePath": "/AqlEWaBfrqwb6St5qrL1yJ9d6VS.jpg",
-      "tmdbId": 86034
+      "tmdbId": 86034,
+      "role": "Supporting"
     },
     {
       "name": "Patricia Clarkson",

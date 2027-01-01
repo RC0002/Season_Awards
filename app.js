@@ -1341,43 +1341,33 @@ async function fetchMissingImages() {
                 : !entry.posterPath;
 
             if (needsImage && entry.name) {
-                const searchType = cat.isPerson ? 'person' : 'movie';
-                const endpoint = searchType === 'movie' ? '/search/movie' : '/search/person';
                 const seasonYear = parseInt(currentYear.split('_')[0]);
 
-                // For movies, try year, year+1, then no filter (fallback for films like Nomadland)
-                const yearsToTry = searchType === 'movie' ? [seasonYear, seasonYear + 1, null] : [null];
+                // Films: release year or the one around it, never without a year (namesakes)
+                const yearsToTry = cat.isPerson ? [] : [seasonYear, seasonYear + 1, seasonYear - 1];
 
                 for (const tryYear of yearsToTry) {
                     try {
-                        let url = `${CONFIG.TMDB_BASE_URL}${endpoint}?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.name)}`;
-                        if (tryYear) {
-                            url += `&primary_release_year=${tryYear}`;
-                        }
+                        const url = `${CONFIG.TMDB_BASE_URL}/search/movie?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.name)}&primary_release_year=${tryYear}`;
 
                         const json = await CacheManager.fetch(url);
 
-                        if (json.results?.length > 0) {
-                            const match = json.results[0];
-                            if (cat.isPerson && match.profile_path) {
-                                entry.profilePath = match.profile_path;
-                                entry.tmdbId = match.id;
-                                needsSave = true;
-                                break;
-                            } else if (!cat.isPerson && match.poster_path) {
-                                entry.posterPath = match.poster_path;
-                                entry.tmdbId = match.id;
-                                needsSave = true;
-                                break;
-                            }
+                        // Only the same title: the first result is often a namesake or a similar name
+                        const match = (json.results || []).find(m => m.poster_path
+                            && (nameKey(m.title || '') === nameKey(entry.name) || nameKey(m.original_title || '') === nameKey(entry.name)));
+                        if (match) {
+                            entry.posterPath = match.poster_path;
+                            entry.tmdbId = match.id;
+                            needsSave = true;
+                            break;
                         }
                     } catch (err) {
                         console.warn('Image fetch failed for:', entry.name);
                     }
                 }
 
-                // The first search result can be a namesake without a photo (Moon Choi): look for
-                // the same name in the credits of the nominated film
+                // A search by name returns namesakes: the person is the one in the credits of the
+                // nominated film. Nobody there, or nobody with a photo: better no photo than a wrong one
                 if (cat.isPerson && !entry.profilePath && splitPersonNames(entry.name).length === 1) {
                     const credits = await nominatedFilmCredits(entry);
                     const pool = !credits ? [] : cat.id === 'best-director'
@@ -1732,8 +1722,13 @@ async function showFilmDetails(entry) {
         }
 
         // Fetch details with credits
-        const detailsUrl = `${CONFIG.TMDB_BASE_URL}/movie/${tmdbId}?api_key=${CONFIG.TMDB_API_KEY}&append_to_response=credits,keywords,release_dates`;
-        const movie = await CacheManager.fetch(detailsUrl);
+        // AFI also honours TV series (Fleabag, Squid Game): same card, other TMDB endpoint
+        const kind = entry.tmdbType === 'tv' ? 'tv' : 'movie';
+        const detailsUrl = `${CONFIG.TMDB_BASE_URL}/${kind}/${tmdbId}?api_key=${CONFIG.TMDB_API_KEY}&append_to_response=credits,keywords${kind === 'tv' ? '' : ',release_dates'}`;
+        let movie = await CacheManager.fetch(detailsUrl);
+        if (kind === 'tv') {
+            movie = { ...movie, title: movie.name, original_title: movie.original_name, release_date: movie.first_air_date };
+        }
 
         if (requestId !== overlayRequestId) return;
         renderFilmDetails(movie, entry);
@@ -1954,7 +1949,7 @@ async function nominatedFilmCredits(entry, season = currentYear, seasonData = da
     if (!entry.film) return null;
     try {
         const row = ((seasonData && seasonData['best-film']) || []).find(f => f && nameKey(f.name) === nameKey(entry.film));
-        let id = row && row.tmdbId;
+        let id = row && row.tmdbType !== 'tv' && row.tmdbId;
         if (!id) {
             const seasonYear = parseInt(season) || 0;
             const search = await CacheManager.fetch(`${CONFIG.TMDB_BASE_URL}/search/movie?api_key=${CONFIG.TMDB_API_KEY}&query=${encodeURIComponent(entry.film)}`);
@@ -2972,8 +2967,8 @@ const ACTING_CATEGORIES = ['best-actor', 'best-actress'];
 const raceRoleOf = entry => entry.role || 'Leading';
 
 // The Oscar races of one category, as [{ role, entries, winners }]. Actor and actress are two
-// races, unless the season's role labels are unreliable (older seasons: the Oscar nominees are
-// not 5 + 5); then the category is one pool with two winners.
+// races; if the Oscar nominees are not split evenly the role labels can't be trusted, and the
+// category is one pool with two winners (no saved season is like this any more).
 function oscarRaces(entries, categoryId) {
     if (!ACTING_CATEGORIES.includes(categoryId)) return [{ role: null, entries, winners: 1 }];
     const split = ['Leading', 'Supporting'].map(role => ({
@@ -3299,7 +3294,7 @@ function renderPredictionsPage(predictions, container) {
 //    any nomination), the prediction weights
 // A precursor only counts in a season+category it actually covered (e.g. DGA only for director,
 // Gotham director only from 2025), otherwise its percentages would be diluted.
-// Roles are ignored: Leading/Supporting labels are unreliable in older seasons.
+// Leading and Supporting are counted together.
 function analyzeHistoricalPrecursors(allData, excludeSeason = null) {
     const categories = ['best-film', 'best-director', 'best-actor', 'best-actress'];
     const labelOf = key => (CONFIG.AWARDS.find(a => a.key === key) || {}).label || key.toUpperCase();

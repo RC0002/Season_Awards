@@ -166,8 +166,8 @@
         "spirit": "Y",
         "gotham": "Y"
       },
-      "posterPath": "/kCRpBO9xWtzDEJcdhTXpHy40QLS.jpg",
-      "tmdbId": 203051
+      "posterPath": "/t1oLNRFixpFOVsyz1HCqCUW3wiW.jpg",
+      "tmdbId": 554230
     },
     {
       "name": "Drive My Car",
@@ -176,7 +176,7 @@
         "lafca": "Y",
         "nyfcc": "Y"
       },
-      "posterPath": "/3cOsf5HBjPK2QCz9ebQlGHNnE7y.jpg",
+      "posterPath": "/znXps7wPyYq8UDCfeyO2vfEIeRS.jpg",
       "tmdbId": 758866
     },
     {
@@ -199,8 +199,9 @@
         "afi": "Y"
       },
       "note": "AFI Special Award",
-      "posterPath": "/yQGaui0bQ5Ai3KIFBB45nTeIqad.jpg",
-      "tmdbId": 1412113
+      "posterPath": "/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
+      "tmdbId": 93405,
+      "tmdbType": "tv"
     },
     {
       "name": "Summer of Soul",
@@ -241,8 +242,8 @@
       "awards": {
         "venice": "Y"
       },
-      "posterPath": "/nqO8OTsloHIje8XO5y12oVAsOtU.jpg",
-      "tmdbId": 707258
+      "posterPath": "/f2lTAmLYpWpd8JxtJrMXFFGV9gZ.jpg",
+      "tmdbId": 793998
     },
     {
       "name": "The Mitchells vs. the Machines",
@@ -470,8 +471,8 @@
       "awards": {
         "gotham": "X"
       },
-      "posterPath": "/mq8Zzz4bamXnUfpFpO3RWE6iwl5.jpg",
-      "tmdbId": 1142600
+      "posterPath": "/t4tYUT1oSWOP6XKZBoclPAG96KP.jpg",
+      "tmdbId": 541524
     },
     {
       "name": "Pig",
@@ -537,7 +538,7 @@
         "cannes": "Y"
       },
       "film": "Annette",
-      "profilePath": "/88XIIn3LGljoBghXnTAPe7WBkxI.jpg",
+      "profilePath": "/iCJPVqFoK0exyFDnC1FjM2jghgx.jpg",
       "tmdbId": 27977
     },
     {
@@ -714,7 +715,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/3t7kB3miBr9bvGIs1948MLDpUQM.jpg"
+      "profilePath": "/3t7kB3miBr9bvGIs1948MLDpUQM.jpg",
+      "tmdbId": 229604
     },
     {
       "name": "Philip Barantini",
@@ -722,7 +724,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/8v03JkqIDNm6TnaTuCiD929bexm.jpg"
+      "profilePath": "/8v03JkqIDNm6TnaTuCiD929bexm.jpg",
+      "tmdbId": 191750
     },
     {
       "name": "Sean Durkin",
@@ -730,8 +733,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/mUeuIHyCp0MEKV3IDhxEXNRVQU8.jpg",
-      "tmdbId": 1021440
+      "profilePath": "/jgXoDmUoldBtL82P1UvojAApIZd.jpg",
+      "tmdbId": 527607
     },
     {
       "name": "Joanna Hogg",
@@ -739,7 +742,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/sF5ZZ8b51u4yNeoahJQD1UQfLHk.jpg"
+      "profilePath": "/sF5ZZ8b51u4yNeoahJQD1UQfLHk.jpg",
+      "tmdbId": 105435
     }
   ],
   "best-actor": [
@@ -815,7 +819,8 @@
       },
       "film": "Red Rocket",
       "profilePath": "/hpFwRpxrJt7k4ccWEwc37xRZ8pT.jpg",
-      "tmdbId": 35548
+      "tmdbId": 35548,
+      "role": "Leading"
     },
     {
       "name": "Adeel Akhtar",
@@ -836,7 +841,8 @@
       },
       "film": "The Killing of Kenneth Chamberlain",
       "profilePath": "/3717JOXK2Z8qelfyvScDGimfFBf.jpg",
-      "tmdbId": 13936
+      "tmdbId": 13936,
+      "role": "Leading"
     },
     {
       "name": "Caleb Landry Jones",
@@ -849,7 +855,7 @@
     },
     {
       "name": "John Arcilla",
-      "film": "On the Job 2: The Missing 8",
+      "film": "On the Job: The Missing 8",
       "awards": {
         "venice": "Y"
       },
@@ -863,7 +869,8 @@
       },
       "film": "Titane",
       "profilePath": "/tjRKMKfsIH7MrqtN7cMPIZubSXa.jpg",
-      "tmdbId": 5443
+      "tmdbId": 5443,
+      "role": "Supporting"
     },
     {
       "name": "Talid Ariss",
@@ -872,7 +879,8 @@
         "bifa": "Y"
       },
       "profilePath": "/lPtl7mmDUK8ydvKknBDOPp07kri.jpg",
-      "tmdbId": 929820
+      "tmdbId": 929820,
+      "role": "Supporting"
     },
     {
       "name": "Benedict Cumberbatch",
@@ -1007,7 +1015,7 @@
         "bafta": "X",
         "oscar": "X"
       },
-      "profilePath": "/og4I51GsuwohdPgoELOHVMMqMre.jpg",
+      "profilePath": "/tieweg1VUZujs1du24GT9CMyAMw.jpg",
       "tmdbId": 88124
     },
     {
@@ -1051,7 +1059,8 @@
       },
       "film": "Wild Indian",
       "profilePath": "/jy45vhkNT0s7gtf1dRIfFL77YWg.jpg",
-      "tmdbId": 154647
+      "tmdbId": 154647,
+      "role": "Leading"
     },
     {
       "name": "Colman Domingo",
@@ -1061,7 +1070,8 @@
       },
       "film": "Zola",
       "profilePath": "/2tu6T9ugnf82qIMGVKWSb0dvvq5.jpg",
-      "tmdbId": 91671
+      "tmdbId": 91671,
+      "role": "Supporting"
     },
     {
       "name": "Cooper Hoffman",
@@ -1070,7 +1080,7 @@
       },
       "film": "Licorice Pizza",
       "role": "Leading",
-      "profilePath": "/p8Hgy3RJW4r8PwD5SjIAahE2wZu.jpg",
+      "profilePath": "/yvrh3ayw2BJa1tJb3R6RzPVHPX1.jpg",
       "tmdbId": 2764542
     },
     {
@@ -1120,7 +1130,8 @@
       },
       "film": "Mass",
       "profilePath": "/s6XRFjqUsrDJfDQuXPOoExAYPmb.jpg",
-      "tmdbId": 11355
+      "tmdbId": 11355,
+      "role": "Supporting"
     },
     {
       "name": "Robin de Jesús",
@@ -1129,7 +1140,8 @@
       },
       "film": "tick, tick... BOOM!",
       "profilePath": "/cnXFjsy7OaKBGtCV9nFD5rNvq0N.jpg",
-      "tmdbId": 110505
+      "tmdbId": 110505,
+      "role": "Supporting"
     },
     {
       "name": "Clifton Collins Jr.",
@@ -1138,7 +1150,8 @@
       },
       "film": "Jockey",
       "profilePath": "/iUQGHVSAA48q1QMnj7hnBFVq3jK.jpg",
-      "tmdbId": 5365
+      "tmdbId": 5365,
+      "role": "Leading"
     },
     {
       "name": "Udo Kier",
@@ -1147,14 +1160,17 @@
       },
       "film": "Swan Song",
       "profilePath": "/lIOGDMvrVHMgPXdhicLI41tY1zf.jpg",
-      "tmdbId": 1646
+      "tmdbId": 1646,
+      "role": "Leading"
     },
     {
       "name": "Meeko Gattuso",
       "awards": {
         "spirit": "X"
       },
-      "film": "Queen of Glory"
+      "film": "Queen of Glory",
+      "role": "Supporting",
+      "tmdbId": 2681402
     },
     {
       "name": "Will Patton",
@@ -1163,7 +1179,8 @@
       },
       "film": "Sweet Thing",
       "profilePath": "/1V4DbU1mfEim4oaA5bvJywDAKwB.jpg",
-      "tmdbId": 883
+      "tmdbId": 883,
+      "role": "Supporting"
     },
     {
       "name": "Chaske Spencer",
@@ -1172,7 +1189,8 @@
       },
       "film": "Wild Indian",
       "profilePath": "/yYXfNYra3BKPTXfLtAdUJ0RinjE.jpg",
-      "tmdbId": 84219
+      "tmdbId": 84219,
+      "role": "Supporting"
     },
     {
       "name": "Riz Ahmed",
@@ -1181,7 +1199,8 @@
         "bifa": "X"
       },
       "profilePath": "/1uP9RaX7BGVx7XGTEmwObBJJzsC.jpg",
-      "tmdbId": 53240
+      "tmdbId": 53240,
+      "role": "Leading"
     },
     {
       "name": "Jude Law",
@@ -1190,7 +1209,8 @@
         "bifa": "X"
       },
       "profilePath": "/1rTmD8B1YAE1MrrBJs4krIiIvNM.jpg",
-      "tmdbId": 9642
+      "tmdbId": 9642,
+      "role": "Leading"
     },
     {
       "name": "James Norton",
@@ -1199,7 +1219,8 @@
         "bifa": "X"
       },
       "profilePath": "/jQElUV2w7pMNEPX44qFMmr4zDDC.jpg",
-      "tmdbId": 1205278
+      "tmdbId": 1205278,
+      "role": "Leading"
     },
     {
       "name": "Richard Ayoade",
@@ -1208,7 +1229,8 @@
         "bifa": "X"
       },
       "profilePath": "/qHKoy9kP4bsv4G9EkvU4FMUmYkS.jpg",
-      "tmdbId": 98103
+      "tmdbId": 98103,
+      "role": "Supporting"
     },
     {
       "name": "Lucian River-Chauhan",
@@ -1217,7 +1239,8 @@
         "bifa": "X"
       },
       "profilePath": "/yJpRBSknptPyFORxFQtjIb3CkbM.jpg",
-      "tmdbId": 2670299
+      "tmdbId": 2670299,
+      "role": "Supporting"
     },
     {
       "name": "Ray Panthaki",
@@ -1226,7 +1249,8 @@
         "bifa": "X"
       },
       "profilePath": "/9PQIwn0uTUES713pUhbgtiYucFL.jpg",
-      "tmdbId": 82107
+      "tmdbId": 82107,
+      "role": "Supporting"
     },
     {
       "name": "Oscar Isaac",
@@ -1235,7 +1259,8 @@
       },
       "film": "The Card Counter",
       "profilePath": "/dW5U5yrIIPmMjRThR9KT2xH6nTz.jpg",
-      "tmdbId": 25072
+      "tmdbId": 25072,
+      "role": "Leading"
     },
     {
       "name": "Joaquin Phoenix",
@@ -1244,7 +1269,8 @@
       },
       "film": "C'mon C'mon",
       "profilePath": "/u38k3hQBDwNX0VA22aQceDp9Iyv.jpg",
-      "tmdbId": 73421
+      "tmdbId": 73421,
+      "role": "Leading"
     },
     {
       "name": "Reed Birney",
@@ -1253,7 +1279,8 @@
       },
       "film": "Mass",
       "profilePath": "/dfLgNLUt6Xs2MJJTi6B1iWdXjU6.jpg",
-      "tmdbId": 163774
+      "tmdbId": 163774,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1295,7 +1322,7 @@
       },
       "film": "West Side Story",
       "role": "Leading",
-      "profilePath": "/1HpUUQgDygOBVdxLRt9BEYJyivd.jpg",
+      "profilePath": "/ycseVLFDnnTQ9QubleZjdbrGl4r.jpg",
       "tmdbId": 2217977
     },
     {
@@ -1306,7 +1333,7 @@
         "bafta": "Y",
         "bifa": "Y"
       },
-      "profilePath": "/5qimZvgfU306k1SgX6ChjoX0EHB.jpg",
+      "profilePath": "/eznboWYymZjyr7WNJ5L1NEwltgX.jpg",
       "tmdbId": 33450
     },
     {
@@ -1374,7 +1401,7 @@
         "cannes": "Y",
         "lafca": "X"
       },
-      "profilePath": "/eepHWTjtKRdGcrtchFb3axdp2eL.jpg",
+      "profilePath": "/q0ljTd4fyFSJKxPgmcrKtdg3HKo.jpg",
       "tmdbId": 1576786
     },
     {
@@ -1397,7 +1424,8 @@
       },
       "film": "Zola",
       "profilePath": "/KTX1trmIfVa7MFkZmES1MVjl79.jpg",
-      "tmdbId": 1335818
+      "tmdbId": 1335818,
+      "role": "Leading"
     },
     {
       "name": "Vinette Robinson",
@@ -1406,7 +1434,8 @@
         "bifa": "Y"
       },
       "profilePath": "/m9jFmatKXYyz1nfPdrfR5uCrGHC.jpg",
-      "tmdbId": 21679
+      "tmdbId": 21679,
+      "role": "Supporting"
     },
     {
       "name": "Caitríona Balfe",
@@ -1532,7 +1561,8 @@
       },
       "film": "CODA",
       "profilePath": "/1iV3yA07kdj7RFj2yyzwO2T6M8o.jpg",
-      "tmdbId": 19797
+      "tmdbId": 19797,
+      "role": "Supporting"
     },
     {
       "name": "Brittany S. Hall",
@@ -1542,7 +1572,8 @@
       },
       "film": "Test Pattern",
       "profilePath": "/sIic0JYph8yUZndRZj5hwvvdCQY.jpg",
-      "tmdbId": 2088477
+      "tmdbId": 2088477,
+      "role": "Leading"
     },
     {
       "name": "Marion Cotillard",
@@ -1621,8 +1652,9 @@
         "spirit": "X"
       },
       "film": "The Novice",
-      "profilePath": "/f85lSSPHMZZihqs7qfOn1xQHtH7.jpg",
-      "tmdbId": 77517
+      "profilePath": "/jk0lG599fmwgQ7Z78F4Sk6nckvb.jpg",
+      "tmdbId": 77517,
+      "role": "Leading"
     },
     {
       "name": "Patti Harrison",
@@ -1631,7 +1663,8 @@
       },
       "film": "Together Together",
       "profilePath": "/n9h4QmVkRzdOVqKTQoQESIbDjuX.jpg",
-      "tmdbId": 2079729
+      "tmdbId": 2079729,
+      "role": "Leading"
     },
     {
       "name": "Kali Reis",
@@ -1639,8 +1672,9 @@
         "spirit": "X"
       },
       "film": "Catch the Fair One",
-      "profilePath": "/qJcXQKgaq11aNNPPok0m4yfP2Og.jpg",
-      "tmdbId": 3119545
+      "profilePath": "/ruLDXHnKA4aHEQCcFGDAJ7bLTdt.jpg",
+      "tmdbId": 3119545,
+      "role": "Leading"
     },
     {
       "name": "Amy Forsyth",
@@ -1649,14 +1683,16 @@
       },
       "film": "The Novice",
       "profilePath": "/ii3DqSprC4MTFsqzjAloynqVOKB.jpg",
-      "tmdbId": 1369336
+      "tmdbId": 1369336,
+      "role": "Supporting"
     },
     {
       "name": "Revika Reustle",
       "awards": {
         "spirit": "X"
       },
-      "film": "Pleasure"
+      "film": "Pleasure",
+      "role": "Supporting"
     },
     {
       "name": "Suzanna Son",
@@ -1665,7 +1701,8 @@
       },
       "film": "Red Rocket",
       "profilePath": "/85ROAQ2XoXWFGWOFk78GGCCZTGv.jpg",
-      "tmdbId": 2971462
+      "tmdbId": 2971462,
+      "role": "Supporting"
     },
     {
       "name": "Carrie Coon",
@@ -1674,7 +1711,8 @@
         "bifa": "X"
       },
       "profilePath": "/vWChiHhXFjZVKC6HbACyyRFmdW4.jpg",
-      "tmdbId": 1308445
+      "tmdbId": 1308445,
+      "role": "Leading"
     },
     {
       "name": "Claire Rushbrook",
@@ -1683,7 +1721,8 @@
         "bifa": "X"
       },
       "profilePath": "/7jCBMV5n2HLPDtAIMPXOXNo7Nzh.jpg",
-      "tmdbId": 68384
+      "tmdbId": 68384,
+      "role": "Leading"
     },
     {
       "name": "Ruth Wilson",
@@ -1692,7 +1731,8 @@
         "bifa": "X"
       },
       "profilePath": "/fdFVatb9pt5dfT9tDK8tikKWafS.jpg",
-      "tmdbId": 47720
+      "tmdbId": 47720,
+      "role": "Leading"
     },
     {
       "name": "Jo Hartley",
@@ -1701,7 +1741,8 @@
         "bifa": "X"
       },
       "profilePath": "/A8JMDj5yddYr5Pl7a35YPBGc2CS.jpg",
-      "tmdbId": 70518
+      "tmdbId": 70518,
+      "role": "Supporting"
     },
     {
       "name": "Nathalie Richard",
@@ -1710,7 +1751,8 @@
         "bifa": "X"
       },
       "profilePath": "/299hXLV3NikHBGFm7J2iIO3c699.jpg",
-      "tmdbId": 6019
+      "tmdbId": 6019,
+      "role": "Supporting"
     },
     {
       "name": "Tilda Swinton",
@@ -1719,7 +1761,8 @@
         "bifa": "X"
       },
       "profilePath": "/dzjT4LKgs7eOma84GsPy78DsGNH.jpg",
-      "tmdbId": 3063
+      "tmdbId": 3063,
+      "role": "Supporting"
     },
     {
       "name": "Lili Taylor",
@@ -1728,7 +1771,8 @@
       },
       "film": "Paper Spiders",
       "profilePath": "/vWcMUi3QyvCr3QuFbjtwyPx7WtU.jpg",
-      "tmdbId": 3127
+      "tmdbId": 3127,
+      "role": "Leading"
     },
     {
       "name": "Gaby Hoffmann",
@@ -1737,7 +1781,8 @@
       },
       "film": "C'mon C'mon",
       "profilePath": "/bMdxuHqCJkf4dAFKleYRs2GXDN9.jpg",
-      "tmdbId": 12930
+      "tmdbId": 12930,
+      "role": "Supporting"
     },
     {
       "name": "Kathryn Hunter",

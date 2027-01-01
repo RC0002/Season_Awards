@@ -71,8 +71,8 @@
         "spirit": "X"
       },
       "genre": "Drama",
-      "posterPath": "/fINjqjQNWYr7g9nVawzPDenxVO3.jpg",
-      "tmdbId": 1481851
+      "posterPath": "/w4QSEno2xxHqMtSr3mPUhJpO3F2.jpg",
+      "tmdbId": 3291
     },
     {
       "name": "A History of Violence",
@@ -247,8 +247,8 @@
         "gg": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/9qCIkNWGuRj5lMyeOXwJs8z9nRz.jpg",
-      "tmdbId": 30197
+      "posterPath": "/nG0Bix2SH2SQcbAIGhb6yqTG5UH.jpg",
+      "tmdbId": 9899
     },
     {
       "name": "Hustle & Flow",
@@ -378,7 +378,8 @@
         "dga": "Y"
       },
       "film": "Brokeback Mountain",
-      "profilePath": "/jrmdsPZI5WT4rmOl20Gb1Y2femb.jpg"
+      "profilePath": "/jrmdsPZI5WT4rmOl20Gb1Y2femb.jpg",
+      "tmdbId": 1614
     },
     {
       "name": "Michael Haneke",
@@ -429,7 +430,7 @@
         "bifa": "X"
       },
       "film": "The Constant Gardener",
-      "profilePath": "/usc1zwBXEHN4A6rkvJcmgWpc7rS.jpg",
+      "profilePath": "/grFx0Bdmk8iGN4n1xqpKqBiCIZM.jpg",
       "tmdbId": 8557
     },
     {
@@ -528,7 +529,8 @@
         "spirit": "X"
       },
       "film": "Nine Lives",
-      "profilePath": "/zmA2z8rbGEUX5A7TqQWeKgEIZnm.jpg"
+      "profilePath": "/zmA2z8rbGEUX5A7TqQWeKgEIZnm.jpg",
+      "tmdbId": 77162
     },
     {
       "name": "Laurence Dunmore",
@@ -536,7 +538,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/u5TMmvYFR0a3mJf9XTQvlZhdj3G.jpg"
+      "profilePath": "/u5TMmvYFR0a3mJf9XTQvlZhdj3G.jpg",
+      "tmdbId": 52894
     },
     {
       "name": "Stephen Frears",
@@ -585,7 +588,7 @@
         "oscar": "Y"
       },
       "film": "Syriana",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/4s3wI0bqOP7K3hhcmKqV6m3GYiQ.jpg",
       "tmdbId": 1461
     },
@@ -608,7 +611,7 @@
         "oscar": "X"
       },
       "film": "Cinderella Man",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/wbrVVJRr5TwhDZuvijBgOorzcAb.jpg",
       "tmdbId": 13242
     },
@@ -623,7 +626,7 @@
         "spirit": "Y"
       },
       "film": "Crash",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/wVoSUexYH79igPgxIXKWRlV2uBk.jpg",
       "tmdbId": 2876
     },
@@ -703,15 +706,6 @@
       "tmdbId": 2176
     },
     {
-      "name": "Rosamund Pike",
-      "film": "The Libertine",
-      "awards": {
-        "bifa": "Y"
-      },
-      "profilePath": "/s9i4XoHTgtskbralOtnraEueU2M.jpg",
-      "tmdbId": 10882
-    },
-    {
       "name": "Heath Ledger",
       "awards": {
         "gg": "X",
@@ -781,7 +775,7 @@
         "bifa": "X"
       },
       "film": "Mrs Henderson Presents",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/qOeE7bVHAsNTbP77Qk6TwrrWHZc.jpg",
       "tmdbId": 382
     },
@@ -823,7 +817,8 @@
         "bifa": "X"
       },
       "profilePath": "/drl9qDZoxPHhUbDamYcOQEhlHzW.jpg",
-      "tmdbId": 85
+      "tmdbId": 85,
+      "role": "Leading"
     },
     {
       "name": "Nathan Lane",
@@ -851,7 +846,7 @@
         "gg": "X"
       },
       "film": "The Producers",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/sXT9uCw7ceIxTdmL9XqtuYdNmgM.jpg",
       "tmdbId": 23659
     },
@@ -872,7 +867,8 @@
       },
       "film": "Good Night, and Good Luck",
       "profilePath": "/86DEo3sBguyc1l46606yVKD28T4.jpg",
-      "tmdbId": 8924
+      "tmdbId": 8924,
+      "role": "Supporting"
     },
     {
       "name": "Firdous Bamji",
@@ -881,7 +877,8 @@
       },
       "film": "The War Within",
       "profilePath": "/4uVT12pe527eKclNpiyCyPqaGwh.jpg",
-      "tmdbId": 1559326
+      "tmdbId": 1559326,
+      "role": "Supporting"
     },
     {
       "name": "Jesse Eisenberg",
@@ -890,7 +887,8 @@
       },
       "film": "The Squid and the Whale",
       "profilePath": "/yYhwWRcxDHTn63gSEF1vnDAD7cD.jpg",
-      "tmdbId": 44735
+      "tmdbId": 44735,
+      "role": "Supporting"
     },
     {
       "name": "Barry Pepper",
@@ -899,7 +897,8 @@
       },
       "film": "The Three Burials of Melquiades Estrada",
       "profilePath": "/xBvW4dMoz496rItLQU6TGteYCEP.jpg",
-      "tmdbId": 12834
+      "tmdbId": 12834,
+      "role": "Supporting"
     },
     {
       "name": "Jeffrey Wright",
@@ -908,7 +907,8 @@
       },
       "film": "Broken Flowers",
       "profilePath": "/yGcuHGW4glqRpOPxgiCvjcren7F.jpg",
-      "tmdbId": 2954
+      "tmdbId": 2954,
+      "role": "Supporting"
     },
     {
       "name": "Matthew Macfadyen",
@@ -917,7 +917,8 @@
         "bifa": "X"
       },
       "profilePath": "/2IWtWZTpAGh8QFVBjry1IZMN7F3.jpg",
-      "tmdbId": 15576
+      "tmdbId": 15576,
+      "role": "Leading"
     },
     {
       "name": "Chiwetel Ejiofor",
@@ -926,7 +927,8 @@
         "bifa": "X"
       },
       "profilePath": "/kq5DDnqqofoRI0t6ddtRlsJnNPT.jpg",
-      "tmdbId": 5294
+      "tmdbId": 5294,
+      "role": "Leading"
     },
     {
       "name": "Bill Nighy",
@@ -935,7 +937,8 @@
         "bifa": "X"
       },
       "profilePath": "/ixFI2YCGNGJfwlpI8iyhvVZRg8C.jpg",
-      "tmdbId": 2440
+      "tmdbId": 2440,
+      "role": "Supporting"
     },
     {
       "name": "Tom Hollander",
@@ -944,16 +947,8 @@
         "bifa": "X"
       },
       "profilePath": "/cqZiJsImFZ6TaeShRRg49AZ9TyT.jpg",
-      "tmdbId": 2441
-    },
-    {
-      "name": "Kelly Reilly",
-      "film": "Mrs Henderson Presents",
-      "awards": {
-        "bifa": "X"
-      },
-      "profilePath": "/gof8bWW9E7MH30GpvA97PwGiIuu.jpg",
-      "tmdbId": 17521
+      "tmdbId": 2441,
+      "role": "Supporting"
     },
     {
       "name": "Rob Brydon",
@@ -962,7 +957,8 @@
         "bifa": "X"
       },
       "profilePath": "/xoKLZVwzaUgTUEvPX4vymXpC1fU.jpg",
-      "tmdbId": 47632
+      "tmdbId": 47632,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -992,7 +988,7 @@
         "bifa": "Y"
       },
       "film": "The Constant Gardener",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/58czHc8QU1L4H0N45T0UML8efgS.jpg",
       "tmdbId": 3293
     },
@@ -1036,7 +1032,7 @@
         "spirit": "X"
       },
       "film": "Brokeback Mountain",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/jn3BVMVbIptz2gc6Fhxo1qwJVvW.jpg",
       "tmdbId": 1812
     },
@@ -1056,7 +1052,7 @@
         "cannes": "Y"
       },
       "film": "Free Zone",
-      "profilePath": "/7qBri3zUXGgo1cjfOhOtsQlSnP4.jpg",
+      "profilePath": "/tWgXShDtzHetuu53RIU5Ry1b13v.jpg",
       "tmdbId": 52684
     },
     {
@@ -1075,7 +1071,8 @@
       },
       "film": "Down to the Bone",
       "profilePath": "/5Vs7huBmTKftwlsc2BPAntyaQYj.jpg",
-      "tmdbId": 21657
+      "tmdbId": 21657,
+      "role": "Leading"
     },
     {
       "name": "Catherine Keener",
@@ -1084,7 +1081,8 @@
       },
       "film": "The 40-Year-Old Virgin",
       "profilePath": "/n4CTwGszs6cwS1wJRlDQ5Mlh7Ex.jpg",
-      "tmdbId": 2229
+      "tmdbId": 2229,
+      "role": "Supporting"
     },
     {
       "name": "Catherine Keener",
@@ -1126,7 +1124,7 @@
       },
       "film": "North Country",
       "role": "Leading",
-      "profilePath": "/ie1KbeYFG5E0GVr1QP7tDNuXvga.jpg",
+      "profilePath": "/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
       "tmdbId": 6885
     },
     {
@@ -1139,7 +1137,7 @@
         "oscar": "X"
       },
       "film": "North Country",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/r0A7hZsM1zuavTr0jN7bwmBcliR.jpg",
       "tmdbId": 3910
     },
@@ -1176,7 +1174,7 @@
       },
       "film": "Memoirs of a Geisha",
       "role": "Leading",
-      "profilePath": "/sjtAc10h5LaIaKV6Y1LoZoeE7HT.jpg",
+      "profilePath": "/6DUCAJzpw06VoAA9VWrvB2g4dpq.jpg",
       "tmdbId": 1339
     },
     {
@@ -1216,7 +1214,7 @@
         "gg": "X"
       },
       "film": "Match Point",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/sRjg0DbiA5DElSr3g3SSR4EArL8.jpg",
       "tmdbId": 1245
     },
@@ -1226,8 +1224,8 @@
         "gg": "X"
       },
       "film": "In Her Shoes",
-      "role": "Leading",
-      "profilePath": "/mpW9c34IAFPW0ODuKR8J0FAqN5i.jpg",
+      "role": "Supporting",
+      "profilePath": "/vU4QsP3GRj03S8Z92vrZfkdb7rO.jpg",
       "tmdbId": 4090
     },
     {
@@ -1257,7 +1255,8 @@
         "bifa": "X"
       },
       "profilePath": "/ipUhzenaOCmrxqbPqc7RadYxWao.jpg",
-      "tmdbId": 11148
+      "tmdbId": 11148,
+      "role": "Leading"
     },
     {
       "name": "Dina Korzun",
@@ -1266,7 +1265,8 @@
       },
       "film": "Forty Shades of Blue",
       "profilePath": "/5XbahZTLwv3xOrRi5BG1mhyQ5Am.jpg",
-      "tmdbId": 105668
+      "tmdbId": 105668,
+      "role": "Leading"
     },
     {
       "name": "S. Epatha Merkerson",
@@ -1275,7 +1275,8 @@
       },
       "film": "Lackawanna Blues",
       "profilePath": "/pXCmHxrWzlv1kPZSxJXFM45QgOP.jpg",
-      "tmdbId": 3978
+      "tmdbId": 3978,
+      "role": "Leading"
     },
     {
       "name": "Cyndi Williams",
@@ -1284,7 +1285,8 @@
       },
       "film": "Room",
       "profilePath": "/lZpDtsfdDPK8LHV5NQ92kNWS7c0.jpg",
-      "tmdbId": 557447
+      "tmdbId": 557447,
+      "role": "Leading"
     },
     {
       "name": "Maggie Gyllenhaal",
@@ -1293,7 +1295,8 @@
       },
       "film": "Happy Endings",
       "profilePath": "/vsfkWdYWmA9CpzMHTJzrFxlDnEZ.jpg",
-      "tmdbId": 1579
+      "tmdbId": 1579,
+      "role": "Supporting"
     },
     {
       "name": "Allison Janney",
@@ -1302,7 +1305,8 @@
       },
       "film": "Our Very Own",
       "profilePath": "/kSaSnQ9xU8eVNL0mTppab95dZA8.jpg",
-      "tmdbId": 19
+      "tmdbId": 19,
+      "role": "Supporting"
     },
     {
       "name": "Robin Wright Penn",
@@ -1311,7 +1315,8 @@
       },
       "film": "Nine Lives",
       "profilePath": "/d3rIv0y2p0jMsQ7ViR7O1606NZa.jpg",
-      "tmdbId": 32
+      "tmdbId": 32,
+      "role": "Supporting"
     },
     {
       "name": "Natasha Richardson",
@@ -1320,7 +1325,8 @@
         "bifa": "X"
       },
       "profilePath": "/eQNhOUDQY4NZD2cbaUpltLxrcG.jpg",
-      "tmdbId": 20162
+      "tmdbId": 20162,
+      "role": "Leading"
     },
     {
       "name": "Emily Watson",
@@ -1329,7 +1335,28 @@
         "bifa": "X"
       },
       "profilePath": "/bd0qiJXHoLNpkCqABsh67AKRtjC.jpg",
-      "tmdbId": 1639
+      "tmdbId": 1639,
+      "role": "Leading"
+    },
+    {
+      "name": "Rosamund Pike",
+      "film": "The Libertine",
+      "awards": {
+        "bifa": "Y"
+      },
+      "profilePath": "/s9i4XoHTgtskbralOtnraEueU2M.jpg",
+      "tmdbId": 10882,
+      "role": "Supporting"
+    },
+    {
+      "name": "Kelly Reilly",
+      "film": "Mrs Henderson Presents",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/gof8bWW9E7MH30GpvA97PwGiIuu.jpg",
+      "tmdbId": 17521,
+      "role": "Supporting"
     }
   ]
 }

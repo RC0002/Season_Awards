@@ -75,6 +75,9 @@ def scrape_bifa_logic(url):
                     cat_found = 'best-actor'  # Will be split by gender detection
                 elif 'best supporting performance' in header_text:
                     cat_found = 'best-actor'  # Will be split by gender detection
+                # 2003-2005: one prize for both, "Best Supporting Actor/Actress"
+                elif 'actor/actress' in header_text:
+                    cat_found = 'best-actor'  # Will be split by gender detection
                 # Gendered categories (pre-2022)
                 elif 'best actor' in header_text and 'supporting' not in header_text:
                     cat_found = 'best-actor-direct'  # Direct assignment, no gender detection
@@ -122,6 +125,10 @@ def scrape_bifa_logic(url):
                         if len(parts) >= 2:
                             director_name = name_part
                             film_name = parts[1].strip()
+                            # 2021 and 2022 write "Film – Director": the title is the one in italics
+                            italic = li.find('i')
+                            if italic and italic.get_text().strip().lower() == director_name.lower():
+                                director_name, film_name = film_name, director_name
                             results['best-director'].append({
                                 'name': director_name,
                                 'film': film_name,
@@ -280,8 +287,11 @@ def scrape_bifa_section_format(soup):
             # Remove " (winner)" text if present
             clean_text = re.sub(r'\s*\(\s*winner\s*\)\s*', '', li_text, flags=re.IGNORECASE)
             
-            # Common separators: " – ", " - ", " for ", " in "
-            parts = re.split(r'\s*[–—]\s*|\s+-\s+|\s+for\s+|\s+in\s+', clean_text)
+            # Split on dashes only; " for " / " in " separate the film on a line without dashes, never
+            # inside a title ("The Boy in the Striped Pyjamas", "Song for Marion")
+            parts = re.split(r'\s*[–—]\s*|\s+-\s+', clean_text)
+            if len(parts) < 2 and target_cat != 'best-film':
+                parts = re.split(r'\s+(?:for|in)\s+', clean_text, maxsplit=1)
             
             name = clean_text
             film = None

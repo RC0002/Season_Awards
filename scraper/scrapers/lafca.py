@@ -93,6 +93,11 @@ def scrape_lafca(year):
         is_performance = False
         performance_type = None
         
+        # "Best Film Not in the English Language" is another prize, not Best Film
+        heading = li_text.split(':')[0]
+        if 'language' in heading or 'foreign' in heading:
+            continue
+
         for key, cat in category_map.items():
             # Use startswith with colon to prevent partial matches 
             # (e.g., "best actor" matching in "best lead performance")

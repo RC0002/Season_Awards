@@ -208,8 +208,8 @@
       "awards": {
         "nbr": "Y"
       },
-      "posterPath": "/yNSi6p6AexlKzKbwEwlyH8LNVuA.jpg",
-      "tmdbId": 82096
+      "posterPath": "/k41IvHDLgZO2ae7RuU77wQjScIj.jpg",
+      "tmdbId": 14202
     },
     {
       "name": "Cars",
@@ -232,8 +232,8 @@
       "awards": {
         "venice": "Y"
       },
-      "posterPath": "/7OHmAklKrO9RwbkRA5bKbTo0IAr.jpg",
-      "tmdbId": 702543
+      "posterPath": "/pJYBqUk9zZ3lotYo4711HqWh8QE.jpg",
+      "tmdbId": 2346
     },
     {
       "name": "This Is England",
@@ -262,8 +262,8 @@
         "sag": "X"
       },
       "genre": "Drama",
-      "posterPath": "/i8UjmjlkHB3Tcmmt8VWbMacMSYF.jpg",
-      "tmdbId": 1417493
+      "posterPath": "/ea6aSTUFQopOW7kWFZB9AvMYnbs.jpg",
+      "tmdbId": 10741
     },
     {
       "name": "Thank You for Smoking",
@@ -345,8 +345,8 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/AkNl18FRZcbuifRo6rYvVuYtVrf.jpg",
-      "tmdbId": 10356
+      "posterPath": "/qWmF0rQRPeIVQRfwQN3C9VFKsBh.jpg",
+      "tmdbId": 1247
     },
     {
       "name": "The Prestige",
@@ -362,8 +362,8 @@
         "wga": "X"
       },
       "screenplay_type": "Original",
-      "posterPath": "/qNn7b5cT3VsZQNYmDmddl2jGh4v.jpg",
-      "tmdbId": 31758
+      "posterPath": "/nCzcepubwShvZ4vbCsygQNgF2Z1.jpg",
+      "tmdbId": 1262
     },
     {
       "name": "Marie Antoinette",
@@ -386,8 +386,8 @@
       "awards": {
         "spirit": "X"
       },
-      "posterPath": "/7oJNiMYFQsn992Tm0fVFCmvMytx.jpg",
-      "tmdbId": 62190
+      "posterPath": "/1GikvdDanJwSQOb0oCWY5FqFTxZ.jpg",
+      "tmdbId": 15366
     },
     {
       "name": "The Dead Girl",
@@ -419,13 +419,15 @@
       "awards": {
         "adg": "Y"
       },
-      "posterPath": "/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg"
+      "posterPath": "/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
+      "tmdbId": 36557
     },
     {
-      "name": "Curse of the Golden Flower (Man cheng jin dai huang jin jia)",
+      "name": "Curse of the Golden Flower",
       "awards": {
         "adg": "Y"
       },
+      "tmdbId": 1494,
       "posterPath": "/gHkkDpfo5YnOrbVfwtDHi91BkrU.jpg"
     }
   ],
@@ -494,7 +496,8 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/40P6puNsdMx2ov6bQnZUZ867O3j.jpg"
+      "profilePath": "/40P6puNsdMx2ov6bQnZUZ867O3j.jpg",
+      "tmdbId": 17350
     },
     {
       "name": "Stephen Frears",
@@ -546,7 +549,7 @@
       "awards": {
         "spirit": "X"
       },
-      "film": "A Prairie Home Companion (posthumous)",
+      "film": "A Prairie Home Companion",
       "profilePath": "/wB1R6patGi35oaxKU5PWEGJlIZg.jpg",
       "tmdbId": 9789
     },
@@ -631,7 +634,8 @@
       },
       "film": "American Gun",
       "profilePath": "/4w7l5JUwnwFNBy7J93ZwYN1nihm.jpg",
-      "tmdbId": 2178
+      "tmdbId": 2178,
+      "role": "Leading"
     },
     {
       "name": "Alan Arkin",
@@ -681,7 +685,7 @@
         "critics": "X",
         "spirit": "Y"
       },
-      "profilePath": "/asoKC7CLCqpZKZDL6iovNurQUdf.jpg",
+      "profilePath": "/9VNFtyuhEe1yx2uG5ZIjF4EFbLS.jpg",
       "tmdbId": 30614
     },
     {
@@ -742,7 +746,7 @@
         "cannes": "Y"
       },
       "film": "Days of Glory",
-      "profilePath": "/xq8TMMCA4RI2omGxbPtLVsBMWX8.jpg",
+      "profilePath": "/q903sFX1TVcFH7ySSRKbPhBTdS.jpg",
       "tmdbId": 20667
     },
     {
@@ -769,8 +773,9 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/3jDsskeIzbCNKuqu2WIxmtmv8mG.jpg",
-      "tmdbId": 2220
+      "profilePath": "/s50kh2ubcoCV6rvXobebvcyNALE.jpg",
+      "tmdbId": 2220,
+      "role": "Leading"
     },
     {
       "name": "Peter O'Toole",
@@ -952,7 +957,8 @@
       },
       "film": "Infamous",
       "profilePath": "/iFerDZUmC5Fu26i4qI8xnUVEHc7.jpg",
-      "tmdbId": 8784
+      "tmdbId": 8784,
+      "role": "Supporting"
     },
     {
       "name": "Richard Griffiths",
@@ -980,7 +986,9 @@
         "lafca": "X"
       },
       "film": "Pan's Labyrinth",
-      "profilePath": "/n3HcmUflYYaHUiQmzaayi0yqcRf.jpg"
+      "profilePath": "/n3HcmUflYYaHUiQmzaayi0yqcRf.jpg",
+      "role": "Supporting",
+      "tmdbId": 16972
     },
     {
       "name": "Edward Norton",
@@ -989,14 +997,17 @@
       },
       "film": "The Painted Veil",
       "profilePath": "/8nytsqL59SFJTVYVrN72k6qkGgJ.jpg",
-      "tmdbId": 819
+      "tmdbId": 819,
+      "role": "Leading"
     },
     {
       "name": "Ahmad Razvi",
       "awards": {
         "spirit": "X"
       },
-      "film": "Man Push Cart"
+      "film": "Man Push Cart",
+      "role": "Leading",
+      "tmdbId": 45740
     },
     {
       "name": "Raymond J. Barry",
@@ -1005,7 +1016,8 @@
       },
       "film": "Steel City",
       "profilePath": "/8rJs8BQMoVqEjjCHCS4i7o7joJ6.jpg",
-      "tmdbId": 10361
+      "tmdbId": 10361,
+      "role": "Supporting"
     },
     {
       "name": "Paul Dano",
@@ -1014,7 +1026,8 @@
       },
       "film": "Little Miss Sunshine",
       "profilePath": "/zEJJsm0z07EPNl2Pi1h67xuCmcA.jpg",
-      "tmdbId": 17142
+      "tmdbId": 17142,
+      "role": "Supporting"
     },
     {
       "name": "Channing Tatum",
@@ -1023,7 +1036,8 @@
       },
       "film": "A Guide to Recognizing Your Saints",
       "profilePath": "/4TpgnS6l8YUXSne9Av9nda6mjxY.jpg",
-      "tmdbId": 38673
+      "tmdbId": 38673,
+      "role": "Supporting"
     },
     {
       "name": "Cillian Murphy",
@@ -1032,7 +1046,8 @@
         "bifa": "X"
       },
       "profilePath": "/llkbyWKwpfowZ6C8peBjIV9jj99.jpg",
-      "tmdbId": 2037
+      "tmdbId": 2037,
+      "role": "Leading"
     },
     {
       "name": "Martin Compston",
@@ -1041,7 +1056,8 @@
         "bifa": "X"
       },
       "profilePath": "/4w5NVp8MWF51bRdcB4A91ecxHnv.jpg",
-      "tmdbId": 16628
+      "tmdbId": 16628,
+      "role": "Supporting"
     },
     {
       "name": "Joseph Gilgun",
@@ -1050,7 +1066,8 @@
         "bifa": "X"
       },
       "profilePath": "/A8wFwzX8ejdfgeNG7OPbz87ZCrs.jpg",
-      "tmdbId": 225610
+      "tmdbId": 225610,
+      "role": "Supporting"
     },
     {
       "name": "Stephen Graham",
@@ -1059,7 +1076,8 @@
         "bifa": "X"
       },
       "profilePath": "/wjDQ7MzciEsRwWDFbemcM1hS0aq.jpg",
-      "tmdbId": 1115
+      "tmdbId": 1115,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1180,7 +1198,8 @@
       },
       "film": "The Death of Mr. Lazarescu",
       "profilePath": "/2DdsK4FFtw869rMjcnhlFSwddwx.jpg",
-      "tmdbId": 39961
+      "tmdbId": 39961,
+      "role": "Supporting"
     },
     {
       "name": "Shareeka Epps",
@@ -1189,7 +1208,8 @@
       },
       "film": "Half Nelson",
       "profilePath": "/5zzj5SsssfVsf9e9NGNxdlqCgD3.jpg",
-      "tmdbId": 53056
+      "tmdbId": 53056,
+      "role": "Leading"
     },
     {
       "name": "Frances McDormand",
@@ -1198,7 +1218,8 @@
       },
       "film": "Friends with Money",
       "profilePath": "/r0A7hZsM1zuavTr0jN7bwmBcliR.jpg",
-      "tmdbId": 3910
+      "tmdbId": 3910,
+      "role": "Supporting"
     },
     {
       "name": "Kate Dickie",
@@ -1207,7 +1228,8 @@
         "bifa": "Y"
       },
       "profilePath": "/mlFYUmZycpRa7TGgDTfP0xanE1Q.jpg",
-      "tmdbId": 71083
+      "tmdbId": 71083,
+      "role": "Leading"
     },
     {
       "name": "Judi Dench",
@@ -1359,7 +1381,7 @@
       },
       "film": "Dreamgirls",
       "role": "Leading",
-      "profilePath": "/a91EgtxUVG1orBvMekTQUzpNppy.jpg",
+      "profilePath": "/c3uLX5V71MCt44akUsllSO1y1wR.jpg",
       "tmdbId": 14386
     },
     {
@@ -1369,7 +1391,7 @@
       },
       "film": "Miss Potter",
       "role": "Leading",
-      "profilePath": "/u4wQXVYhN9OOimHn5hbWKefdjjG.jpg",
+      "profilePath": "/iNnPqkEF0hPWhmWpjyuLuUdbKN8.jpg",
       "tmdbId": 9137
     },
     {
@@ -1389,7 +1411,8 @@
       },
       "film": "Sweet Land",
       "profilePath": "/tx2shpuofbAmmIoUXpXxqQ9exZM.jpg",
-      "tmdbId": 53755
+      "tmdbId": 53755,
+      "role": "Leading"
     },
     {
       "name": "Michelle Williams",
@@ -1398,7 +1421,8 @@
       },
       "film": "Land of Plenty",
       "profilePath": "/jn3BVMVbIptz2gc6Fhxo1qwJVvW.jpg",
-      "tmdbId": 1812
+      "tmdbId": 1812,
+      "role": "Leading"
     },
     {
       "name": "Robin Wright Penn",
@@ -1407,7 +1431,8 @@
       },
       "film": "Sorry, Haters",
       "profilePath": "/d3rIv0y2p0jMsQ7ViR7O1606NZa.jpg",
-      "tmdbId": 32
+      "tmdbId": 32,
+      "role": "Leading"
     },
     {
       "name": "Melonie Diaz",
@@ -1416,7 +1441,8 @@
       },
       "film": "A Guide to Recognizing Your Saints",
       "profilePath": "/bZw2waOzKDE74crNL02L9EsBiH4.jpg",
-      "tmdbId": 53936
+      "tmdbId": 53936,
+      "role": "Supporting"
     },
     {
       "name": "Marcia Gay Harden",
@@ -1425,7 +1451,8 @@
       },
       "film": "American Gun",
       "profilePath": "/5vxcHIHABJxqhweAsTiXVOhT4SE.jpg",
-      "tmdbId": 4726
+      "tmdbId": 4726,
+      "role": "Supporting"
     },
     {
       "name": "Mary Beth Hurt",
@@ -1433,8 +1460,9 @@
         "spirit": "X"
       },
       "film": "The Dead Girl",
-      "profilePath": "/kX58VOb6a5c4kmjfCIudcWqU24H.jpg",
-      "tmdbId": 54782
+      "profilePath": "/ccHTKovYUWfEaCqHGlr4JKLOMbE.jpg",
+      "tmdbId": 54782,
+      "role": "Supporting"
     },
     {
       "name": "Amber Tamblyn",
@@ -1443,7 +1471,8 @@
       },
       "film": "Stephanie Daley",
       "profilePath": "/7EHkQ2Jb8c8RkllPkexRQ2neyeL.jpg",
-      "tmdbId": 20354
+      "tmdbId": 20354,
+      "role": "Supporting"
     },
     {
       "name": "Juliette Binoche",
@@ -1452,7 +1481,8 @@
         "bifa": "X"
       },
       "profilePath": "/htdZZIroEyJaeHQAUTqokNfkPgl.jpg",
-      "tmdbId": 1137
+      "tmdbId": 1137,
+      "role": "Leading"
     },
     {
       "name": "Robin Wright",
@@ -1461,7 +1491,8 @@
         "bifa": "X"
       },
       "profilePath": "/d3rIv0y2p0jMsQ7ViR7O1606NZa.jpg",
-      "tmdbId": 32
+      "tmdbId": 32,
+      "role": "Leading"
     },
     {
       "name": "Vanessa Redgrave",
@@ -1470,7 +1501,8 @@
         "bifa": "X"
       },
       "profilePath": "/ngBS6mLHn1in3kLJlTMR7w0J68r.jpg",
-      "tmdbId": 13333
+      "tmdbId": 13333,
+      "role": "Supporting"
     }
   ]
 }

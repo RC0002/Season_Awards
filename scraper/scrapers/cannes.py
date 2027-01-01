@@ -157,14 +157,10 @@ def scrape_cannes(year):
                 
                 # For film category
                 if category == 'best-film':
-                    # First link is usually the film
-                    film_name = links[0].get_text().strip()
-                    
-                    # Sometimes it's "Palme d'Or: Film by Director"
-                    # Try to get film from italic tag if present
-                    i_tag = li.find('i')
-                    if i_tag:
-                        film_name = i_tag.get_text().strip()
+                    # "Palme d'Or: Film by Director": the film is the first title in italics that is
+                    # not the award itself (2000, 2001 and 2008 write "Palme d'Or" in italics too)
+                    titles = [t.get_text().strip() for t in li.find_all('i') + links]
+                    film_name = next((t for t in titles if t and "palme" not in t.lower()), None)
                     
                     if film_name and len(film_name) >= 2:
                         entry = {

@@ -17,7 +17,6 @@ Usage:
   py scraper/scrape_and_upload.py --upload-only --years 2027  # Just upload existing files
 """
 
-import requests
 import json
 import os
 import sys
@@ -734,6 +733,11 @@ def scrape_award_with_logging(award_key, year, report):
         return None
 
 
+def count_images(data):
+    return sum(1 for rows in (data or {}).values() if isinstance(rows, list)
+               for e in rows if e.get('posterPath') or e.get('profilePath'))
+
+
 def scrape_year_enhanced(year, awards=None, parallel=True):
     """
     Enhanced scrape_year with detailed logging and report generation.
@@ -800,7 +804,11 @@ def scrape_year_enhanced(year, awards=None, parallel=True):
     
     # ==== ENRICH WITH TMDB ====
     print(f"\n  🎞️ Fetching TMDB images...")
+    # Only the scraped season gets pictures: past seasons are corrected by hand, never touched here
+    emit_event('tmdb_start')
+    with_image = count_images(previous)
     merged = enrich_with_tmdb(merged, year, previous)
+    emit_event('tmdb_finish', {'total_updated': max(0, count_images(merged) - with_image)})
     
     # ==== PRINT FINAL REPORT ====
     report.print_final_report()
@@ -957,10 +965,7 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     generate_analysis_json(years_to_update=years, upload=not local_only)
     emit_event('award_finish', {'award': 'gen_analysis', 'success': True, 'stats': {'best-film': 0, 'best-director': 0}}) # Dummy stats for success
     
-    # Step 3: Fetch missing TMDB images for ALL years (updates local JSON files)
-    fetch_all_tmdb_images()
-    
-    # Step 4: Upload ONCE to Firebase (after all local updates are done)
+    # Step 3: Upload ONCE to Firebase (after all local updates are done)
     key = lambda y: f"{y-1}_{y}"
     failed = []
     if not (no_upload or local_only):
@@ -999,121 +1004,6 @@ def run_full_pipeline(years=None, parallel=True, force_upload=False, no_upload=F
     print("="*60)
     emit_event('pipeline_finish', {'not_uploaded': not_uploaded,
                                    'mode': 'local-only' if local_only else ('no-upload' if no_upload else 'full')})
-
-
-# =============================================================================
-# TMDB IMAGE FETCHING
-# =============================================================================
-from scrapers import TMDB_API_KEY
-TMDB_BASE_URL = 'https://api.themoviedb.org/3'
-
-def fetch_all_tmdb_images():
-    """
-    Fetch missing poster/profile images from TMDB for ALL years.
-    Only updates image fields, does not modify nominees.
-    """
-    emit_event('tmdb_start')
-    print("\n" + "="*60)
-    print("   🖼️ FETCHING TMDB IMAGES FOR ALL YEARS")
-    print("="*60)
-    
-    # Load all JSON files from data folder
-    data_folder = 'data'
-    if not os.path.exists(data_folder):
-        print("  ❌ Data folder not found")
-        return
-    
-    total_updated = 0
-    all_files = [f for f in sorted(os.listdir(data_folder)) if f.startswith('data_') and f.endswith('.json')]
-    
-    for filename in all_files:
-        filepath = os.path.join(data_folder, filename)
-        year_key = filename.replace('data_', '').replace('.json', '')
-        season_year = int(year_key.split('_')[0])
-        
-        try:
-            with open(filepath, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-        except:
-            continue
-        
-        year_updated = 0
-        
-        for cat_id in ['best-film', 'best-actor', 'best-actress', 'best-director']:
-            if cat_id not in data:
-                continue
-            
-            is_person = cat_id != 'best-film'
-            entries = data[cat_id]
-            
-            for entry in entries:
-                needs_image = (is_person and not entry.get('profilePath')) or \
-                              (not is_person and not entry.get('posterPath'))
-                
-                if needs_image and entry.get('name'):
-                    image_path = fetch_tmdb_image(
-                        entry['name'], 
-                        is_person, 
-                        season_year if not is_person else None
-                    )
-                    
-                    if image_path:
-                        if is_person:
-                            entry['profilePath'] = image_path
-                        else:
-                            entry['posterPath'] = image_path
-                        year_updated += 1
-                        # Emit granular progress if needed, but might be too spammy. 
-                        # We'll just emit generic progress updates if we want smoother bars.
-        
-        if year_updated > 0:
-            # Save updated data back to file
-            write_json(filepath, data)
-            print(f"  ✓ {year_key}: updated {year_updated} images")
-            total_updated += year_updated
-            emit_event('tmdb_progress', {'year_key': year_key, 'updated': year_updated})
-    
-    print(f"\n  📸 Total images fetched: {total_updated}")
-    emit_event('tmdb_finish', {'total_updated': total_updated})
-
-
-def fetch_tmdb_image(name, is_person, year=None):
-    """
-    Fetch a single image from TMDB.
-    For movies, tries year filter first, then year+1, then no filter (fallback).
-    Returns the image path or None.
-    """
-    search_type = 'person' if is_person else 'movie'
-    base_url = f"{TMDB_BASE_URL}/search/{search_type}?api_key={TMDB_API_KEY}&query={requests.utils.quote(name)}"
-    
-    # For movies, try multiple year options
-    if not is_person and year:
-        years_to_try = [year, year + 1, None]  # Try season year, next year, then no filter
-    else:
-        years_to_try = [None]  # Persons don't need year filter
-    
-    for try_year in years_to_try:
-        try:
-            url = base_url
-            if try_year:
-                url += f"&primary_release_year={try_year}"
-            
-            response = requests.get(url, timeout=10)
-            data = response.json()
-            
-            if data.get('results') and len(data['results']) > 0:
-                result = data['results'][0]
-                if is_person:
-                    return result.get('profile_path')
-                else:
-                    return result.get('poster_path')
-            
-            time.sleep(0.05)  # Small delay between retries
-            
-        except Exception as e:
-            pass
-    
-    return None
 
 
 def generate_analysis_json(years_to_update=None, upload=True):

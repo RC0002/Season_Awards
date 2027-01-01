@@ -35,6 +35,8 @@ Season_Awards_Nomination/
 │   ├── tests/                  # pytest suite (offline): ceremony map, dispatch, parsers, data integrity.
 │   ├── firebase_upload.py      # UPLOADER. Handles secure data transmission to Firebase.
 │   ├── data_quality.py         # Cleans and checks the data; blocks the upload when something is wrong.
+│   ├── tmdb_match.py           # Finds the right film or person on TMDB, or nothing.
+│   ├── audit.py                # Compares saved seasons with the sources (read-only).
 │   ├── season_checks.py        # Warns about awards that should be out by now.
 │   └── manual_adg_data.py      # Fallback data for awards that are hard to scrape automatically.
 │
@@ -62,6 +64,7 @@ The system follows a strict 4-step process every time you run the scraper:
 ### 3. Enrichment (Source: TMDB API)
 *   **Script:** `scrape_and_upload.py` (calls TMDB API)
 *   For every film and person found, it queries The Movie Database (TMDB).
+*   A match is accepted only when it is sure (the people are in the film's credits, or title and year agree); otherwise the picture is left out.
 *   **Downloads:**
     *   Poster Images (JPGS)
     *   Genres (Drama, Comedy, etc.)
@@ -145,6 +148,15 @@ py -m pytest
 ```
 The suite never touches the network. Parser tests replay saved Wikipedia tables
 (`scraper/tests/fixtures`, regenerate with `py scraper/tests/make_fixtures.py`) and compare them with the verified data.
+A complete season (2025/26) is also replayed from its saved pages and must give exactly the saved results.
+
+### Checking the data against the sources
+```bash
+py scraper/audit.py            # current season
+py scraper/audit.py 2010 2011  # some seasons (end years)
+py scraper/audit.py --all      # every season, about 3 minutes
+```
+It compares names, films, wins, roles and TMDB records with Wikipedia and TMDB. It never changes a file.
 
 ### Historical Data Policy
 **NEVER** re-scrape past seasons. Verified errors may be corrected by hand, carefully (no award lost or added; a person on two rows for two different films is legitimate).

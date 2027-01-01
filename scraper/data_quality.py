@@ -21,7 +21,7 @@ from scrapers import clean_person_name
 CATEGORIES = ['best-film', 'best-director', 'best-actor', 'best-actress']
 PERSON_CATEGORIES = CATEGORIES[1:]
 VALID_OUTCOMES = ('Y', 'X')
-_EXTRA_FIELDS = ['posterPath', 'profilePath', 'tmdbId', 'genre', 'role']
+_EXTRA_FIELDS = ['posterPath', 'profilePath', 'tmdbId', 'tmdbType', 'genre', 'role']
 
 # Trailing "(Distributor)" added by some award pages, e.g. "Past Lives (A24)"
 _DISTRIBUTOR = re.compile(
@@ -41,6 +41,7 @@ def clean_title(title):
     t = title.split('\n')[0]                        # "Anora \n Ali Abbasi" -> "Anora"
     t = re.sub(r'\s*\[[^\]]*\]', '', t)             # footnotes "[1]", "[a]"
     t = re.sub(r'\s*\(tie\)', '', t, flags=re.I)    # "Dune (TIE)"
+    t = re.sub(r'\s*\(posthumous(?:ly)?\)', '', t, flags=re.I)
     t = _DISTRIBUTOR.sub('', t)
     t = re.sub(r'^[\s\-–—|:,]+', '', t)            # leading "- " left by a split
     t = re.sub(r'[\s\-–—|:,]+$', '', t)            # trailing " —" (Annie: "Early Man —")
@@ -322,7 +323,14 @@ MAX_WINNERS = {(award, cat): most
                for cat, most in _ONE_RACE.items()}
 MAX_WINNERS.update({('gg', 'best-film'): 3, ('gg', 'best-director'): 2,
                     ('gg', 'best-actor'): 4, ('gg', 'best-actress'): 4,
-                    ('critics', 'best-director'): 2, ('critics', 'best-actor'): 4, ('critics', 'best-actress'): 4})
+                    ('wga', 'best-film'): 2, ('adg', 'best-film'): 4, ('annie', 'best-film'): 2,
+                    ('critics', 'best-film'): 2, ('critics', 'best-director'): 2, ('critics', 'best-actor'): 4, ('critics', 'best-actress'): 4})
+
+
+# The name of a prize read as a film title ("Palme d'Or: Dancer in the Dark" once gave a film "Palme d'Or")
+_AWARD_AS_TITLE = re.compile(r"(honorary )?(palme d or|golden lion|leone d oro|silver lion|grand prix|golden bear|"
+                             r"(best|outstanding) (film|feature|picture|motion picture|director|actor|actress)( .*)?|"
+                             r"academy awards?|golden globes?( awards?)?|winners?|nominees?|runners? up)$")
 
 
 def find_issues(data):
@@ -343,6 +351,9 @@ def find_issues(data):
                 issues.append(f'{cat}: {name!r} has invalid award values {bad}')
             if not e.get('awards'):
                 issues.append(f'{cat}: {name!r} has no awards')
+            for title in (name, film):
+                if _AWARD_AS_TITLE.match(norm_title(title)):
+                    issues.append(f'{cat}: {title!r} is the name of an award, not a title')
             if '\n' in name + film or re.search(r'\[[^\]]*\]', name + film):
                 issues.append(f'{cat}: {name!r} / {film!r} contains parser debris')
         for (name, film), n in keys.items():
@@ -355,4 +366,7 @@ def find_issues(data):
             for name, films in by.items():
                 if '' in films and len(films - {''}) == 1:
                     issues.append(f'{cat}: {name!r} split in two rows (one without film)')
+    actors, actresses = ({norm_name(e.get('name') or '') for e in data.get(c) or []} for c in ('best-actor', 'best-actress'))
+    for name in sorted(actors & actresses):
+        issues.append(f'{name!r} is both in best-actor and in best-actress')
     return issues

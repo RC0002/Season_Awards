@@ -15,8 +15,8 @@
         "adg": "Y",
         "astra": "X"
       },
-      "posterPath": "/4DGPORlVIDIQvsuSDnM4uXKMjWS.jpg",
-      "tmdbId": 48311
+      "posterPath": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+      "tmdbId": 496243
     },
     {
       "name": "1917",
@@ -184,8 +184,8 @@
         "pga": "X",
         "wga": "X"
       },
-      "posterPath": "/qrshhX8dywIOljtITGHGNK6TJcB.jpg",
-      "tmdbId": 43436
+      "posterPath": "/yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
+      "tmdbId": 331482
     },
     {
       "name": "Uncut Gems",
@@ -224,8 +224,9 @@
         "afi": "Y"
       },
       "note": "AFI Special Award",
-      "posterPath": "/oW2pgmj05KsXDNHRpQDm7YZWuEv.jpg",
-      "tmdbId": 620350
+      "posterPath": "/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
+      "tmdbId": 67070,
+      "tmdbType": "tv"
     },
     {
       "name": "Klaus",
@@ -240,7 +241,7 @@
       "awards": {
         "adg": "Y"
       },
-      "posterPath": "/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg",
+      "posterPath": "/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg",
       "tmdbId": 299534
     },
     {
@@ -310,16 +311,16 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/q8aIWm5wA0AlIblPvxQ9Xhf0Ljn.jpg",
-      "tmdbId": 1559039
+      "posterPath": "/mINJaa34MtknCYl5AjtNJzWj8cD.jpg",
+      "tmdbId": 330457
     },
     {
       "name": "Missing Link",
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/dYXhlI8iwDmsD77rYgTSDVKW8lP.jpg",
-      "tmdbId": 918979
+      "posterPath": "/bqQ38oKuROlAgyZcRII9tqtoPNi.jpg",
+      "tmdbId": 458253
     },
     {
       "name": "Toy Story 4",
@@ -342,16 +343,16 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/eLFfl7vS8dkeG1hKp5mwbm37V83.jpg",
-      "tmdbId": 812
+      "posterPath": "/ykUEbfpkf8d0w49pHh0AD2KrT52.jpg",
+      "tmdbId": 420817
     },
     {
       "name": "Dumbo",
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/4x9FmvdJ464Fg7A9XcbYSmxfVw3.jpg",
-      "tmdbId": 11360
+      "posterPath": "/A7XkpLfNH0El2yyDLc4b0KLAKvE.jpg",
+      "tmdbId": 329996
     },
     {
       "name": "Maleficent: Mistress of Evil",
@@ -414,8 +415,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/e2OIr4y90ZZjIRWQ0XBOVzpBn4x.jpg",
-      "tmdbId": 118957
+      "posterPath": "/ehud81VR5oNYC0hlam5Xznbt26C.jpg",
+      "tmdbId": 576069
     },
     {
       "name": "The Personal History of David Copperfield",
@@ -526,7 +527,8 @@
         "bafta": "X"
       },
       "film": "Joker",
-      "profilePath": "/A6FPht87DiqXzp456WjakLi2AtP.jpg"
+      "profilePath": "/A6FPht87DiqXzp456WjakLi2AtP.jpg",
+      "tmdbId": 57130
     },
     {
       "name": "Bong Joon Ho",
@@ -602,7 +604,7 @@
         "spirit": "X"
       },
       "film": "Hustlers",
-      "profilePath": "/y7hsfDMYnJYTbtESNg3jrceQAvY.jpg",
+      "profilePath": "/lhiNa0zRGfNfWtAiB73746HMZDE.jpg",
       "tmdbId": 71551
     },
     {
@@ -629,7 +631,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/pHRY0UTPHZhP8JNKwg9LpxyRU6R.jpg"
+      "profilePath": "/pHRY0UTPHZhP8JNKwg9LpxyRU6R.jpg",
+      "tmdbId": 1540861
     },
     {
       "name": "Asif Kapadia",
@@ -775,7 +778,8 @@
       },
       "film": "Parasite",
       "profilePath": "/7dw9wIpFZ5nJZ3zqrue8t7hUUgQ.jpg",
-      "tmdbId": 20738
+      "tmdbId": 20738,
+      "role": "Supporting"
     },
     {
       "name": "Josh O'Connor",
@@ -784,7 +788,8 @@
         "bifa": "Y"
       },
       "profilePath": "/iFGxCv7wMaComYR40Mt7fwbfY1k.jpg",
-      "tmdbId": 1206334
+      "tmdbId": 1206334,
+      "role": "Leading"
     },
     {
       "name": "Hugh Laurie",
@@ -793,7 +798,8 @@
         "bifa": "Y"
       },
       "profilePath": "/akArncggHnusP5jxzMBKmJDRrMo.jpg",
-      "tmdbId": 41419
+      "tmdbId": 41419,
+      "role": "Supporting"
     },
     {
       "name": "Leonardo DiCaprio",
@@ -861,7 +867,7 @@
       },
       "film": "The Two Popes",
       "role": "Leading",
-      "profilePath": "/zwSv5uXzPTtmitFe39UdqnVwmdL.jpg",
+      "profilePath": "/3nQ01F9WPNPzzLblY7XyaihT9JT.jpg",
       "tmdbId": 378
     },
     {
@@ -895,7 +901,8 @@
       },
       "film": "Honey Boy",
       "profilePath": "/frYAEeYMi9jdt9MIjGA8vCr5yUC.jpg",
-      "tmdbId": 10959
+      "tmdbId": 10959,
+      "role": "Supporting"
     },
     {
       "name": "Daniel Craig",
@@ -944,7 +951,8 @@
       },
       "film": "Clemency",
       "profilePath": "/enDU0pemco1mFxxdLKUzWakC6sk.jpg",
-      "tmdbId": 83860
+      "tmdbId": 83860,
+      "role": "Leading"
     },
     {
       "name": "André Holland",
@@ -953,7 +961,8 @@
       },
       "film": "High Flying Bird",
       "profilePath": "/riYqFOgYLYH4Hw8p2JYTw5lXGDE.jpg",
-      "tmdbId": 459980
+      "tmdbId": 459980,
+      "role": "Leading"
     },
     {
       "name": "Sterling K. Brown",
@@ -962,7 +971,8 @@
       },
       "film": "Waves",
       "profilePath": "/vjFATaJfAyBie56J4Qv2DQ9Dyem.jpg",
-      "tmdbId": 1225953
+      "tmdbId": 1225953,
+      "role": "Supporting"
     },
     {
       "name": "Chris Galust",
@@ -971,7 +981,8 @@
       },
       "film": "Give Me Liberty",
       "profilePath": "/7ZUFspn1ls98khjIqulda3X7Tgt.jpg",
-      "tmdbId": 2198944
+      "tmdbId": 2198944,
+      "role": "Leading"
     },
     {
       "name": "Kelvin Harrison Jr.",
@@ -980,7 +991,8 @@
       },
       "film": "Luce",
       "profilePath": "/uRViX11fZQGmO9p91ZH7QVh2l5y.jpg",
-      "tmdbId": 1344361
+      "tmdbId": 1344361,
+      "role": "Leading"
     },
     {
       "name": "Robert Pattinson",
@@ -989,7 +1001,8 @@
       },
       "film": "The Lighthouse",
       "profilePath": "/8A4PS5iG7GWEAVFftyqMZKl3qcr.jpg",
-      "tmdbId": 11288
+      "tmdbId": 11288,
+      "role": "Leading"
     },
     {
       "name": "Matthias Schoenaerts",
@@ -998,7 +1011,8 @@
       },
       "film": "The Mustang",
       "profilePath": "/9mRssCj4si6f6IF3nJ2RB5w0J7g.jpg",
-      "tmdbId": 73381
+      "tmdbId": 73381,
+      "role": "Leading"
     },
     {
       "name": "Noah Jupe",
@@ -1007,7 +1021,8 @@
       },
       "film": "Honey Boy",
       "profilePath": "/sOsr4SgcnVqpLofasvy0B6dxPuf.jpg",
-      "tmdbId": 1590759
+      "tmdbId": 1590759,
+      "role": "Supporting"
     },
     {
       "name": "Jonathan Majors",
@@ -1016,7 +1031,8 @@
       },
       "film": "The Last Black Man in San Francisco",
       "profilePath": "/mD5Ws5WTnuHrH8y9OXyjp9bhi62.jpg",
-      "tmdbId": 1674162
+      "tmdbId": 1674162,
+      "role": "Supporting"
     },
     {
       "name": "Wendell Pierce",
@@ -1025,7 +1041,8 @@
       },
       "film": "Burning Cane",
       "profilePath": "/r6yKahL6Z8l9aUX5qvWxTmWl8Nm.jpg",
-      "tmdbId": 17859
+      "tmdbId": 17859,
+      "role": "Supporting"
     },
     {
       "name": "Sam Adewunmi",
@@ -1034,7 +1051,8 @@
         "bifa": "X"
       },
       "profilePath": "/j3Q9JlpO6HKUlEiDtWOTSnr5Prj.jpg",
-      "tmdbId": 1831731
+      "tmdbId": 1831731,
+      "role": "Leading"
     },
     {
       "name": "Tom Burke",
@@ -1042,7 +1060,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/4IHlAZ9bJ82VAd6HUOWFgo81SDq.jpg"
+      "profilePath": "/4IHlAZ9bJ82VAd6HUOWFgo81SDq.jpg",
+      "role": "Leading",
+      "tmdbId": 52891
     },
     {
       "name": "Kris Hitchen",
@@ -1051,7 +1071,8 @@
         "bifa": "X"
       },
       "profilePath": "/7HBX75MKwwoiFnLFMS2YKtiPQIB.jpg",
-      "tmdbId": 2188560
+      "tmdbId": 2188560,
+      "role": "Leading"
     },
     {
       "name": "Dev Patel",
@@ -1060,7 +1081,8 @@
         "bifa": "X"
       },
       "profilePath": "/1g07SUVwZHvKgM1Z7H4RYIEOXcm.jpg",
-      "tmdbId": 76788
+      "tmdbId": 76788,
+      "role": "Leading"
     },
     {
       "name": "Chiwetel Ejiofor",
@@ -1069,14 +1091,16 @@
         "bifa": "X"
       },
       "profilePath": "/kq5DDnqqofoRI0t6ddtRlsJnNPT.jpg",
-      "tmdbId": 5294
+      "tmdbId": 5294,
+      "role": "Supporting"
     },
     {
       "name": "Edlison Manuel Olbera Núñez",
       "film": "Yuli: The Carlos Acosta Story",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "role": "Supporting"
     },
     {
       "name": "Peter Mullan",
@@ -1085,7 +1109,8 @@
         "bifa": "X"
       },
       "profilePath": "/dvu5PWJK6Vv4xnYyMzdMvH73Laj.jpg",
-      "tmdbId": 3064
+      "tmdbId": 3064,
+      "role": "Supporting"
     },
     {
       "name": "Bluey Robinson",
@@ -1094,7 +1119,8 @@
         "bifa": "X"
       },
       "profilePath": "/wd7yL00Y4IJ47hqfawc88d4veB6.jpg",
-      "tmdbId": 2676443
+      "tmdbId": 2676443,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1113,7 +1139,7 @@
       },
       "film": "Judy",
       "role": "Leading",
-      "profilePath": "/u4wQXVYhN9OOimHn5hbWKefdjjG.jpg",
+      "profilePath": "/iNnPqkEF0hPWhmWpjyuLuUdbKN8.jpg",
       "tmdbId": 9137
     },
     {
@@ -1195,8 +1221,9 @@
         "spirit": "X"
       },
       "film": "Diane",
-      "profilePath": "/7DOLMcJRkU44c9K2DZZQqxjLtmo.jpg",
-      "tmdbId": 5960
+      "profilePath": "/zj5ClXZyXrlEUXODXi7Sabsj1DX.jpg",
+      "tmdbId": 5960,
+      "role": "Leading"
     },
     {
       "name": "Ariane Ascaride",
@@ -1221,7 +1248,9 @@
       "film": "The Last Tree",
       "awards": {
         "bifa": "Y"
-      }
+      },
+      "role": "Supporting",
+      "tmdbId": 2604772
     },
     {
       "name": "Scarlett Johansson",
@@ -1263,7 +1292,7 @@
       },
       "film": "Bombshell",
       "role": "Leading",
-      "profilePath": "/ie1KbeYFG5E0GVr1QP7tDNuXvga.jpg",
+      "profilePath": "/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
       "tmdbId": 6885
     },
     {
@@ -1336,7 +1365,8 @@
       },
       "film": "Midsommar",
       "profilePath": "/1Uvfh7xL4U2evkhs0M3C7BbBYFf.jpg",
-      "tmdbId": 1373737
+      "tmdbId": 1373737,
+      "role": "Leading"
     },
     {
       "name": "Kathy Bates",
@@ -1368,7 +1398,8 @@
       },
       "film": "Her Smell",
       "profilePath": "/vZDe22EtLtcHvPr28l4ZM0b7qjG.jpg",
-      "tmdbId": 32798
+      "tmdbId": 32798,
+      "role": "Leading"
     },
     {
       "name": "Alfre Woodard",
@@ -1378,7 +1409,8 @@
       },
       "film": "Clemency",
       "profilePath": "/jaojqEDdOBWfDpQfdWIbvyLDy5z.jpg",
-      "tmdbId": 1981
+      "tmdbId": 1981,
+      "role": "Leading"
     },
     {
       "name": "Taylor Russell",
@@ -1388,7 +1420,8 @@
       },
       "film": "Waves",
       "profilePath": "/3kW1SvpzyOPPZHxbz7cgR7ilmtQ.jpg",
-      "tmdbId": 1353827
+      "tmdbId": 1353827,
+      "role": "Supporting"
     },
     {
       "name": "Ana de Armas",
@@ -1457,7 +1490,8 @@
       },
       "film": "Colewell",
       "profilePath": "/eJszpndpRzrXbSlz7RUlApoTykn.jpg",
-      "tmdbId": 650
+      "tmdbId": 650,
+      "role": "Leading"
     },
     {
       "name": "Hong Chau",
@@ -1466,7 +1500,8 @@
       },
       "film": "Driveways",
       "profilePath": "/yGEw6uiSUBo838HkiCARs4BR40y.jpg",
-      "tmdbId": 1360317
+      "tmdbId": 1360317,
+      "role": "Leading"
     },
     {
       "name": "Lauren \"Lolo\" Spencer",
@@ -1475,7 +1510,8 @@
       },
       "film": "Give Me Liberty",
       "profilePath": "/5Dot27yaI6m4HYhkYDZGQpTA77f.jpg",
-      "tmdbId": 2198941
+      "tmdbId": 2198941,
+      "role": "Supporting"
     },
     {
       "name": "Octavia Spencer",
@@ -1484,7 +1520,8 @@
       },
       "film": "Luce",
       "profilePath": "/zDGydyM1fmvNWzQlTAns9IZjNxT.jpg",
-      "tmdbId": 6944
+      "tmdbId": 6944,
+      "role": "Supporting"
     },
     {
       "name": "Holliday Grainger",
@@ -1493,7 +1530,8 @@
         "bifa": "X"
       },
       "profilePath": "/fHveeGXgEfTZ9slB5OvHDG4LAPw.jpg",
-      "tmdbId": 302165
+      "tmdbId": 302165,
+      "role": "Leading"
     },
     {
       "name": "Sally Hawkins",
@@ -1502,7 +1540,8 @@
         "bifa": "X"
       },
       "profilePath": "/1dtDq82dM2YQ17lBL4ZKPJo5LKw.jpg",
-      "tmdbId": 39658
+      "tmdbId": 39658,
+      "role": "Leading"
     },
     {
       "name": "Vicky Knight",
@@ -1511,7 +1550,8 @@
         "bifa": "X"
       },
       "profilePath": "/yeXcUs3GfHk6a0RQmkb3L75yANk.jpg",
-      "tmdbId": 2146380
+      "tmdbId": 2146380,
+      "role": "Leading"
     },
     {
       "name": "Jessica Barden",
@@ -1520,7 +1560,8 @@
         "bifa": "X"
       },
       "profilePath": "/yff76hxi2Y2yjezWZQ7jAWmbeGk.jpg",
-      "tmdbId": 550552
+      "tmdbId": 550552,
+      "role": "Supporting"
     },
     {
       "name": "Elizabeth Debicki",
@@ -1528,8 +1569,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/nTTnQVTn13Ve4ifjRY9v8kVc99w.jpg",
-      "tmdbId": 1133349
+      "profilePath": "/uszKiJ85lXmbNpUZ4n8dQg9OtPn.jpg",
+      "tmdbId": 1133349,
+      "role": "Supporting"
     },
     {
       "name": "Tilda Swinton",
@@ -1538,7 +1580,8 @@
         "bifa": "X"
       },
       "profilePath": "/dzjT4LKgs7eOma84GsPy78DsGNH.jpg",
-      "tmdbId": 3063
+      "tmdbId": 3063,
+      "role": "Supporting"
     },
     {
       "name": "Julie Walters",
@@ -1547,7 +1590,8 @@
         "bifa": "X"
       },
       "profilePath": "/bCTkV2OUgzbJdQEoCk3GesE4DXq.jpg",
-      "tmdbId": 477
+      "tmdbId": 477,
+      "role": "Supporting"
     }
   ]
 }

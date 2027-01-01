@@ -335,7 +335,7 @@ KNOWN_GENDER = {
     # 2025 Spirit — Supporting Performance
     'Zoey Deutch': 1, 'Kirsten Dunst': 1, 'Rebecca Hall': 1,
     'Nina Hoss': 1, 'Archie Madekwe': 2, 'Kali Reis': 1,
-    'Jacob Tremblay': 2, 'Haipeng Xu': 2,
+    'Jacob Tremblay': 2, 'Haipeng Xu': 1,
     # 2025 Spirit — Best Lead (gendered fallback)
     'Kathleen Chalfant': 1, 'Keke Palmer': 1, 'Jane Levy': 1,
     # 2026 Gotham — Lead / Supporting Performance

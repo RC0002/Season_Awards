@@ -13,7 +13,7 @@
         "pga": "Y",
         "lafca": "Y",
         "adg": "Y",
-        "wga": "X",
+        "wga": "Y",
         "gotham": "Y",
         "nyfcc": "Y"
       },
@@ -46,7 +46,7 @@
         "pga": "X",
         "lafca": "X",
         "adg": "X",
-        "wga": "X"
+        "wga": "Y"
       },
       "genre": "Drama",
       "posterPath": "/useGH8nfwlaHK44IWEZdUYJOE2N.jpg",
@@ -195,16 +195,16 @@
       "awards": {
         "afi": "Y"
       },
-      "posterPath": "/hHDeg5JJ8tTj3WQJM9ZCXyizqRz.jpg",
-      "tmdbId": 1086062
+      "posterPath": "/oN20MLvoLv14whAss05V3ETBu0p.jpg",
+      "tmdbId": 34653
     },
     {
       "name": "Sugar",
       "awards": {
         "afi": "Y"
       },
-      "posterPath": "/3HBHOND87pMxzTezCKaBBujUVM2.jpg",
-      "tmdbId": 582032
+      "posterPath": "/ldiKnTAt8pBB3rY6HQI4QZt6r7n.jpg",
+      "tmdbId": 17003
     },
     {
       "name": "Where the Wild Things Are",
@@ -220,8 +220,8 @@
       "awards": {
         "venice": "Y"
       },
-      "posterPath": "/6uORNAUCygv0b1fGsDaf8gD3DvJ.jpg",
-      "tmdbId": 1340687
+      "posterPath": "/ulWjW1KhMLHwWJ97593reBhnXlv.jpg",
+      "tmdbId": 32084
     },
     {
       "name": "The White Ribbon",
@@ -237,8 +237,8 @@
       "awards": {
         "adg": "Y"
       },
-      "posterPath": "/peRJ7zYpwuDTEg8Ke71LDK1Wr5L.jpg",
-      "tmdbId": 295301
+      "posterPath": "/momkKuWburNTqKBF6ez7rvhYVhE.jpg",
+      "tmdbId": 10528
     },
     {
       "name": "Moon",
@@ -267,8 +267,8 @@
         "critics": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/slZwqI4PeXgU6GAOgPkHTfvX62o.jpg",
-      "tmdbId": 1407459
+      "posterPath": "/bSxdTXktgPQPNwlkQ0DZtuAJXlb.jpg",
+      "tmdbId": 10197
     },
     {
       "name": "District 9",
@@ -392,8 +392,8 @@
       "awards": {
         "gotham": "X"
       },
-      "posterPath": "/vjLtYULEUDKzfEQZ4HbAHjPLiC1.jpg",
-      "tmdbId": 100080
+      "posterPath": "/1JeiuLk0xBHgc4tX0FxoZYb0OpV.jpg",
+      "tmdbId": 27567
     },
     {
       "name": "The Last Station",
@@ -512,7 +512,8 @@
       "awards": {
         "bifa": "Y"
       },
-      "profilePath": "/ol6skeUdmRIB2eZDq3YJpJjY4P3.jpg"
+      "profilePath": "/ol6skeUdmRIB2eZDq3YJpJjY4P3.jpg",
+      "tmdbId": 71082
     },
     {
       "name": "Quentin Tarantino",
@@ -589,7 +590,8 @@
         "spirit": "X"
       },
       "film": "Two Lovers",
-      "profilePath": "/f71NPeBgPfqKWYrHzLgoZDPOqwB.jpg"
+      "profilePath": "/f71NPeBgPfqKWYrHzLgoZDPOqwB.jpg",
+      "tmdbId": 20561
     },
     {
       "name": "Michael Hoffman",
@@ -597,7 +599,8 @@
         "spirit": "X"
       },
       "film": "The Last Station",
-      "profilePath": "/vi8H1gOWrpT1EtqPOnJ8QeEsSLU.jpg"
+      "profilePath": "/yOp48q7mgtAkdlEkVc6AIoxtOGa.jpg",
+      "tmdbId": 52405
     },
     {
       "name": "Armando Iannucci",
@@ -614,8 +617,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/qNNp4wnRAPXfp8lM5PxTC2swFDM.jpg",
-      "tmdbId": 1402905
+      "profilePath": "/wPdhCul9E70ndO2DDCgqt3uOBGN.jpg",
+      "tmdbId": 81850
     },
     {
       "name": "Jane Campion",
@@ -641,7 +644,7 @@
         "lafca": "Y",
         "spirit": "Y"
       },
-      "profilePath": "/6ItMc51AeORUz6iIQxGnX3HEZaB.jpg",
+      "profilePath": "/xms1RAY6q7Lzp7wNeRCB0kzhucn.jpg",
       "tmdbId": 1229
     },
     {
@@ -748,16 +751,18 @@
         "bifa": "Y"
       },
       "profilePath": "/32pesf3nGyLOQEVrhsFHpdbbMli.jpg",
-      "tmdbId": 2524
+      "tmdbId": 2524,
+      "role": "Leading"
     },
     {
       "name": "John Henshaw",
-      "film": "Looking",
+      "film": "Looking for Eric",
       "awards": {
         "bifa": "Y"
       },
       "profilePath": "/tccV2fiYQujBGk7KDpRJfYgM7lQ.jpg",
-      "tmdbId": 83816
+      "tmdbId": 83816,
+      "role": "Supporting"
     },
     {
       "name": "Stanley Tucci",
@@ -865,7 +870,7 @@
       },
       "film": "(500) Days of Summer",
       "role": "Leading",
-      "profilePath": "/z2FA8js799xqtfiFjBTicFYdfk.jpg",
+      "profilePath": "/dhv9f3AaozOjpvjAwVzOWlmmT2V.jpg",
       "tmdbId": 24045
     },
     {
@@ -926,7 +931,8 @@
         "lafca": "X"
       },
       "profilePath": "/r5bEXZBOSA89SZvv4jjqa4iSgst.jpg",
-      "tmdbId": 12982
+      "tmdbId": 12982,
+      "role": "Leading"
     },
     {
       "name": "Souléymane Sy Savané",
@@ -935,7 +941,8 @@
       },
       "film": "Goodbye Solo",
       "profilePath": "/3tLQdOd0wraGcwrVwtBQsdXHn3t.jpg",
-      "tmdbId": 87466
+      "tmdbId": 87466,
+      "role": "Leading"
     },
     {
       "name": "Adam Scott",
@@ -944,7 +951,8 @@
       },
       "film": "The Vicious Kind",
       "profilePath": "/b82C29R6fGiPoqIglQ4lzS6q2YX.jpg",
-      "tmdbId": 36801
+      "tmdbId": 36801,
+      "role": "Leading"
     },
     {
       "name": "Jemaine Clement",
@@ -953,7 +961,8 @@
       },
       "film": "Gentlemen Broncos",
       "profilePath": "/6eiNbeurpHb2fxIeT0RrJ0wRI25.jpg",
-      "tmdbId": 55936
+      "tmdbId": 55936,
+      "role": "Supporting"
     },
     {
       "name": "Ray McKinnon",
@@ -962,7 +971,8 @@
       },
       "film": "That Evening Sun",
       "profilePath": "/nZSmJVTSq2eEcE4FeEoKVNYUGM9.jpg",
-      "tmdbId": 1472
+      "tmdbId": 1472,
+      "role": "Supporting"
     },
     {
       "name": "Aaron Johnson",
@@ -971,7 +981,8 @@
         "bifa": "X"
       },
       "profilePath": "/pFtHhih2XEaFaD3qOFyQW6q83br.jpg",
-      "tmdbId": 27428
+      "tmdbId": 27428,
+      "role": "Leading"
     },
     {
       "name": "Sam Rockwell",
@@ -980,7 +991,8 @@
         "bifa": "X"
       },
       "profilePath": "/afYhNpLwpa65Yy0Q0g00FNFhzx5.jpg",
-      "tmdbId": 6807
+      "tmdbId": 6807,
+      "role": "Leading"
     },
     {
       "name": "Jim Broadbent",
@@ -989,7 +1001,8 @@
         "bifa": "X"
       },
       "profilePath": "/jTyvGwwR1NFpvgDhcmuWZCM241w.jpg",
-      "tmdbId": 388
+      "tmdbId": 388,
+      "role": "Supporting"
     },
     {
       "name": "Michael Fassbender",
@@ -998,7 +1011,8 @@
         "bifa": "X"
       },
       "profilePath": "/xvbnUiB2ZBR3QIt595OzNy657Vw.jpg",
-      "tmdbId": 17288
+      "tmdbId": 17288,
+      "role": "Supporting"
     },
     {
       "name": "Tom Hollander",
@@ -1007,7 +1021,8 @@
         "bifa": "X"
       },
       "profilePath": "/cqZiJsImFZ6TaeShRRg49AZ9TyT.jpg",
-      "tmdbId": 2441
+      "tmdbId": 2441,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1090,10 +1105,11 @@
     },
     {
       "name": "Ksenia Rappoport",
-      "film": "La doppia ora",
+      "film": "The Double Hour",
       "awards": {
         "venice": "Y"
-      }
+      },
+      "tmdbId": 2498856
     },
     {
       "name": "Charlotte Gainsbourg",
@@ -1111,7 +1127,8 @@
       },
       "film": "Séraphine",
       "profilePath": "/hh5gwfxXuvAqljjiJ3IsJlFO0QU.jpg",
-      "tmdbId": 2415
+      "tmdbId": 2415,
+      "role": "Leading"
     },
     {
       "name": "Anna Kendrick",
@@ -1276,7 +1293,7 @@
     {
       "name": "Marion Cotillard",
       "film": "Nine",
-      "role": "Supporting",
+      "role": "Leading",
       "awards": {
         "critics": "X",
         "gg": "X"
@@ -1302,14 +1319,17 @@
       },
       "film": "Downloading Nancy",
       "profilePath": "/it1f5mxiGIWO0DzTBfwtLTjphZb.jpg",
-      "tmdbId": 49
+      "tmdbId": 49,
+      "role": "Leading"
     },
     {
       "name": "Nisreen Faour",
       "awards": {
         "spirit": "X"
       },
-      "film": "Amreeka"
+      "film": "Amreeka",
+      "role": "Leading",
+      "tmdbId": 103003
     },
     {
       "name": "Gwyneth Paltrow",
@@ -1318,7 +1338,8 @@
       },
       "film": "Two Lovers",
       "profilePath": "/8x3jpWD7DEvyMXO1FOjwNdd1UZT.jpg",
-      "tmdbId": 12052
+      "tmdbId": 12052,
+      "role": "Leading"
     },
     {
       "name": "Dina Korzun",
@@ -1327,7 +1348,8 @@
       },
       "film": "Cold Souls",
       "profilePath": "/5XbahZTLwv3xOrRi5BG1mhyQ5Am.jpg",
-      "tmdbId": 105668
+      "tmdbId": 105668,
+      "role": "Supporting"
     },
     {
       "name": "Natalie Press",
@@ -1336,7 +1358,8 @@
       },
       "film": "Fifty Dead Men Walking",
       "profilePath": "/qE9GG6I2tyxIvHwWUW1wOt1Rgt3.jpg",
-      "tmdbId": 37983
+      "tmdbId": 37983,
+      "role": "Supporting"
     },
     {
       "name": "Mia Wasikowska",
@@ -1345,7 +1368,8 @@
       },
       "film": "That Evening Sun",
       "profilePath": "/xOYlAZsLwFZ0gNHLnt1Hzuo2yqN.jpg",
-      "tmdbId": 76070
+      "tmdbId": 76070,
+      "role": "Supporting"
     },
     {
       "name": "Abbie Cornish",
@@ -1354,7 +1378,8 @@
         "bifa": "X"
       },
       "profilePath": "/dgbIbPhVEyWIz0HIuaLGrH6BUEz.jpg",
-      "tmdbId": 37260
+      "tmdbId": 37260,
+      "role": "Leading"
     },
     {
       "name": "Katie Jarvis",
@@ -1363,7 +1388,8 @@
         "bifa": "X"
       },
       "profilePath": "/afll1BEx7eGFt1LqLYhxs2gnTbp.jpg",
-      "tmdbId": 91643
+      "tmdbId": 91643,
+      "role": "Leading"
     },
     {
       "name": "Sophie Okonedo",
@@ -1372,7 +1398,8 @@
         "bifa": "X"
       },
       "profilePath": "/oMZmk0q04ly3ztD8Us4f1yfPyF1.jpg",
-      "tmdbId": 2598
+      "tmdbId": 2598,
+      "role": "Leading"
     },
     {
       "name": "Kerry Fox",
@@ -1381,7 +1408,8 @@
         "bifa": "X"
       },
       "profilePath": "/qTN8PjqgOdICj6egcAhJ7qXfEk1.jpg",
-      "tmdbId": 17258
+      "tmdbId": 17258,
+      "role": "Supporting"
     },
     {
       "name": "Kierston Wareing",
@@ -1389,8 +1417,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/lcPlix0o1cQxOWG0YbeshdvGzfj.jpg",
-      "tmdbId": 8309
+      "profilePath": "/jJMd0s6Hy2JMAl8IEWW1J5KmFx7.jpg",
+      "tmdbId": 8309,
+      "role": "Supporting"
     },
     {
       "name": "Rosamund Pike",
@@ -1399,7 +1428,8 @@
         "bifa": "X"
       },
       "profilePath": "/s9i4XoHTgtskbralOtnraEueU2M.jpg",
-      "tmdbId": 10882
+      "tmdbId": 10882,
+      "role": "Supporting"
     }
   ]
 }

@@ -92,8 +92,8 @@
         "lafca": "Y",
         "adg": "X"
       },
-      "posterPath": "/7x5Fmqd0l01Afir84v9z5lwXwoA.jpg",
-      "tmdbId": 1361358
+      "posterPath": "/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
+      "tmdbId": 10681
     },
     {
       "name": "Frost/Nixon",
@@ -120,8 +120,8 @@
         "gotham": "Y",
         "spirit": "X"
       },
-      "posterPath": "/gg7lXEUTqnCBnkmlJsBmBaDhEb3.jpg",
-      "tmdbId": 960304
+      "posterPath": "/6wsrP3rtxJlbS8EGwldLIkCXtWs.jpg",
+      "tmdbId": 10183
     },
     {
       "name": "Gran Torino",
@@ -188,17 +188,17 @@
       "awards": {
         "nbr": "Y"
       },
-      "posterPath": "/60tQXho1pIxH4tCfArJ80u6I82h.jpg",
-      "tmdbId": 179798
+      "posterPath": "/kEF847cC9yAkgoeEZPQwnF08p6p.jpg",
+      "tmdbId": 13813
     },
     {
-      "name": "Palme d'Or",
+      "name": "The Class",
       "awards": {
         "cannes": "Y"
       },
       "note": "Director: Laurent Cantet",
-      "posterPath": "/nXLVbWPax4xGWMM4HxYyEfmKFZc.jpg",
-      "tmdbId": 1477765
+      "tmdbId": 8841,
+      "posterPath": "/8yFgK1YgfrnbsRXTg4Hko98nIUt.jpg"
     },
     {
       "name": "Kung Fu Panda",
@@ -247,7 +247,8 @@
         "gotham": "X",
         "spirit": "X"
       },
-      "posterPath": "/rjMhIWlNRiAJ5ie88PwuvdRmbs9.jpg"
+      "posterPath": "/rjMhIWlNRiAJ5ie88PwuvdRmbs9.jpg",
+      "tmdbId": 25112
     },
     {
       "name": "The Visitor",
@@ -255,8 +256,8 @@
         "gotham": "X",
         "wga": "X"
       },
-      "posterPath": "/i9XJG3iSUpAO3YAzlejNGLNzfdl.jpg",
-      "tmdbId": 231690
+      "posterPath": "/9XRRSD7swlYrGBhZ8vOR2yngIKZ.jpg",
+      "tmdbId": 12473
     },
     {
       "name": "Revolutionary Road",
@@ -273,8 +274,8 @@
         "gg": "X"
       },
       "genre": "Comedy",
-      "posterPath": "/kKMFum83Lf6upDBr74dCclHJlOY.jpg",
-      "tmdbId": 649523
+      "posterPath": "/sO9ZZsqDfreFxiCPrUuBYeqsAHi.jpg",
+      "tmdbId": 10503
     },
     {
       "name": "Mamma Mia!",
@@ -322,8 +323,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/c90ogtGY5k90D38ynTUBu3KWWMp.jpg",
-      "tmdbId": 173672
+      "posterPath": "/84HdTM39G2MzyTl8N9R0wVU9I5b.jpg",
+      "tmdbId": 10360
     },
     {
       "name": "Man on Wire",
@@ -428,7 +429,8 @@
         "spirit": "Y"
       },
       "film": "The Visitor",
-      "profilePath": "/cEA6cxG3AiH0hUzFH9mUQQVy20O.jpg"
+      "profilePath": "/cEA6cxG3AiH0hUzFH9mUQQVy20O.jpg",
+      "tmdbId": 17867
     },
     {
       "name": "Ron Howard",
@@ -523,10 +525,11 @@
     },
     {
       "name": "Mark Herman",
-      "film": "The Boy",
+      "film": "The Boy in the Striped Pyjamas",
       "awards": {
         "bifa": "X"
-      }
+      },
+      "tmdbId": 55299
     },
     {
       "name": "Ramin Bahrani",
@@ -691,7 +694,8 @@
         "bifa": "Y"
       },
       "profilePath": "/xvbnUiB2ZBR3QIt595OzNy657Vw.jpg",
-      "tmdbId": 17288
+      "tmdbId": 17288,
+      "role": "Leading"
     },
     {
       "name": "Eddie Marsan",
@@ -701,7 +705,8 @@
       },
       "film": "Happy-Go-Lucky",
       "profilePath": "/9atfOgIxhfOKvv2be8HEp6SzOct.jpg",
-      "tmdbId": 1665
+      "tmdbId": 1665,
+      "role": "Supporting"
     },
     {
       "name": "Frank Langella",
@@ -798,7 +803,7 @@
     {
       "name": "Brendan Gleeson",
       "film": "In Bruges",
-      "role": "Supporting",
+      "role": "Leading",
       "awards": {
         "bafta": "X",
         "gg": "X",
@@ -847,7 +852,8 @@
         "bifa": "X"
       },
       "profilePath": "/u29BOqiV5GCQ8k8WUJM50i9xlBf.jpg",
-      "tmdbId": 5469
+      "tmdbId": 5469,
+      "role": "Supporting"
     },
     {
       "name": "Michael Shannon",
@@ -896,7 +902,8 @@
         "bifa": "X"
       },
       "profilePath": "/1uP9RaX7BGVx7XGTEmwObBJJzsC.jpg",
-      "tmdbId": 53240
+      "tmdbId": 53240,
+      "role": "Leading"
     },
     {
       "name": "Thomas Turgoose",
@@ -905,7 +912,8 @@
         "bifa": "X"
       },
       "profilePath": "/3PsCUvclNzVrjDGg69Q3blw83ei.jpg",
-      "tmdbId": 70517
+      "tmdbId": 70517,
+      "role": "Leading"
     },
     {
       "name": "Liam Cunningham",
@@ -914,7 +922,8 @@
         "bifa": "X"
       },
       "profilePath": "/ljmFT9zYqh4k2bmEcNU6rxoE7fW.jpg",
-      "tmdbId": 15498
+      "tmdbId": 15498,
+      "role": "Supporting"
     },
     {
       "name": "Daniel Mays",
@@ -922,8 +931,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/2qmA5mXnhA7Nelu2BTbJTvzq35u.jpg",
-      "tmdbId": 1670
+      "profilePath": "/nJMTSoRZeUCpSTQu1xf8wqhvLwC.jpg",
+      "tmdbId": 1670,
+      "role": "Supporting"
     },
     {
       "name": "Jeremy Renner",
@@ -932,7 +942,8 @@
       },
       "film": "The Hurt Locker",
       "profilePath": "/yB84D1neTYXfWBaV0QOE9RF2VCu.jpg",
-      "tmdbId": 17604
+      "tmdbId": 17604,
+      "role": "Leading"
     },
     {
       "name": "Anthony Mackie",
@@ -941,7 +952,8 @@
       },
       "film": "The Hurt Locker",
       "profilePath": "/kfTwOYr3iUucmYz8kPjhYy07G2Z.jpg",
-      "tmdbId": 53650
+      "tmdbId": 53650,
+      "role": "Supporting"
     },
     {
       "name": "Charlie McDermott",
@@ -950,14 +962,17 @@
       },
       "film": "Frozen River",
       "profilePath": "/7kQgcZkQ88cZOQBpjFzzqheoGT9.jpg",
-      "tmdbId": 64135
+      "tmdbId": 64135,
+      "role": "Supporting"
     },
     {
       "name": "Jim Myron Ross",
       "awards": {
         "spirit": "X"
       },
-      "film": "Ballast"
+      "film": "Ballast",
+      "role": "Supporting",
+      "tmdbId": 93180
     },
     {
       "name": "Haaz Sleiman",
@@ -965,8 +980,9 @@
         "spirit": "X"
       },
       "film": "The Visitor",
-      "profilePath": "/vhNbQ8BTP6wK2jArwv2bwbuN31t.jpg",
-      "tmdbId": 82103
+      "profilePath": "/m5ROjCdfCq9c0xc6ZhLdDQAqqV8.jpg",
+      "tmdbId": 82103,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1019,7 +1035,8 @@
       },
       "film": "Elegy",
       "profilePath": "/2Lbc8QXgHik1D1saPqQ5qEWwUEh.jpg",
-      "tmdbId": 955
+      "tmdbId": 955,
+      "role": "Supporting"
     },
     {
       "name": "Anne Hathaway",
@@ -1033,7 +1050,7 @@
         "critics": "Y",
         "spirit": "X"
       },
-      "profilePath": "/nbccV2pMoyLTCeg5DQip24Eq0Jp.jpg",
+      "profilePath": "/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg",
       "tmdbId": 1813
     },
     {
@@ -1093,8 +1110,8 @@
       "awards": {
         "venice": "Y"
       },
-      "profilePath": "/y2HdZG6BMpNk1yosiTw7aP9AXmy.jpg",
-      "tmdbId": 38243
+      "profilePath": "/yxy0yaSu7Zk7gecvjRJ55TBTze8.jpg",
+      "tmdbId": 19068
     },
     {
       "name": "Sandra Corveloni",
@@ -1107,12 +1124,13 @@
     },
     {
       "name": "Vera Farmiga",
-      "film": "The Boy",
+      "film": "The Boy in the Striped Pyjamas",
       "awards": {
         "bifa": "Y"
       },
       "profilePath": "/5Vs7huBmTKftwlsc2BPAntyaQYj.jpg",
-      "tmdbId": 21657
+      "tmdbId": 21657,
+      "role": "Leading"
     },
     {
       "name": "Vera Farmiga",
@@ -1131,7 +1149,8 @@
         "bifa": "Y"
       },
       "profilePath": "/fxEhggKYX4PfaiqOg5efGzRTlkL.jpg",
-      "tmdbId": 65444
+      "tmdbId": 65444,
+      "role": "Supporting"
     },
     {
       "name": "Angelina Jolie",
@@ -1217,7 +1236,8 @@
         "bifa": "X"
       },
       "profilePath": "/axksw0vAjBPSW02ZqpcC0V8rPD7.jpg",
-      "tmdbId": 5470
+      "tmdbId": 5470,
+      "role": "Supporting"
     },
     {
       "name": "Freida Pinto",
@@ -1276,7 +1296,8 @@
         "bifa": "X"
       },
       "profilePath": "/xVrrH7dAoeotune3TWjv5Tr3F3U.jpg",
-      "tmdbId": 7056
+      "tmdbId": 7056,
+      "role": "Supporting"
     },
     {
       "name": "Cate Blanchett",
@@ -1305,7 +1326,8 @@
         "bifa": "X"
       },
       "profilePath": "/gof8bWW9E7MH30GpvA97PwGiIuu.jpg",
-      "tmdbId": 17521
+      "tmdbId": 17521,
+      "role": "Leading"
     },
     {
       "name": "Samantha Morton",
@@ -1314,7 +1336,8 @@
         "bifa": "X"
       },
       "profilePath": "/v84b7MENeD9rwX6xTD7fSdhSOC9.jpg",
-      "tmdbId": 2206
+      "tmdbId": 2206,
+      "role": "Leading"
     },
     {
       "name": "Keira Knightley",
@@ -1323,7 +1346,8 @@
         "bifa": "X"
       },
       "profilePath": "/bRC1B2VwV0wK3ElciFAK6QZf2wD.jpg",
-      "tmdbId": 116
+      "tmdbId": 116,
+      "role": "Leading"
     },
     {
       "name": "Hayley Atwell",
@@ -1332,7 +1356,8 @@
         "bifa": "X"
       },
       "profilePath": "/x57wXHexIjD2ywly9cRA4rov7cu.jpg",
-      "tmdbId": 39459
+      "tmdbId": 39459,
+      "role": "Supporting"
     },
     {
       "name": "Sienna Miller",
@@ -1341,7 +1366,8 @@
         "bifa": "X"
       },
       "profilePath": "/ygv1xVsgLlfCG1DJD0cuRmZqM1V.jpg",
-      "tmdbId": 23459
+      "tmdbId": 23459,
+      "role": "Supporting"
     },
     {
       "name": "Summer Bishil",
@@ -1350,7 +1376,8 @@
       },
       "film": "Towelhead",
       "profilePath": "/TAN5tk54w5JDtz03gg3BWwOR1C.jpg",
-      "tmdbId": 73336
+      "tmdbId": 73336,
+      "role": "Leading"
     },
     {
       "name": "Tarra Riggs",
@@ -1359,7 +1386,8 @@
       },
       "film": "Ballast",
       "profilePath": "/pL4UPHl6xkoFR9lzV7EYWkZ07K4.jpg",
-      "tmdbId": 93181
+      "tmdbId": 93181,
+      "role": "Leading"
     },
     {
       "name": "Michelle Williams",
@@ -1368,7 +1396,8 @@
       },
       "film": "Wendy and Lucy",
       "profilePath": "/jn3BVMVbIptz2gc6Fhxo1qwJVvW.jpg",
-      "tmdbId": 1812
+      "tmdbId": 1812,
+      "role": "Leading"
     },
     {
       "name": "Rosemarie DeWitt",
@@ -1377,7 +1406,8 @@
       },
       "film": "Rachel Getting Married",
       "profilePath": "/44sxIdGtYN24R14OmnZbCpcd8J8.jpg",
-      "tmdbId": 14892
+      "tmdbId": 14892,
+      "role": "Supporting"
     },
     {
       "name": "Rosie Perez",
@@ -1386,7 +1416,8 @@
       },
       "film": "The Take",
       "profilePath": "/gITXAn0inTa9wELgvbONxiw1PWz.jpg",
-      "tmdbId": 4810
+      "tmdbId": 4810,
+      "role": "Supporting"
     },
     {
       "name": "Misty Upham",
@@ -1395,7 +1426,8 @@
       },
       "film": "Frozen River",
       "profilePath": "/yvr78I7rkKDQAAZy0XquyPWrFSv.jpg",
-      "tmdbId": 64136
+      "tmdbId": 64136,
+      "role": "Supporting"
     },
     {
       "name": "Debra Winger",
@@ -1404,7 +1436,8 @@
       },
       "film": "Rachel Getting Married",
       "profilePath": "/iHZ2mZHEaNYFhEpnSguk043SKVE.jpg",
-      "tmdbId": 26513
+      "tmdbId": 26513,
+      "role": "Supporting"
     }
   ]
 }

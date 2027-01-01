@@ -145,8 +145,8 @@
         "nyfcc": "Y"
       },
       "genre": "Drama",
-      "posterPath": "/z2epoeGzT4RMhj0G1AaNXNxDzYa.jpg",
-      "tmdbId": 1387514
+      "posterPath": "/cJeled7EyPdur6TnCA5GYg0UVna.jpg",
+      "tmdbId": 258480
     },
     {
       "name": "Sicario",
@@ -220,8 +220,8 @@
         "critics": "X",
         "pga": "X"
       },
-      "posterPath": "/eqVRQcGhl1CRRjjct78tRR2SPrk.jpg",
-      "tmdbId": 291678
+      "posterPath": "/cs7W8j5lI7qzRW6tKSj9p1Q0Ze7.jpg",
+      "tmdbId": 167073
     },
     {
       "name": "Trumbo",
@@ -342,8 +342,8 @@
       "awards": {
         "adg": "X"
       },
-      "posterPath": "/1RICxzeoNCAO5NpcRMIgg1XT6fm.jpg",
-      "tmdbId": 1234821
+      "posterPath": "/bkXjL03yWPmiuFqxWEp4zSYVZBY.jpg",
+      "tmdbId": 135397
     },
     {
       "name": "Tomorrowland",
@@ -399,8 +399,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/nCSMHZR94JyDCbjNxyxg0FIJZkY.jpg",
-      "tmdbId": 225671
+      "posterPath": "/qL0RepWSNUuZoeDXfyhqowVYhrn.jpg",
+      "tmdbId": 331781
     },
     {
       "name": "The Lobster",
@@ -415,8 +415,8 @@
       "awards": {
         "bifa": "X"
       },
-      "posterPath": "/bIL16flakUTXG1RGiIjDLkVFDJX.jpg",
-      "tmdbId": 649930
+      "posterPath": "/a5NEpil29Uns1wEYF8k99qVgj1T.jpg",
+      "tmdbId": 225728
     }
   ],
   "best-director": [
@@ -456,7 +456,8 @@
         "spirit": "Y"
       },
       "film": "Spotlight",
-      "profilePath": "/cEA6cxG3AiH0hUzFH9mUQQVy20O.jpg"
+      "profilePath": "/cEA6cxG3AiH0hUzFH9mUQQVy20O.jpg",
+      "tmdbId": 17867
     },
     {
       "name": "Ridley Scott",
@@ -548,7 +549,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/pJAv105SAZiQ3lGY2wGURz4bENp.jpg"
+      "profilePath": "/pJAv105SAZiQ3lGY2wGURz4bENp.jpg",
+      "tmdbId": 586002
     },
     {
       "name": "Asif Kapadia",
@@ -639,7 +641,7 @@
         "nyfcc": "Y"
       },
       "film": "Bridge of Spies",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/bztEZRyXrvW3Pg1fexNASXlZrq7.jpg",
       "tmdbId": 40900
     },
@@ -666,7 +668,7 @@
         "spirit": "Y"
       },
       "film": "Beasts of No Nation",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/be1bVF7qGX91a6c5WeRPs5pKXln.jpg",
       "tmdbId": 17605
     },
@@ -678,7 +680,7 @@
         "critics": "Y"
       },
       "film": "Creed",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/gn3pDWthJqR0VDYGViGD3048og7.jpg",
       "tmdbId": 16483
     },
@@ -704,7 +706,8 @@
         "bifa": "X"
       },
       "profilePath": "/xvbnUiB2ZBR3QIt595OzNy657Vw.jpg",
-      "tmdbId": 17288
+      "tmdbId": 17288,
+      "role": "Leading"
     },
     {
       "name": "Michael Shannon",
@@ -717,7 +720,7 @@
         "spirit": "X"
       },
       "film": "99 Homes",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/6mMczfjM8CiS1WuBOgo5Xom1TcR.jpg",
       "tmdbId": 335
     },
@@ -730,7 +733,7 @@
         "spirit": "X"
       },
       "film": "Love & Mercy",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/zEJJsm0z07EPNl2Pi1h67xuCmcA.jpg",
       "tmdbId": 17142
     },
@@ -759,7 +762,8 @@
         "bifa": "Y"
       },
       "profilePath": "/32pesf3nGyLOQEVrhsFHpdbbMli.jpg",
-      "tmdbId": 2524
+      "tmdbId": 2524,
+      "role": "Leading"
     },
     {
       "name": "Tom Hardy",
@@ -779,7 +783,8 @@
         "bifa": "Y"
       },
       "profilePath": "/ctPPJu5ZYDZr1IPmzoNpezczrm0.jpg",
-      "tmdbId": 2039
+      "tmdbId": 2039,
+      "role": "Supporting"
     },
     {
       "name": "Abraham Attah",
@@ -788,7 +793,8 @@
       },
       "film": "Beasts of No Nation",
       "profilePath": "/8r5GdE98NDuj8hMJktXtFWVtxxl.jpg",
-      "tmdbId": 1421427
+      "tmdbId": 1421427,
+      "role": "Leading"
     },
     {
       "name": "Bryan Cranston",
@@ -827,7 +833,7 @@
         "sag": "X"
       },
       "film": "The Big Short",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/7Pxez9J8fuPd2Mn9kex13YALrCQ.jpg",
       "tmdbId": 3894
     },
@@ -872,7 +878,8 @@
       },
       "film": "James White",
       "profilePath": "/qWmlTycQb3yXaGhxPb6LCyaDjqh.jpg",
-      "tmdbId": 984629
+      "tmdbId": 984629,
+      "role": "Leading"
     },
     {
       "name": "Kevin Corrigan",
@@ -882,7 +889,8 @@
       },
       "film": "Results",
       "profilePath": "/obSUGc68mQDvFONalMg25Xw5GZM.jpg",
-      "tmdbId": 18472
+      "tmdbId": 18472,
+      "role": "Supporting"
     },
     {
       "name": "Will Smith",
@@ -941,7 +949,8 @@
       },
       "film": "Son of Saul",
       "profilePath": "/3XrYcL5wC1wQnmqJautgZK3XuiM.jpg",
-      "tmdbId": 1454942
+      "tmdbId": 1454942,
+      "role": "Leading"
     },
     {
       "name": "Peter Sarsgaard",
@@ -950,7 +959,8 @@
       },
       "film": "Experimenter",
       "profilePath": "/5UANyM4co2nwYPgSEmGeNlZRm7V.jpg",
-      "tmdbId": 133
+      "tmdbId": 133,
+      "role": "Leading"
     },
     {
       "name": "Tom Courtenay",
@@ -958,8 +968,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/3nKRbZbT0TNaneYyTaQKyTxhXUG.jpg",
-      "tmdbId": 14011
+      "profilePath": "/1pEAcscA1GqqZ15ybXF3h9gMss1.jpg",
+      "tmdbId": 14011,
+      "role": "Leading"
     },
     {
       "name": "Colin Farrell",
@@ -968,7 +979,8 @@
         "bifa": "X"
       },
       "profilePath": "/oyQVfpowL9eSudYhwoPGkd9WxS7.jpg",
-      "tmdbId": 72466
+      "tmdbId": 72466,
+      "role": "Leading"
     },
     {
       "name": "Tom Hiddleston",
@@ -977,7 +989,8 @@
         "bifa": "X"
       },
       "profilePath": "/mclHxMm8aPlCPKptP67257F5GPo.jpg",
-      "tmdbId": 91606
+      "tmdbId": 91606,
+      "role": "Leading"
     },
     {
       "name": "Luke Evans",
@@ -986,7 +999,8 @@
         "bifa": "X"
       },
       "profilePath": "/qUkYJcrDc4M0LHNYASs30luFvw0.jpg",
-      "tmdbId": 114019
+      "tmdbId": 114019,
+      "role": "Supporting"
     },
     {
       "name": "Domhnall Gleeson",
@@ -995,7 +1009,8 @@
         "bifa": "X"
       },
       "profilePath": "/uDbwncuKlqL0fAuucXSvgakJDrc.jpg",
-      "tmdbId": 93210
+      "tmdbId": 93210,
+      "role": "Supporting"
     },
     {
       "name": "Sean Harris",
@@ -1004,7 +1019,8 @@
         "bifa": "X"
       },
       "profilePath": "/jouyaTu0UuZMNBrADRRkCQX1VX1.jpg",
-      "tmdbId": 16702
+      "tmdbId": 16702,
+      "role": "Supporting"
     },
     {
       "name": "Ben Whishaw",
@@ -1013,7 +1029,8 @@
         "bifa": "X"
       },
       "profilePath": "/2GBtQ6scGeSHkX1urOP1EJbmksx.jpg",
-      "tmdbId": 17064
+      "tmdbId": 17064,
+      "role": "Supporting"
     },
     {
       "name": "Ben Mendelsohn",
@@ -1022,7 +1039,8 @@
       },
       "film": "Mississippi Grind",
       "profilePath": "/pA9mu9D2IolVA0v2Yo0tJm6uUyI.jpg",
-      "tmdbId": 77335
+      "tmdbId": 77335,
+      "role": "Leading"
     },
     {
       "name": "Jason Segel",
@@ -1031,7 +1049,8 @@
       },
       "film": "The End of the Tour",
       "profilePath": "/aG6tVNSbl1YEjN65G3luFYnWbUM.jpg",
-      "tmdbId": 41088
+      "tmdbId": 41088,
+      "role": "Leading"
     },
     {
       "name": "Koudous Seihon",
@@ -1040,7 +1059,8 @@
       },
       "film": "Mediterranea",
       "profilePath": "/y7QkiYovyuZ0f4DOCVr44QTviu0.jpg",
-      "tmdbId": 1456984
+      "tmdbId": 1456984,
+      "role": "Leading"
     },
     {
       "name": "Richard Jenkins",
@@ -1049,7 +1069,8 @@
       },
       "film": "Bone Tomahawk",
       "profilePath": "/muT3RZG9hiKaKojD751RcQ5tGEy.jpg",
-      "tmdbId": 28633
+      "tmdbId": 28633,
+      "role": "Supporting"
     },
     {
       "name": "Michael Keaton",
@@ -1091,7 +1112,7 @@
         "bifa": "X"
       },
       "film": "The Danish Girl",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/9pmHTbXeRxUF51jJKthmHI49u9z.jpg",
       "tmdbId": 227454
     },
@@ -1103,7 +1124,7 @@
         "lafca": "Y"
       },
       "film": "Ex Machina",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/9pmHTbXeRxUF51jJKthmHI49u9z.jpg",
       "tmdbId": 227454
     },
@@ -1117,7 +1138,7 @@
         "critics": "X"
       },
       "film": "Steve Jobs",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
       "tmdbId": 204
     },
@@ -1133,7 +1154,7 @@
         "spirit": "X"
       },
       "film": "Carol",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/zT6UyHFHEQ9RcKykplWCycKBnoS.jpg",
       "tmdbId": 108916
     },
@@ -1187,7 +1208,8 @@
       },
       "film": "The Diary of a Teenage Girl",
       "profilePath": "/xlzi5lol9UBvYK9Dw8AEQObSbrm.jpg",
-      "tmdbId": 1201716
+      "tmdbId": 1201716,
+      "role": "Leading"
     },
     {
       "name": "Valeria Golino",
@@ -1214,7 +1236,8 @@
         "bifa": "Y"
       },
       "profilePath": "/lawJUdbLb1YW0niaYjiVGR9IBG8.jpg",
-      "tmdbId": 39187
+      "tmdbId": 39187,
+      "role": "Supporting"
     },
     {
       "name": "Mya Taylor",
@@ -1223,7 +1246,8 @@
       },
       "film": "Tangerine",
       "profilePath": "/tKkNUKQJJVUcPSsK8E8jLpVRe57.jpg",
-      "tmdbId": 1393916
+      "tmdbId": 1393916,
+      "role": "Supporting"
     },
     {
       "name": "Cate Blanchett",
@@ -1250,7 +1274,7 @@
         "critics": "X"
       },
       "film": "The Hateful Eight",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/9nT2mbQ9P8UpCXirssDxDT75jlm.jpg",
       "tmdbId": 10431
     },
@@ -1261,7 +1285,8 @@
       },
       "film": "Anomalisa",
       "profilePath": "/9nT2mbQ9P8UpCXirssDxDT75jlm.jpg",
-      "tmdbId": 10431
+      "tmdbId": 10431,
+      "role": "Supporting"
     },
     {
       "name": "Helen Mirren",
@@ -1271,7 +1296,7 @@
         "critics": "X"
       },
       "film": "Trumbo",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/1reKRrsdsHXJaRVHVyOEg4oPTcZ.jpg",
       "tmdbId": 15735
     },
@@ -1294,7 +1319,7 @@
         "sag": "X",
         "critics": "X"
       },
-      "profilePath": "/dYPtBI2i6LdHzpqof3BJlm7PoQr.jpg",
+      "profilePath": "/2DPh6KoNg0p57vvGc6N468zr3ct.jpg",
       "tmdbId": 53714
     },
     {
@@ -1356,8 +1381,8 @@
         "gg": "X"
       },
       "film": "Youth",
-      "role": "Leading",
-      "profilePath": "/5Yb3nmRWXXZAxNhfhEuOMdfyVNN.jpg",
+      "role": "Supporting",
+      "profilePath": "/kLYLrpPdvkjsodBjMjY6VYhL91l.jpg",
       "tmdbId": 6352
     },
     {
@@ -1377,7 +1402,7 @@
       "awards": {
         "critics": "X"
       },
-      "profilePath": "/ie1KbeYFG5E0GVr1QP7tDNuXvga.jpg",
+      "profilePath": "/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
       "tmdbId": 6885
     },
     {
@@ -1398,7 +1423,8 @@
       },
       "film": "I'll See You in My Dreams",
       "profilePath": "/xIN3nX76b4qN8B32wdoqx053N68.jpg",
-      "tmdbId": 10401
+      "tmdbId": 10401,
+      "role": "Leading"
     },
     {
       "name": "Kristen Wiig",
@@ -1407,7 +1433,8 @@
       },
       "film": "Welcome to Me",
       "profilePath": "/oddvykQHx71hEZlvKinCzB3Vcfh.jpg",
-      "tmdbId": 41091
+      "tmdbId": 41091,
+      "role": "Leading"
     },
     {
       "name": "Marion Cotillard",
@@ -1416,7 +1443,8 @@
         "bifa": "X"
       },
       "profilePath": "/biitzOF0GffIqFYLyOPkoiaOngQ.jpg",
-      "tmdbId": 8293
+      "tmdbId": 8293,
+      "role": "Leading"
     },
     {
       "name": "Carey Mulligan",
@@ -1425,7 +1453,8 @@
         "bifa": "X"
       },
       "profilePath": "/iwVHhqoz5b62FR0SDpZ7wfsuTBI.jpg",
-      "tmdbId": 36662
+      "tmdbId": 36662,
+      "role": "Leading"
     },
     {
       "name": "Helena Bonham Carter",
@@ -1434,7 +1463,8 @@
         "bifa": "X"
       },
       "profilePath": "/hJMbNSPJ2PCahsP3rNEU39C8GWU.jpg",
-      "tmdbId": 1283
+      "tmdbId": 1283,
+      "role": "Supporting"
     },
     {
       "name": "Anne-Marie Duff",
@@ -1443,7 +1473,8 @@
         "bifa": "X"
       },
       "profilePath": "/fR3z8QgUDPb6Br5fUmm0ASPTWWx.jpg",
-      "tmdbId": 37058
+      "tmdbId": 37058,
+      "role": "Supporting"
     },
     {
       "name": "Sienna Miller",
@@ -1452,7 +1483,8 @@
         "bifa": "X"
       },
       "profilePath": "/ygv1xVsgLlfCG1DJD0cuRmZqM1V.jpg",
-      "tmdbId": 23459
+      "tmdbId": 23459,
+      "role": "Supporting"
     },
     {
       "name": "Kitana Kiki Rodriguez",
@@ -1461,7 +1493,8 @@
       },
       "film": "Tangerine",
       "profilePath": "/iR8bJguB5TGPXJCHIT42ICIWTBs.jpg",
-      "tmdbId": 1393915
+      "tmdbId": 1393915,
+      "role": "Leading"
     },
     {
       "name": "Robin Bartlett",
@@ -1470,7 +1503,8 @@
       },
       "film": "H.",
       "profilePath": "/94OpCjYBbxIoCtJpFWAlFQornKO.jpg",
-      "tmdbId": 11902
+      "tmdbId": 11902,
+      "role": "Supporting"
     },
     {
       "name": "Marin Ireland",
@@ -1479,7 +1513,8 @@
       },
       "film": "Glass Chin",
       "profilePath": "/jAIOQNraHjvIAdqk81QDV5Phupp.jpg",
-      "tmdbId": 164094
+      "tmdbId": 164094,
+      "role": "Supporting"
     },
     {
       "name": "Cynthia Nixon",
@@ -1488,7 +1523,8 @@
       },
       "film": "James White",
       "profilePath": "/a366FCtQYmT80vQnPMFZ4hsTwuU.jpg",
-      "tmdbId": 38024
+      "tmdbId": 38024,
+      "role": "Supporting"
     }
   ]
 }

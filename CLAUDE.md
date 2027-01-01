@@ -9,8 +9,9 @@ Web app that tracks, predicts, and analyzes major film awards candidates through
 
 ## Commands
 ```bash
-py -m pytest                                          # all tests, offline, a few seconds
+py -m pytest                                          # all tests, offline, under a minute
 py -m pytest scraper/tests/test_venice_names.py        # one file
+py scraper/audit.py                                   # saved season vs sources, read-only (--all = every season, ~3 min)
 py -m http.server 8765                                # site at http://localhost:8765/
 build_wpf.bat                                         # rebuild ScraperWPF.exe after editing ScraperWPF.cs
 ```
@@ -41,6 +42,8 @@ Check UI changes in a browser at desktop and phone width, dark theme, with the c
 ├── scraper/                # Python scraping engine
 │   ├── scrape_and_upload.py    # MAIN orchestrator (scrape → TMDB → upload)
 │   ├── master_scraper.py       # Generic Wikipedia table parser + dispatch (scrape_single_award)
+│   ├── tmdb_match.py           # Finds the right film / person on TMDB, or nothing
+│   ├── audit.py                # Read-only check of saved seasons against the sources
 │   ├── firebase_upload.py      # Firebase upload handler
 │   ├── manual_adg_data.py      # Fallback data for hard-to-scrape awards
 │   ├── regenerate_analysis.py  # Regenerates analysis.json from local data
@@ -86,4 +89,3 @@ Files in `.claude/rules/` load by themselves when a file in their `paths:` is op
 - The `data/` JSON files are large — avoid reading them fully unless necessary
 - `app.js` is ~4.1K lines — prefer targeted search/edit over reading it whole
 - `generate_analysis_json()` also uploads analysis to Firebase — don't call it just to refresh local files. `--no-upload` and `--upload-only` both call it, so they still upload `analysis.json`; only `--local-only` (or `generate_analysis_json(upload=False)`) keeps it local
-- Historical Leading/Supporting `role` labels are unreliable in older seasons (often both winners marked Leading)

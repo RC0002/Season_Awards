@@ -194,7 +194,7 @@
       "awards": {
         "afi": "Y"
       },
-      "posterPath": "/eg8XHjA7jkM3ulBLnfGTczR9ytI.jpg",
+      "posterPath": "/aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg",
       "tmdbId": 558
     },
     {
@@ -282,8 +282,8 @@
       "awards": {
         "annie": "X"
       },
-      "posterPath": "/pDWYW9v8fmJdA7N0I1MOdQA3ETq.jpg",
-      "tmdbId": 991494
+      "posterPath": "/1rvzKV1d18EbDVaEd4VDzK3cgnY.jpg",
+      "tmdbId": 11836
     },
     {
       "name": "The Life Aquatic",
@@ -385,7 +385,8 @@
         "spirit": "Y"
       },
       "film": "Sideways",
-      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg"
+      "profilePath": "/d8mwLxuCMxMxcE8Qys9sdUb7UZg.jpg",
+      "tmdbId": 13235
     },
     {
       "name": "Martin Scorsese",
@@ -523,7 +524,8 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/40P6puNsdMx2ov6bQnZUZ867O3j.jpg"
+      "profilePath": "/40P6puNsdMx2ov6bQnZUZ867O3j.jpg",
+      "tmdbId": 17350
     },
     {
       "name": "Shane Meadows",
@@ -579,7 +581,7 @@
         "sag": "X"
       },
       "film": "Collateral",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/25zzvFA6yx2Q9BYnugsbd4JWDfu.jpg",
       "tmdbId": 134
     },
@@ -590,7 +592,8 @@
       },
       "film": "Redemption",
       "profilePath": "/25zzvFA6yx2Q9BYnugsbd4JWDfu.jpg",
-      "tmdbId": 134
+      "tmdbId": 134,
+      "role": "Leading"
     },
     {
       "name": "Thomas Haden Church",
@@ -603,7 +606,7 @@
         "spirit": "Y"
       },
       "film": "Sideways",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/74NK9HCYvNafMggSp1PAK5Nwkpe.jpg",
       "tmdbId": 19159
     },
@@ -617,7 +620,7 @@
         "lafca": "X"
       },
       "film": "Million Dollar Baby",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/jPsLqiYGSofU4s6BjrxnefMfabb.jpg",
       "tmdbId": 192
     },
@@ -631,7 +634,7 @@
         "nyfcc": "Y"
       },
       "film": "Closer",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/xlWpuLgwxMnZEVgV9OID1TkUNtP.jpg",
       "tmdbId": 2296
     },
@@ -715,7 +718,8 @@
         "bifa": "Y"
       },
       "profilePath": "/9atfOgIxhfOKvv2be8HEp6SzOct.jpg",
-      "tmdbId": 1665
+      "tmdbId": 1665,
+      "role": "Supporting"
     },
     {
       "name": "Johnny Depp",
@@ -803,7 +807,7 @@
         "gg": "X"
       },
       "film": "Kill Bill: Volume 2",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/1X2GlkMKS9FIG1kGou7o6LRqAjz.jpg",
       "tmdbId": 141
     },
@@ -834,7 +838,7 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/hArSCSwj92ItqVMni7D8ehInnU5.jpg",
+      "profilePath": "/yUngw2JLFYewHJq1oqx5JnNVpnW.jpg",
       "tmdbId": 18478
     },
     {
@@ -864,7 +868,8 @@
       },
       "film": "The Woodsman",
       "profilePath": "/rjX2Oz3tCZMfSwOoIAyEhdtXnTE.jpg",
-      "tmdbId": 4724
+      "tmdbId": 4724,
+      "role": "Leading"
     },
     {
       "name": "Jeff Bridges",
@@ -872,8 +877,9 @@
         "spirit": "X"
       },
       "film": "The Door in the Floor",
-      "profilePath": "/6ItMc51AeORUz6iIQxGnX3HEZaB.jpg",
-      "tmdbId": 1229
+      "profilePath": "/xms1RAY6q7Lzp7wNeRCB0kzhucn.jpg",
+      "tmdbId": 1229,
+      "role": "Leading"
     },
     {
       "name": "Jon Gries",
@@ -882,7 +888,8 @@
       },
       "film": "Napoleon Dynamite",
       "profilePath": "/nX69eyOvpmJ0YEpm2Qz2ZISngqw.jpg",
-      "tmdbId": 9629
+      "tmdbId": 9629,
+      "role": "Supporting"
     },
     {
       "name": "Aidan Quinn",
@@ -891,7 +898,8 @@
       },
       "film": "Cavedweller",
       "profilePath": "/viUuUmhiGdsfoQh0IpO5N312qNd.jpg",
-      "tmdbId": 18992
+      "tmdbId": 18992,
+      "role": "Supporting"
     },
     {
       "name": "Roger Robinson",
@@ -899,7 +907,9 @@
         "spirit": "X"
       },
       "film": "Brother to Brother",
-      "profilePath": "/jiLTZLBaH8GcElaDUZUDdftYj1L.jpg"
+      "profilePath": "/jiLTZLBaH8GcElaDUZUDdftYj1L.jpg",
+      "role": "Supporting",
+      "tmdbId": 138255
     },
     {
       "name": "Paddy Considine",
@@ -907,8 +917,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/rui7HJUi2TzqMh2GQJ1bcQzr8M0.jpg",
-      "tmdbId": 14887
+      "profilePath": "/yFDFSlF4J1m9P0kVwBTKIHB8LYk.jpg",
+      "tmdbId": 14887,
+      "role": "Leading"
     },
     {
       "name": "Paddy Considine",
@@ -916,8 +927,9 @@
       "awards": {
         "bifa": "X"
       },
-      "profilePath": "/rui7HJUi2TzqMh2GQJ1bcQzr8M0.jpg",
-      "tmdbId": 14887
+      "profilePath": "/yFDFSlF4J1m9P0kVwBTKIHB8LYk.jpg",
+      "tmdbId": 14887,
+      "role": "Supporting"
     },
     {
       "name": "Daniel Craig",
@@ -926,7 +938,8 @@
         "bifa": "X"
       },
       "profilePath": "/iFerDZUmC5Fu26i4qI8xnUVEHc7.jpg",
-      "tmdbId": 8784
+      "tmdbId": 8784,
+      "role": "Leading"
     },
     {
       "name": "Ian Hart",
@@ -935,7 +948,8 @@
         "bifa": "X"
       },
       "profilePath": "/xMC8aPDwhEZcjRHEFcgytSr3BzM.jpg",
-      "tmdbId": 10985
+      "tmdbId": 10985,
+      "role": "Leading"
     },
     {
       "name": "Geoffrey Rush",
@@ -944,25 +958,8 @@
         "bifa": "X"
       },
       "profilePath": "/npXFjaFQzBNroCEPllGPTZ5IisA.jpg",
-      "tmdbId": 118
-    },
-    {
-      "name": "Romola Garai",
-      "film": "Rory O'Shea Was Here",
-      "awards": {
-        "bifa": "X"
-      },
-      "profilePath": "/dHBwfU97RyXSbtMzKvXfYV7Q7q4.jpg",
-      "tmdbId": 6979
-    },
-    {
-      "name": "Samantha Morton",
-      "film": "Enduring Love",
-      "awards": {
-        "bifa": "X"
-      },
-      "profilePath": "/v84b7MENeD9rwX6xTD7fSdhSOC9.jpg",
-      "tmdbId": 2206
+      "tmdbId": 118,
+      "role": "Leading"
     },
     {
       "name": "Gary Stretch",
@@ -971,7 +968,8 @@
         "bifa": "X"
       },
       "profilePath": "/4J4nE44FVP6DMOKcDkWid5kWhO8.jpg",
-      "tmdbId": 20284
+      "tmdbId": 20284,
+      "role": "Supporting"
     }
   ],
   "best-actress": [
@@ -1017,7 +1015,7 @@
         "lafca": "X"
       },
       "film": "The Aviator",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/vUuEHiAR0eD3XEJhg2DWIjymUAA.jpg",
       "tmdbId": 112
     },
@@ -1028,7 +1026,8 @@
       },
       "film": "Coffee and Cigarettes",
       "profilePath": "/vUuEHiAR0eD3XEJhg2DWIjymUAA.jpg",
-      "tmdbId": 112
+      "tmdbId": 112,
+      "role": "Supporting"
     },
     {
       "name": "Virginia Madsen",
@@ -1042,7 +1041,7 @@
         "nyfcc": "Y"
       },
       "film": "Sideways",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/2u72BF7i189nAcX1kEJLjGMsb0c.jpg",
       "tmdbId": 12519
     },
@@ -1069,7 +1068,7 @@
         "bafta": "X"
       },
       "film": "Closer",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/edPU5HxncLWa1YkgRPNkSd68ONG.jpg",
       "tmdbId": 524
     },
@@ -1112,7 +1111,7 @@
     {
       "name": "Kate Winslet",
       "film": "Finding Neverland",
-      "role": "Supporting",
+      "role": "Leading",
       "awards": {
         "critics": "X",
         "bafta": "X"
@@ -1129,7 +1128,7 @@
         "sag": "X"
       },
       "film": "Kinsey",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/yIopIq7l7eIvjoQqnZJkpdQEvds.jpg",
       "tmdbId": 350
     },
@@ -1151,7 +1150,7 @@
         "bafta": "X"
       },
       "film": "The Manchurian Candidate",
-      "role": "Leading",
+      "role": "Supporting",
       "profilePath": "/emAAzyK1rJ6aiMi0wsWYp51EC3h.jpg",
       "tmdbId": 5064
     },
@@ -1183,7 +1182,8 @@
         "bifa": "X"
       },
       "profilePath": "/sRjg0DbiA5DElSr3g3SSR4EArL8.jpg",
-      "tmdbId": 1245
+      "tmdbId": 1245,
+      "role": "Leading"
     },
     {
       "name": "Nicole Kidman",
@@ -1222,7 +1222,7 @@
       },
       "film": "Bridget Jones: The Edge of Reason",
       "role": "Leading",
-      "profilePath": "/u4wQXVYhN9OOimHn5hbWKefdjjG.jpg",
+      "profilePath": "/iNnPqkEF0hPWhmWpjyuLuUdbKN8.jpg",
       "tmdbId": 9137
     },
     {
@@ -1232,7 +1232,7 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/ie1KbeYFG5E0GVr1QP7tDNuXvga.jpg",
+      "profilePath": "/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
       "tmdbId": 6885
     },
     {
@@ -1242,7 +1242,7 @@
       "awards": {
         "bafta": "X"
       },
-      "profilePath": "/sjtAc10h5LaIaKV6Y1LoZoeE7HT.jpg",
+      "profilePath": "/6DUCAJzpw06VoAA9VWrvB2g4dpq.jpg",
       "tmdbId": 1339
     },
     {
@@ -1282,7 +1282,8 @@
       },
       "film": "Before Sunset",
       "profilePath": "/rd40f4QpAUUne3hMaUhHrZtcK2c.jpg",
-      "tmdbId": 1146
+      "tmdbId": 1146,
+      "role": "Leading"
     },
     {
       "name": "Kimberly Elise",
@@ -1291,7 +1292,8 @@
       },
       "film": "Woman Thou Art Loosed",
       "profilePath": "/9Z2xlD8i8NXeT6NipPpmQfL6Mki.jpg",
-      "tmdbId": 55314
+      "tmdbId": 55314,
+      "role": "Leading"
     },
     {
       "name": "Vera Farmiga",
@@ -1300,7 +1302,8 @@
       },
       "film": "Down to the Bone",
       "profilePath": "/5Vs7huBmTKftwlsc2BPAntyaQYj.jpg",
-      "tmdbId": 21657
+      "tmdbId": 21657,
+      "role": "Leading"
     },
     {
       "name": "Judy Marte",
@@ -1309,7 +1312,8 @@
       },
       "film": "On the Outs",
       "profilePath": "/2ssKTCLuB1JxUVYw0nW0T3XqLtA.jpg",
-      "tmdbId": 93821
+      "tmdbId": 93821,
+      "role": "Leading"
     },
     {
       "name": "Kyra Sedgwick",
@@ -1318,7 +1322,8 @@
       },
       "film": "Cavedweller",
       "profilePath": "/cfpLVZWChElvkKegZopC0xDjEWk.jpg",
-      "tmdbId": 26467
+      "tmdbId": 26467,
+      "role": "Leading"
     },
     {
       "name": "Loretta Devine",
@@ -1327,14 +1332,17 @@
       },
       "film": "Woman Thou Art Loosed",
       "profilePath": "/cGTQ0X19bkMWqL6O00JK2t6uJBK.jpg",
-      "tmdbId": 18284
+      "tmdbId": 18284,
+      "role": "Supporting"
     },
     {
       "name": "Robin Simmons",
       "awards": {
         "spirit": "X"
       },
-      "film": "Robbing Peter"
+      "film": "Robbing Peter",
+      "role": "Supporting",
+      "tmdbId": 1506538
     },
     {
       "name": "Yenny Paola Vega",
@@ -1342,7 +1350,9 @@
         "spirit": "X"
       },
       "film": "Maria Full of Grace",
-      "profilePath": "/i4g5GvdJ7PuL2xItJlBbKXm3ckM.jpg"
+      "profilePath": "/i4g5GvdJ7PuL2xItJlBbKXm3ckM.jpg",
+      "role": "Supporting",
+      "tmdbId": 5891
     },
     {
       "name": "Eva Birthistle",
@@ -1351,7 +1361,8 @@
         "bifa": "X"
       },
       "profilePath": "/sGprPTt1JDeDIyNKggElYlHCPxc.jpg",
-      "tmdbId": 16901
+      "tmdbId": 16901,
+      "role": "Leading"
     },
     {
       "name": "Natalie Press",
@@ -1360,7 +1371,8 @@
         "bifa": "X"
       },
       "profilePath": "/qE9GG6I2tyxIvHwWUW1wOt1Rgt3.jpg",
-      "tmdbId": 37983
+      "tmdbId": 37983,
+      "role": "Leading"
     },
     {
       "name": "Anne Reid",
@@ -1369,7 +1381,28 @@
         "bifa": "X"
       },
       "profilePath": "/d9ujsWfh1SfKNaiLs40cFue0CfE.jpg",
-      "tmdbId": 77287
+      "tmdbId": 77287,
+      "role": "Leading"
+    },
+    {
+      "name": "Romola Garai",
+      "film": "Rory O'Shea Was Here",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/ywRx2yXWjkJAVbyEVQNXziSwVLu.jpg",
+      "tmdbId": 6979,
+      "role": "Supporting"
+    },
+    {
+      "name": "Samantha Morton",
+      "film": "Enduring Love",
+      "awards": {
+        "bifa": "X"
+      },
+      "profilePath": "/v84b7MENeD9rwX6xTD7fSdhSOC9.jpg",
+      "tmdbId": 2206,
+      "role": "Supporting"
     }
   ]
 }
